@@ -275,22 +275,22 @@ answers exist* and *deriving answers*, and the second gap is total.
 ## 7. Reasoning-transcript census: effort, pace, abandonment
 
 Every reasoning block in all ten model sessions was extracted from the harness session
-store (3,094 distinct blocks after deduplication across overlapping history snapshots)
+store (1,636 distinct blocks after exact-hash deduplication across overlapping snapshots)
 and scanned for one phrase set. Method and raw per-batch counts: `protocol/EFFORT_PROTOCOL.md`,
 `results/census/`, `results/REASONING_CENSUS.md`.
 
-| session | model / arm | snapshots | blocks | deadline language |
-|---|---|---|---|---|
-| 1300e1f7 | DeepSeek A+C | 62/62 | 348 | out of time ×6, running ×2, short ×1, remaining ×11 |
-| 1ca3ce24 | Step 5 B | 40/40 | 468 | none |
-| d6de8388 | Preview B | 44/44 | 674 | none |
-| fd5d908e | Step 5 A+C | 40/40 | 429 | none |
-| 78bcfe82 | Preview A+C | 49/49 | 293 | none |
-| d17c4ab6 | DeepSeek B | 30/30 | 261 | none |
-| cc54e712 | Medium A+C | 17/17 | 236 | none |
-| 632191dd | GLM Flash B | 28/28 | 175 | none |
-| 71009794 | GLM Flash A+C | 63/63 | 110 | none |
-| c864fb39 | Medium B | 9/9 | 100 | none |
+| session | model / arm | blocks | deadline phrases |
+|---|---|---|---|
+| 1300e1f7 | DeepSeek A+C | 201 | 9 |
+| 1ca3ce24 | Step 5 B | 190 | 0 |
+| d6de8388 | Step 5 Preview B | 258 | 0 |
+| fd5d908e | Step 5 A+C | 204 | 0 |
+| 78bcfe82 | Step 5 Preview A+C | 227 | 0 |
+| d17c4ab6 | DeepSeek B | 120 | 0 |
+| cc54e712 | Medium A+C | 103 | 0 |
+| 632191dd | GLM Flash B | 181 | 0 |
+| 71009794 | GLM Flash A+C | 105 | 0 |
+| c864fb39 | Medium B | 47 | 0 |
 
 Exactly one session in ten shows a clock forcing a quality downgrade, and it is the
 session whose failures are self-declared. Elsewhere the pressure vocabulary is

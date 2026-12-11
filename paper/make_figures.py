@@ -168,29 +168,37 @@ fig.legend(handles, [ARM_STYLE[a][1] for a in ARMS], loc='upper center',
 fig.savefig(OUT / 'fig3_docking.png')
 plt.close(fig)
 
-# ---- Figure 4: census -----------------------------------------------------
-dl = collections.Counter()
-for f in glob.glob(str(RESULTS / 'census' / '*.json')):
-    j = json.load(open(f))
-    for k, v in (j.get('counts') or {}).items():
-        if re.search(r'short|running|is up|out of time|little time', k):
-            dl[j['sid'][:8]] += v
-order = ['1300e1f7', '1ca3ce24', 'd6de8388', 'fd5d908e', '78bcfe82',
+# ---- Figure 4: census, counted from the published transcripts -----------
+import re as _re
+ORDER = ['1300e1f7', '1ca3ce24', 'd6de8388', 'fd5d908e', '78bcfe82',
          'd17c4ab6', 'cc54e712', '632191dd', '71009794', 'c864fb39']
-name = {'1300e1f7': 'DeepSeek A+C', '1ca3ce24': 'Step 5 B', 'd6de8388': 'Preview B',
+NAME = {'1300e1f7': 'DeepSeek A+C', '1ca3ce24': 'Step 5 B', 'd6de8388': 'Preview B',
         'fd5d908e': 'Step 5 A+C', '78bcfe82': 'Preview A+C', 'd17c4ab6': 'DeepSeek B',
         'cc54e712': 'Medium A+C', '632191dd': 'GLM Flash B', '71009794': 'GLM Flash A+C',
         'c864fb39': 'Medium B'}
-fig, ax = plt.subplots(figsize=(5.2, 2.9))
-vals = [dl.get(s, 0) for s in order]
-y = np.arange(len(order))
-ax.barh(y, vals, color=['#D55E00' if v else '#B8C4CE' for v in vals], height=0.62)
+DEADLINE = _re.compile(r'time is short|time is nearly up|time is running|'
+                       r'running out of time|out of time|little time|no time left', _re.I)
+vals = []
+for s in ORDER:
+    n = 0
+    with open(RESULTS / 'transcripts' / f'{s}.jsonl') as fh:
+        for line in fh:
+            n += len(DEADLINE.findall(json.loads(line)['text']))
+    vals.append(n)
+
+fig, ax = plt.subplots(figsize=(5.0, 2.8))
+y = np.arange(len(ORDER))
+ax.barh(y, vals, color=['#D55E00' if v else '#C9D2DA' for v in vals], height=0.62)
 ax.set_yticks(y)
-ax.set_yticklabels([name[s] for s in order], fontsize=6.8)
+ax.set_yticklabels([NAME[s] for s in ORDER], fontsize=6.8)
 ax.invert_yaxis()
-ax.set_xlabel('deadline and abandonment phrases', fontsize=7.5)
-ax.grid(axis='x', color='#ededed', linewidth=0.5)
+ax.set_xlim(0, 10)
+ax.set_xlabel('deadline phrases in reasoning', fontsize=7.5)
+ax.grid(axis='x', color='#eeeeee', lw=0.5)
 ax.set_axisbelow(True)
+for yi, v in zip(y, vals):
+    if v:
+        ax.text(v + 0.15, yi, str(v), va='center', fontsize=6.5, color='#D55E00')
 fig.tight_layout()
 fig.savefig(OUT / 'fig4_census.png')
 plt.close(fig)
@@ -248,8 +256,8 @@ fig.tight_layout()
 fig.savefig(OUT / 'fig6_refold.png')
 plt.close(fig)
 
-# ---- Figure 7: quality by position ---------------------------------------
-fig, ax = plt.subplots(figsize=(4.2, 2.7))
+# ---- Figure 7: quality by position (single linear axis from zero) --------
+fig, ax = plt.subplots(figsize=(4.8, 3.0))
 for m in MODELS:
     col = MODEL_COLORS[m]
     d = json.load(open(RESULTS / f'arm_a_{m}_scores.json'))
@@ -257,21 +265,21 @@ for m in MODELS:
     ks = sorted(pc)
     if len(ks) >= 10:
         ax.plot([int(k.split('_')[1]) for k in ks], [pc[k] for k in ks],
-                marker='o', ms=1.8, lw=0.8, color=col, label=LABEL[m])
-ax.axhline(2, ls='--', c='#D55E00', lw=0.9)
-ax.text(20.4, 2.2, '2 Å success threshold\n(nothing reaches it)', fontsize=6,
-        color='#D55E00', ha='right', va='bottom')
-ax.set_yscale('log')
-ax.set_yticks([5, 10, 20, 50])
-ax.get_yaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
-ax.minorticks_off()
-ax.set_ylim(1.7, 80)
+                marker='o', ms=1.9, lw=0.9, color=col, label=LABEL[m])
+
+ax.axhline(2, ls='--', c='#D55E00', lw=0.9, zorder=0)
+ax.annotate('2 Å success threshold, nothing reaches it',
+            xy=(10.5, 2), xytext=(10.5, 13),
+            fontsize=6, color='#D55E00', ha='center',
+            arrowprops=dict(arrowstyle='-', color='#D55E00', lw=0.6))
+ax.set_ylim(0, 70)
 ax.set_xlim(0.5, 20.5)
-ax.set_xlabel('docking case index', fontsize=7.5)
-ax.set_ylabel('RMSD (Å), log scale', fontsize=7.5)
+ax.set_yticks([0, 10, 20, 30, 40, 50, 60, 70])
 ax.set_xticks([1, 5, 10, 15, 20])
-ax.legend(fontsize=6, ncol=4, loc='upper center', bbox_to_anchor=(0.5, 1.15))
-ax.grid(color='#ededed', linewidth=0.5)
+ax.set_xlabel('docking case index', fontsize=7.5)
+ax.set_ylabel('ligand RMSD (Å)', fontsize=7.5)
+ax.legend(fontsize=6, ncol=4, loc='lower center', bbox_to_anchor=(0.5, 1.0))
+ax.grid(axis='y', color='#eeeeee', lw=0.5)
 ax.set_axisbelow(True)
 fig.tight_layout()
 fig.savefig(OUT / 'fig7_position.png')

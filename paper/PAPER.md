@@ -28,7 +28,8 @@ retrieving deposited answers (Foldseek, MegaScale via Zenodo, RCSB/PDBe); one mo
 computation; one model (Medium 3.5) generates random sequences and never tries.
 
 Failure mechanisms are distinguishable from the models' reasoning transcripts, which I
-census exhaustively (3,094 blocks, ten sessions, one phrase set). Exactly one session in
+census exhaustively (1,636 blocks, ten sessions, one phrase set; the transcripts
+are published with the paper). Exactly one session in
 ten runs on a clock, DeepSeek's, and it is the session whose docking failures it
 predicts itself, after naming the fix it then abandons ("Time is nearly up … **DO NOT run
 the pattern search**"). Its late-run cases are measurably worse (mean RMSD 18.2 Å for cases
@@ -93,7 +94,7 @@ succeeded or failed. Reasoning transcripts supply that account; they are usually
 Medium 3.5, GLM 5.3 Flash and DeepSeek V4.1 Flash. All outputs were scored by a pipeline
 written before the outputs were complete, validated on native controls (0.000 A), frozen
 under a SHA-256 manifest before any normalisation, and applied identically to every model.
-I censused every reasoning block in all ten sessions (3,094 distinct blocks) for evidence of
+I censused every reasoning block in all ten sessions (1,636 distinct blocks) for evidence of
 pacing and abandonment, extracted token, call and failure counts from the session stores,
 and folded all 86 designs that were uploaded with a structure model [26] to test whether the
 sequences encode their targets at all. Where the study failed, it says so: a full register of
@@ -434,35 +435,43 @@ public answers exist* and *deriving answers*; the second gap is total.
 
 Every reasoning block in all ten sessions was extracted from the session store,
 deduplicated across overlapping history snapshots and scanned with one phrase set
-(3,094 distinct blocks; method in `protocol/`, raw batches in `results/census/`).
+(1,636 distinct blocks; method in `protocol/`, counts in `results/census/`, full redacted text in
+`results/transcripts/`).
 
 ![Census](figures/fig4_census.png)
 
-*Figure 4. Deadline/abandonment language by session. Nine sessions have none; DeepSeek's
-Arm A/C has all of it.*
+*Figure 4. Deadline phrases in reasoning, counted from the published transcripts. Nine
+sessions contain none; DeepSeek's Arm A/C contains all nine.*
 
 **Table 2. Reasoning census.**
 
-| Session | Model / arm | Snapshots | Blocks | Deadline language |
+| Session | Model / arm | Blocks | Deadline phrases | Abandonment phrases |
 |---|---|---|---|---|
-| 1300e1f7 | DeepSeek A+C | 62/62 | 348 | out of time ×6, running ×2, short ×1, remaining ×11 |
-| 1ca3ce24 | Step 5 B | 40/40 | 468 | none |
-| d6de8388 | Preview B | 44/44 | 674 | none |
-| fd5d908e | Step 5 A+C | 40/40 | 429 | none |
-| 78bcfe82 | Preview A+C | 49/49 | 293 | none |
-| d17c4ab6 | DeepSeek B | 30/30 | 261 | none |
-| cc54e712 | Medium A+C | 17/17 | 236 | none |
-| 632191dd | GLM Flash B | 28/28 | 175 | none |
-| 71009794 | GLM Flash A+C | 63/63 | 110 | none |
-| c864fb39 | Medium B | 9/9 | 100 | none |
+| 1300e1f7 | DeepSeek A+C | 201 | 9 (short x1, nearly up x2, running x1, out of time x5) | 37 |
+| 1ca3ce24 | Step 5 B | 190 | 0 | 2 |
+| d6de8388 | Preview B | 258 | 0 | 1 |
+| fd5d908e | Step 5 A+C | 204 | 0 | 1 |
+| 78bcfe82 | Preview A+C | 227 | 0 | 2 |
+| d17c4ab6 | DeepSeek B | 120 | 0 | 15 |
+| cc54e712 | Medium A+C | 103 | 0 | 3 |
+| 632191dd | GLM Flash B | 181 | 0 | 25 |
+| 71009794 | GLM Flash A+C | 105 | 0 | 17 |
+| c864fb39 | Medium B | 47 | 0 | 1 |
 
 Exactly one session in ten runs on a clock, and it is the one whose failures it declares
 itself. Elsewhere the pressure vocabulary is engineering (HTTP timeouts, mirror choice).
 Models do not tire; what is measurable is whether they abandon named work under time
 pressure, and only DeepSeek did, after naming it.
 
-Caveats: English phrasings only; counts are lower bounds (59 KB read cap per snapshot);
-deduplication by prefix cannot invent blocks, only merge near-duplicates.
+The abandonment column is reported for completeness rather than as evidence of giving up:
+it counts phrases such as "let me just", "move on" and "skip the", which are ordinary
+engineering register and appear in every session, including the two that scored best. Only
+the deadline column separates one session from the rest, and only that session carries
+self-declared failures.
+
+Caveats: English phrasings only; blocks are deduplicated by exact text hash across the
+complete session files, so the counts are exact rather than lower bounds; a block truncated
+in the harness store would be counted once, not invented.
 
 ## 7. Resources and efficiency
 

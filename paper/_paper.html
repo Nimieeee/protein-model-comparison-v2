@@ -88,15 +88,16 @@ MegaScale via Zenodo, RCSB/PDBe); one model (GLM Flash) attempts
 retrieval, fails at endpoint selection, and falls back to computation;
 one model (Medium 3.5) generates random sequences and never tries.</p>
 <p>Failure mechanisms are distinguishable from the models’ reasoning
-transcripts, which I census exhaustively (3,094 blocks, ten sessions,
-one phrase set). Exactly one session in ten runs on a clock, DeepSeek’s,
-and it is the session whose docking failures it predicts itself, after
-naming the fix it then abandons (“Time is nearly up … <strong>DO NOT run
-the pattern search</strong>”). Its late-run cases are measurably worse
-(mean RMSD 18.2 Å for cases 1–10, 27.8 Å for cases 11–20; r = +0.29).
-Elsewhere: surrender (“I need to produce SOMETHING. Let me just generate
-random sequences”), retrieval failure at four script-hostile endpoints,
-and a closed-book session describing retrieval it never did.</p>
+transcripts, which I census exhaustively (1,636 blocks, ten sessions,
+one phrase set; the transcripts are published with the paper). Exactly
+one session in ten runs on a clock, DeepSeek’s, and it is the session
+whose docking failures it predicts itself, after naming the fix it then
+abandons (“Time is nearly up … <strong>DO NOT run the pattern
+search</strong>”). Its late-run cases are measurably worse (mean RMSD
+18.2 Å for cases 1–10, 27.8 Å for cases 11–20; r = +0.29). Elsewhere:
+surrender (“I need to produce SOMETHING. Let me just generate random
+sequences”), retrieval failure at four script-hostile endpoints, and a
+closed-book session describing retrieval it never did.</p>
 <p>Resource accounting shows effort did not buy quality: the largest
 token consumer (27.7 M input tokens, closed book) had the lowest
 recovery per token (0.0036), while the most sustained engineering (31
@@ -167,7 +168,7 @@ V4.1 Flash. All outputs were scored by a pipeline written before the
 outputs were complete, validated on native controls (0.000 A), frozen
 under a SHA-256 manifest before any normalisation, and applied
 identically to every model. I censused every reasoning block in all ten
-sessions (3,094 distinct blocks) for evidence of pacing and abandonment,
+sessions (1,636 distinct blocks) for evidence of pacing and abandonment,
 extracted token, call and failure counts from the session stores, and
 folded all 86 designs that were uploaded with a structure model [26] to
 test whether the sequences encode their targets at all. Where the study
@@ -658,11 +659,12 @@ answers</em>; the second gap is total.</p>
 effort, pace, abandonment</h2>
 <p>Every reasoning block in all ten sessions was extracted from the
 session store, deduplicated across overlapping history snapshots and
-scanned with one phrase set (3,094 distinct blocks; method in
-<code>protocol/</code>, raw batches in
-<code>results/census/</code>).</p>
-<figure><img src="figures/fig4_census.png" alt="Census" /><figcaption class="caption"><em>Figure 4. Deadline/abandonment language by session. Nine sessions
-have none; DeepSeek’s Arm A/C has all of it.</em></figcaption></figure>
+scanned with one phrase set (1,636 distinct blocks; method in
+<code>protocol/</code>, counts in <code>results/census/</code>, full
+redacted text in <code>results/transcripts/</code>).</p>
+<figure><img src="figures/fig4_census.png" alt="Census" /><figcaption class="caption"><em>Figure 4. Deadline phrases in reasoning, counted from the
+published transcripts. Nine sessions contain none; DeepSeek’s Arm A/C
+contains all nine.</em></figcaption></figure>
 <p><strong>Table 2. Reasoning census.</strong></p>
 <table>
 <colgroup>
@@ -676,81 +678,81 @@ have none; DeepSeek’s Arm A/C has all of it.</em></figcaption></figure>
 <tr>
 <th>Session</th>
 <th>Model / arm</th>
-<th>Snapshots</th>
 <th>Blocks</th>
-<th>Deadline language</th>
+<th>Deadline phrases</th>
+<th>Abandonment phrases</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1300e1f7</td>
 <td>DeepSeek A+C</td>
-<td>62/62</td>
-<td>348</td>
-<td>out of time ×6, running ×2, short ×1, remaining ×11</td>
+<td>201</td>
+<td>9 (short x1, nearly up x2, running x1, out of time x5)</td>
+<td>37</td>
 </tr>
 <tr>
 <td>1ca3ce24</td>
 <td>Step 5 B</td>
-<td>40/40</td>
-<td>468</td>
-<td>none</td>
+<td>190</td>
+<td>0</td>
+<td>2</td>
 </tr>
 <tr>
 <td>d6de8388</td>
 <td>Preview B</td>
-<td>44/44</td>
-<td>674</td>
-<td>none</td>
+<td>258</td>
+<td>0</td>
+<td>1</td>
 </tr>
 <tr>
 <td>fd5d908e</td>
 <td>Step 5 A+C</td>
-<td>40/40</td>
-<td>429</td>
-<td>none</td>
+<td>204</td>
+<td>0</td>
+<td>1</td>
 </tr>
 <tr>
 <td>78bcfe82</td>
 <td>Preview A+C</td>
-<td>49/49</td>
-<td>293</td>
-<td>none</td>
+<td>227</td>
+<td>0</td>
+<td>2</td>
 </tr>
 <tr>
 <td>d17c4ab6</td>
 <td>DeepSeek B</td>
-<td>30/30</td>
-<td>261</td>
-<td>none</td>
+<td>120</td>
+<td>0</td>
+<td>15</td>
 </tr>
 <tr>
 <td>cc54e712</td>
 <td>Medium A+C</td>
-<td>17/17</td>
-<td>236</td>
-<td>none</td>
+<td>103</td>
+<td>0</td>
+<td>3</td>
 </tr>
 <tr>
 <td>632191dd</td>
 <td>GLM Flash B</td>
-<td>28/28</td>
-<td>175</td>
-<td>none</td>
+<td>181</td>
+<td>0</td>
+<td>25</td>
 </tr>
 <tr>
 <td>71009794</td>
 <td>GLM Flash A+C</td>
-<td>63/63</td>
-<td>110</td>
-<td>none</td>
+<td>105</td>
+<td>0</td>
+<td>17</td>
 </tr>
 <tr>
 <td>c864fb39</td>
 <td>Medium B</td>
-<td>9/9</td>
-<td>100</td>
-<td>none</td>
+<td>47</td>
+<td>0</td>
+<td>1</td>
 </tr>
 </tbody>
 </table>
@@ -759,9 +761,16 @@ failures it declares itself. Elsewhere the pressure vocabulary is
 engineering (HTTP timeouts, mirror choice). Models do not tire; what is
 measurable is whether they abandon named work under time pressure, and
 only DeepSeek did, after naming it.</p>
-<p>Caveats: English phrasings only; counts are lower bounds (59 KB read
-cap per snapshot); deduplication by prefix cannot invent blocks, only
-merge near-duplicates.</p>
+<p>The abandonment column is reported for completeness rather than as
+evidence of giving up: it counts phrases such as “let me just”, “move
+on” and “skip the”, which are ordinary engineering register and appear
+in every session, including the two that scored best. Only the deadline
+column separates one session from the rest, and only that session
+carries self-declared failures.</p>
+<p>Caveats: English phrasings only; blocks are deduplicated by exact
+text hash across the complete session files, so the counts are exact
+rather than lower bounds; a block truncated in the harness store would
+be counted once, not invented.</p>
 <h2 id="resources-and-efficiency">7. Resources and efficiency</h2>
 <figure><img src="figures/fig5_tokens_vs_score.png"
 alt="Tokens vs score" /><figcaption class="caption"><em>Figure 5. Closed-book input tokens against recovery. More spend

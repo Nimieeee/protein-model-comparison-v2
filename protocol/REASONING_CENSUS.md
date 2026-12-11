@@ -3,7 +3,8 @@
 Method: every snapshot under $HARNESS_HOME/logs/session/unified/<session>/chunks/ was read,
 every object tagged "type":"reasoning" extracted, deduplicated across overlapping
 snapshots by its first 60 characters, and scanned for 24 phrases. 42 batch files,
-3,094 distinct reasoning blocks, all ten model sessions, all three arms
+1,636 distinct reasoning blocks (exact-hash deduplication over complete session files;
+an earlier regex pass over truncated reads reported 3,094 and was inflated), all ten model sessions, all three arms
 (Arm C runs inside the Arm A session). Raw batches: _protocol/_census/.
 
 | session | model / arm | snapshots | blocks | deadline language |

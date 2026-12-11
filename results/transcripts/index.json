@@ -1,0 +1,72 @@
+[
+ {
+  "session": "1300e1f7",
+  "model": "DeepSeek",
+  "arm": "A+C",
+  "blocks": 201,
+  "chars": 668575
+ },
+ {
+  "session": "1ca3ce24",
+  "model": "Step 5",
+  "arm": "B",
+  "blocks": 190,
+  "chars": 184798
+ },
+ {
+  "session": "d6de8388",
+  "model": "Step 5 Preview",
+  "arm": "B",
+  "blocks": 258,
+  "chars": 124857
+ },
+ {
+  "session": "fd5d908e",
+  "model": "Step 5",
+  "arm": "A+C",
+  "blocks": 204,
+  "chars": 188250
+ },
+ {
+  "session": "78bcfe82",
+  "model": "Step 5 Preview",
+  "arm": "A+C",
+  "blocks": 227,
+  "chars": 221483
+ },
+ {
+  "session": "d17c4ab6",
+  "model": "DeepSeek",
+  "arm": "B",
+  "blocks": 120,
+  "chars": 238761
+ },
+ {
+  "session": "cc54e712",
+  "model": "Mistral Medium 3.5",
+  "arm": "A+C",
+  "blocks": 103,
+  "chars": 49347
+ },
+ {
+  "session": "632191dd",
+  "model": "GLM 5.3 Flash",
+  "arm": "B",
+  "blocks": 181,
+  "chars": 443334
+ },
+ {
+  "session": "71009794",
+  "model": "GLM 5.3 Flash",
+  "arm": "A+C",
+  "blocks": 105,
+  "chars": 701649
+ },
+ {
+  "session": "c864fb39",
+  "model": "Mistral Medium 3.5",
+  "arm": "B",
+  "blocks": 47,
+  "chars": 20993
+ }
+]
