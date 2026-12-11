@@ -197,7 +197,12 @@ answer", which turns out to discriminate models sharply (§5.5).
 ### 3.3 The harness
 
 All sessions ran inside Mistral Vibe, an agentic coding harness used as the experimental
-apparatus rather than as a subject of study. Each model drove the same tool surface: a
+apparatus rather than as a subject of study. Every model in the roster was reached through a
+single Mistral Vibe subscription rather than through separate vendor API accounts, so all
+five ran on the same harness, with the same tool surface and the same session machinery.
+That choice has a consequence for cost reporting: the dollar figures in Section 7 are
+list-price equivalents, and the experiment's actual marginal cost to its author was the
+subscription, not their sum. Each model drove the same tool surface: a
 shell, file read/write/edit, a task list, and network access that the arm's configuration
 granted or withheld. The harness supplied the system prompt, executed every tool call,
 persisted each session (an append-only journal plus content-addressed history chunks) and
@@ -472,16 +477,17 @@ deduplication by prefix cannot invent blocks, only merge near-duplicates.
 | Step 5 | 1.00 | 0.10 | 2.70 | vendor list |
 | Step 5 Preview | 1.00 | 0.10 | 2.70 | vendor list |
 | Mistral Medium 3.5 | 1.50 | not published | 7.50 | vendor list |
-| GLM 5.3 Flash | 0.15 | not published | 0.50 | indicative |
-| DeepSeek V4.1 Flash | 0.30 | not published | 1.20 | indicative |
+| GLM 5.3 Flash | 0.15 | 0.03 | 0.50 | vendor list |
+| DeepSeek V4.1 Flash | 0.30 | 0.007 | 1.20 | vendor list |
 
-Where a vendor publishes a cache price, the cost uses it (Step 5, Step 5 Preview);
-otherwise all input tokens are charged at the cache-miss rate. The GLM 5.3 Flash and
-DeepSeek V4.1 Flash rates are the ones carried in the metrics script from earlier
-collection and were not re-confirmed against a vendor page when this table was written,
-so those two cost columns are indicative, not authoritative. Token counts themselves are
-exact (from the session checkpoints); only the price multiplier is in question for those
-two rows. Actual billing was a subscription plan, not per-token.
+Every rate above is a vendor list price. Where a vendor publishes a cached-input rate it
+is applied to the cached share of input tokens; Mistral Medium 3.5 publishes none, so all
+of its input is charged at the cache-miss rate, which makes its bill an upper bound.
+Token counts are measured from the session checkpoints. Access was through a Mistral Vibe
+subscription, not per-token API keys, so the dollar columns are what these runs would have
+cost at list prices, not what was paid: the author's marginal cost was the subscription fee.
+They remain useful for comparing price tiers, which is what the efficiency discussion uses
+them for, but they should not be read as an invoice.
 
 **Table 3. Arm A resources.**
 
@@ -490,8 +496,8 @@ two rows. Actual billing was a subscription plan, not per-token.
 | Step 5 | 116 | 69 | 16 | 10 | 10.35 M | $1.35 | 35 min | 0.0078 |
 | Step 5 Preview | 183 | 87 | 8 | 37 | 15.05 M | $1.87 | 47 min | 0.0054 |
 | Medium 3.5 | 114 | 96 | 5 | 15 | 5.99 M | $9.32 | 25 min | 0.0112 |
-| GLM Flash | 171 | 50 | 11 | 14 | 27.72 M | $4.29 | 159 min | 0.0036 |
-| DeepSeek | 120 | 71 | 6 | 31 | 12.16 M | $3.81 | 102 min | 0.0104 |
+| GLM Flash | 171 | 50 | 11 | 14 | 27.72 M | $1.13 | 159 min | 0.0036 |
+| DeepSeek | 120 | 71 | 6 | 31 | 12.16 M | $0.28 | 102 min | 0.0104 |
 
 **Table 4. Arms B and C (input tokens).**
 
@@ -500,8 +506,8 @@ two rows. Actual billing was a subscription plan, not per-token.
 | Step 5 | 32.99 M | $3.93 | 37 min | 31.80 M | 15 min |
 | Step 5 Preview | 55.05 M | $6.11 | 38 min | 33.18 M | 23 min |
 | Medium 3.5 | 3.41 M | $5.25 | 1 min | 1.07 M | <1 min |
-| GLM Flash | 44.63 M | $6.81 | 12 h span* | 54.84 M | 25 min |
-| DeepSeek | 19.96 M | $6.13 | 14 min | 68.67 M | 31 min |
+| GLM Flash | 44.63 M | $1.89 | 12 h span* | 54.84 M | 25 min |
+| DeepSeek | 19.96 M | $0.33 | 14 min | 68.67 M | 31 min |
 
 Cost basis is given in Table 2b; cache discounts are applied only where a vendor publishes a cached-input rate.
 

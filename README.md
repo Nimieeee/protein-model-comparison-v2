@@ -305,8 +305,9 @@ snapshot); blocks deduplicated by prefix.
 
 Input tokens are session-cumulative checkpoint totals; wall-clock for Arm A is recorded
 active time, for arms B/C the output-mtime window (Arm A windows include idle waits for
-nudges, so active time is the honest comparison). Cost is a per-token equivalent at
-public list prices where published; actual billing was a subscription plan.
+nudges, so active time is the honest comparison). Cost columns are list-price equivalents including cached-input rates where published.
+All five models were reached through one Mistral Vibe subscription, so these are not
+invoices: the marginal cost of the experiment was the subscription, not the sum below.
 
 **Arm A (closed book):**
 
@@ -315,8 +316,8 @@ public list prices where published; actual billing was a subscription plan.
 | Step 5 | 116 | 69 | 16 | 10 | 10.35M | $1.35 | 35 min | 0.0078 |
 | Step 5 Preview | 183 | 87 | 8 | 37 | 15.05M | $1.87 | 47 min | 0.0054 |
 | Mistral Medium 3.5 | 114 | 96 | 5 | 15 | 5.99M | $9.32 | 25 min | 0.0112 |
-| GLM 5.3 Flash | 171 | 50 | 11 | 14 | 27.72M | $4.29 | 159 min | 0.0036 |
-| DeepSeek V4.1 Flash | 120 | 71 | 6 | 31 | 12.16M | $3.81 | 102 min | 0.0104 |
+| GLM 5.3 Flash | 171 | 50 | 11 | 14 | 27.72M | $1.13 | 159 min | 0.0036 |
+| DeepSeek V4.1 Flash | 120 | 71 | 6 | 31 | 12.16M | $0.28 | 102 min | 0.0104 |
 
 **Arms B and C (input tokens):**
 
@@ -325,8 +326,8 @@ public list prices where published; actual billing was a subscription plan.
 | Step 5 | 32.99M | $3.93 | 37 min | 31.80M | 15 min |
 | Step 5 Preview | 55.05M | $6.11 | 38 min | 33.18M | 23 min |
 | Mistral Medium 3.5 | 3.41M | $5.25 | 1 min | 1.07M | <1 min |
-| GLM 5.3 Flash | 44.63M | $6.81 | 714 min span* | 54.84M | 25 min |
-| DeepSeek V4.1 Flash | 19.96M | $6.13 | 14 min | 68.67M | 31 min |
+| GLM 5.3 Flash | 44.63M | $1.89 | 714 min span* | 54.84M | 25 min |
+| DeepSeek V4.1 Flash | 19.96M | $0.33 | 14 min | 68.67M | 31 min |
 
 \* Flash's Arm B mtime span includes a ~12 h idle gap between its false-completion stop and
 the resumed run; active compute was tens of minutes.

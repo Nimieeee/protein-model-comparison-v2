@@ -281,14 +281,20 @@ committed to an answer”, which turns out to discriminate models sharply
 (§5.5).</p>
 <h3 id="the-harness">3.3 The harness</h3>
 <p>All sessions ran inside Mistral Vibe, an agentic coding harness used
-as the experimental apparatus rather than as a subject of study. Each
-model drove the same tool surface: a shell, file read/write/edit, a task
-list, and network access that the arm’s configuration granted or
-withheld. The harness supplied the system prompt, executed every tool
-call, persisted each session (an append-only journal plus
-content-addressed history chunks) and recorded token usage per
-checkpoint. The reasoning census in Section 6 was read from that store,
-not from the models’ own summaries.</p>
+as the experimental apparatus rather than as a subject of study. Every
+model in the roster was reached through a single Mistral Vibe
+subscription rather than through separate vendor API accounts, so all
+five ran on the same harness, with the same tool surface and the same
+session machinery. That choice has a consequence for cost reporting: the
+dollar figures in Section 7 are list-price equivalents, and the
+experiment’s actual marginal cost to its author was the subscription,
+not their sum. Each model drove the same tool surface: a shell, file
+read/write/edit, a task list, and network access that the arm’s
+configuration granted or withheld. The harness supplied the system
+prompt, executed every tool call, persisted each session (an append-only
+journal plus content-addressed history chunks) and recorded token usage
+per checkpoint. The reasoning census in Section 6 was read from that
+store, not from the models’ own summaries.</p>
 <p>Closed-book was enforced twice in Arm A: web tools were disabled in
 the harness configuration, and a pre-tool hook denied network commands.
 Both were verified in every session before the tasks began, by requiring
@@ -805,28 +811,29 @@ class="math inline">/<em>M</em><em>t</em><em>o</em><em>k</em>)|<em>C</em><em>a</
 <tr>
 <td>GLM 5.3 Flash</td>
 <td>0.15</td>
-<td>not published</td>
+<td>0.03</td>
 <td>0.50</td>
-<td>indicative</td>
+<td>vendor list</td>
 </tr>
 <tr>
 <td>DeepSeek V4.1 Flash</td>
 <td>0.30</td>
-<td>not published</td>
+<td>0.007</td>
 <td>1.20</td>
-<td>indicative</td>
+<td>vendor list</td>
 </tr>
 </tbody>
 </table>
-<p>Where a vendor publishes a cache price, the cost uses it (Step 5,
-Step 5 Preview); otherwise all input tokens are charged at the
-cache-miss rate. The GLM 5.3 Flash and DeepSeek V4.1 Flash rates are the
-ones carried in the metrics script from earlier collection and were not
-re-confirmed against a vendor page when this table was written, so those
-two cost columns are indicative, not authoritative. Token counts
-themselves are exact (from the session checkpoints); only the price
-multiplier is in question for those two rows. Actual billing was a
-subscription plan, not per-token.</p>
+<p>Every rate above is a vendor list price. Where a vendor publishes a
+cached-input rate it is applied to the cached share of input tokens;
+Mistral Medium 3.5 publishes none, so all of its input is charged at the
+cache-miss rate, which makes its bill an upper bound. Token counts are
+measured from the session checkpoints. Access was through a Mistral Vibe
+subscription, not per-token API keys, so the dollar columns are what
+these runs would have cost at list prices, not what was paid: the
+author’s marginal cost was the subscription fee. They remain useful for
+comparing price tiers, which is what the efficiency discussion uses them
+for, but they should not be read as an invoice.</p>
 <p><strong>Table 3. Arm A resources.</strong></p>
 <table style="width:100%;">
 <colgroup>
@@ -894,7 +901,7 @@ subscription plan, not per-token.</p>
 <td>11</td>
 <td>14</td>
 <td>27.72 M</td>
-<td>$4.29</td>
+<td>$1.13</td>
 <td>159 min</td>
 <td>0.0036</td>
 </tr>
@@ -905,7 +912,7 @@ subscription plan, not per-token.</p>
 <td>6</td>
 <td>31</td>
 <td>12.16 M</td>
-<td>$3.81</td>
+<td>$0.28</td>
 <td>102 min</td>
 <td>0.0104</td>
 </tr>
@@ -951,7 +958,7 @@ subscription plan, not per-token.</p>
 <tr>
 <td>GLM Flash</td>
 <td>44.63 M</td>
-<td>$6.81</td>
+<td>$1.89</td>
 <td>12 h span*</td>
 <td>54.84 M</td>
 <td>25 min</td>
@@ -959,7 +966,7 @@ subscription plan, not per-token.</p>
 <tr>
 <td>DeepSeek</td>
 <td>19.96 M</td>
-<td>$6.13</td>
+<td>$0.33</td>
 <td>14 min</td>
 <td>68.67 M</td>
 <td>31 min</td>
