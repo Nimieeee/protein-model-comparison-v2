@@ -41,6 +41,8 @@ img { max-width: 100%; height: auto; }
 .caption em { font-style: normal; font-weight: bold; }
 
 .tableblock { page-break-inside: auto; margin: 9pt 0 11pt 0; }
+.tableblock.master { page-break-inside: avoid; }
+td[rowspan] { vertical-align: top; font-weight: normal; }
 .tcaption { font-size: 8.6pt; text-align: left; margin: 0 0 4pt 0; }
 .tcaption strong { font-weight: bold; }
 table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.25;
@@ -63,7 +65,7 @@ sup { font-size: 7pt; }
 <header class="titleblock">
   <h1>Can Language Models Execute Computational Biology? A Controlled Evaluation Across Protein Design, Variant-Effect Prediction and Molecular Docking</h1>
   <p class="authors">Toluwanimi Odunewu</p>
-  <p class="affil">Independent researcher</p>
+  <p class="affil">AiSynth Labs</p>
   <p class="date">11 December 2026</p>
 </header>
 <section class="abstract"><h2>Abstract</h2>
@@ -71,13 +73,14 @@ sup { font-size: 7pt; }
 Mistral Medium 3.5, GLM 5.3 Flash and DeepSeek V4.1 Flash, on three
 protein-modelling tasks with objective, publicly deposited answers:
 inverse folding (10 backbones; native-sequence recovery), variant-effect
-ranking (10 × 50 substitutions; Spearman against measured ΔΔG), and
-blind ligand docking (20 cases; receptor-aligned heavy-atom RMSD ≤ 2 Å).
-Each model runs under three conditions: <strong>closed book</strong>
-(network disabled), <strong>tools enabled</strong> (fresh session), and
-<strong>tools enabled with its own closed-book work in context</strong>
-(the same session resumed). Every output is scored by a pipeline written
-before and independently of the models, with native controls at 0.000 Å,
+ranking (10 × 50 substitutions; Spearman against measured changes in
+folding free energy), and blind ligand docking (20 cases;
+receptor-aligned heavy-atom RMSD ≤ 2 Å). Each model runs under three
+conditions: <strong>closed book</strong> (network disabled),
+<strong>tools enabled</strong> (fresh session), and <strong>tools
+enabled with its own closed-book work in context</strong> (the same
+session resumed). Every output is scored by a pipeline written before
+and independently of the models, with native controls at 0.000 Å,
 chemical-validity readback, and a SHA-256 frozen raw snapshot. Finally,
 all 86 designed sequences were folded by Mol-1 to test whether they
 encode the target structures.</p>
@@ -394,7 +397,7 @@ alt="Performance overview" /><figcaption class="caption"><em>Figure 1. Performan
 Closed-book (blue) is uniformly poor; tools (green) and
 tools-with-memory (orange) reach near-perfect values wherever the answer
 is retrievable.</em></figcaption></figure>
-<div class="tableblock"><p class="tcaption"><strong>Table 1. Master results.</strong></p><table>
+<div class="tableblock master"><p class="tcaption"><strong>Table 1. Master results.</strong></p><table>
 <thead>
 <tr>
 <th>Model</th>
@@ -1039,8 +1042,9 @@ independently. A caveat accompanies round 1: a payload assembly error
 (§11.4) means no native-sequence positive control was folded; the
 rebuilt 77-job set includes per-job provenance for a clean round 2.</p>
 <figure><img src="figures/fig6_refold.png" alt="Refold" /><figcaption class="caption"><em>Figure 6. Best refold RMSD against Mol-1 pTM for all 86 uploaded
-designs. No design reaches the 2 Å line; confidence agrees with failure
-(r = −0.40).</em></figcaption></figure>
+designs. The dashed line marks 2 Å, the criterion for a successful
+refold to the target backbone. No design reaches it (best: 2.04 Å);
+confidence agrees with failure (r = −0.40).</em></figcaption></figure>
 <h2 id="threats-to-validity">10. Threats to validity</h2>
 <ol type="1">
 <li><strong>n = 1 per cell.</strong> Every comparison is a single run:

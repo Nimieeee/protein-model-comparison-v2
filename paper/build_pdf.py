@@ -57,6 +57,8 @@ img { max-width: 100%; height: auto; }
 .caption em { font-style: normal; font-weight: bold; }
 
 .tableblock { page-break-inside: auto; margin: 9pt 0 11pt 0; }
+.tableblock.master { page-break-inside: avoid; }
+td[rowspan] { vertical-align: top; font-weight: normal; }
 .tcaption { font-size: 8.6pt; text-align: left; margin: 0 0 4pt 0; }
 .tcaption strong { font-weight: bold; }
 table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.25;
@@ -80,7 +82,7 @@ sup { font-size: 7pt; }
 TITLE = "Can Language Models Execute Computational Biology? A Controlled Evaluation Across Protein Design, Variant-Effect Prediction and Molecular Docking"
 SUBTITLE = "performance, provenance, and failure modes under three levels of tool access"
 AUTHOR = "Toluwanimi Odunewu"
-AFFIL = "Independent researcher"
+AFFIL = "AiSynth Labs"
 DATE = "11 December 2026"
 
 
@@ -101,10 +103,40 @@ def decorate(html: str) -> str:
                   r'<figure>\1<figcaption class="caption">\2</figcaption></figure>',
                   html, flags=re.S)
     # bind each table caption to the table that follows it, so they never split
+    def bind_table(m):
+        caption = m.group(1)
+        trailing = m.group(2)
+        table = m.group(3)
+        cls = 'tableblock master' if caption.startswith('Table 1.') else 'tableblock'
+        if cls == 'tableblock master':
+            table = group_model_rows(table)
+        return (f'<div class="{cls}"><p class="tcaption"><strong>{caption}</strong>'
+                f'{trailing}</p>{table}</div>')
+
     html = re.sub(r'<p>\s*<strong>(Table [0-9]+[a-z]?\.[^<]*)</strong>([^<]*)</p>\s*(<table[^>]*>.*?</table>)',
-                  r'<div class="tableblock"><p class="tcaption"><strong>\1</strong>\2</p>\3</div>',
-                  html, flags=re.S)
+                  bind_table, html, flags=re.S)
     return html
+
+
+def group_model_rows(table: str) -> str:
+    """For the master table only: rowspan each model name over its three arm rows."""
+    row_re = re.compile(r'<tr>.*?</tr>', re.S)
+    rows = row_re.findall(table)
+    if len(rows) != 15:
+        return table
+    cell_re = re.compile(r'(<tr>)\s*<td>(.*?)</td>', re.S)
+    out, i = [], 0
+    while i < len(rows):
+        m = cell_re.match(rows[i])
+        if not m or m.group(2) != cell_re.match(rows[i+1]).group(2) or \
+           m.group(2) != cell_re.match(rows[i+2]).group(2):
+            out.append(rows[i]); i += 1; continue
+        model = m.group(2)
+        out.append(rows[i].replace(f'<td>{model}</td>', f'<td rowspan="3">{model}</td>', 1))
+        out.append(rows[i+1].replace(f'<td>{model}</td>', '', 1))
+        out.append(rows[i+2].replace(f'<td>{model}</td>', '', 1))
+        i += 3
+    return row_re.sub(lambda _: out.pop(0), table)
 
 
 def main() -> None:

@@ -9,7 +9,7 @@
 I benchmark five large language models, Step 5, Step 5 Preview, Mistral Medium 3.5,
 GLM 5.3 Flash and DeepSeek V4.1 Flash, on three protein-modelling tasks with objective,
 publicly deposited answers: inverse folding (10 backbones; native-sequence recovery),
-variant-effect ranking (10 × 50 substitutions; Spearman against measured ΔΔG), and blind
+variant-effect ranking (10 × 50 substitutions; Spearman against measured changes in folding free energy), and blind
 ligand docking (20 cases; receptor-aligned heavy-atom RMSD ≤ 2 Å). Each model runs under
 three conditions: **closed book** (network disabled), **tools enabled** (fresh session),
 and **tools enabled with its own closed-book work in context** (the same session resumed).
