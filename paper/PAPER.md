@@ -359,7 +359,8 @@ searchable fingerprint.
 ![Quality by position](figures/fig7_position.png)
 
 *Figure 7. Docking RMSD by case index, Arm A. Only DeepSeek trends worse late
-(r = +0.29; mean 18.2 Å for cases 1–10, 27.8 Å for 11–20). GLM Flash has no per-case
+(r = +0.29; mean 18.2 Å for cases 1–10, 27.8 Å for 11–20). The dashed line is the 2 Å
+success threshold; no case in any model comes within a factor of two of it. GLM Flash has no per-case
 series because its closed-book poses were scored in aggregate only (Appendix B).*
 
 Its reasoning names the defect and the fix:

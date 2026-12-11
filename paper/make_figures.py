@@ -258,9 +258,17 @@ for m in MODELS:
     if len(ks) >= 10:
         ax.plot([int(k.split('_')[1]) for k in ks], [pc[k] for k in ks],
                 marker='o', ms=1.8, lw=0.8, color=col, label=LABEL[m])
-ax.axhline(2, ls='--', c='#8c8c8c', lw=0.7)
+ax.axhline(2, ls='--', c='#D55E00', lw=0.9)
+ax.text(20.4, 2.2, '2 Å success threshold\n(nothing reaches it)', fontsize=6,
+        color='#D55E00', ha='right', va='bottom')
+ax.set_yscale('log')
+ax.set_yticks([5, 10, 20, 50])
+ax.get_yaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
+ax.minorticks_off()
+ax.set_ylim(1.7, 80)
+ax.set_xlim(0.5, 20.5)
 ax.set_xlabel('docking case index', fontsize=7.5)
-ax.set_ylabel('RMSD (Å)', fontsize=7.5)
+ax.set_ylabel('RMSD (Å), log scale', fontsize=7.5)
 ax.set_xticks([1, 5, 10, 15, 20])
 ax.legend(fontsize=6, ncol=4, loc='upper center', bbox_to_anchor=(0.5, 1.15))
 ax.grid(color='#ededed', linewidth=0.5)
