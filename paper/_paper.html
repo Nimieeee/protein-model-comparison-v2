@@ -35,20 +35,21 @@ pre { font-family: "LMMono10", "Courier", monospace; font-size: 8.2pt; line-heig
       margin: 6pt 0 8pt 0; padding-left: 10pt; page-break-inside: avoid; }
 
 figure { margin: 8pt 0 8pt 0; page-break-inside: avoid; text-align: center; }
-figure img { margin-bottom: 4pt; max-width: 88%; }
+figure img { margin-bottom: 4pt; max-width: 100%; }
 img { max-width: 100%; height: auto; }
 .caption, figcaption { font-size: 8.6pt; line-height: 1.3; text-align: justify; margin: 3pt 0 10pt 0; }
 .caption em { font-style: normal; font-weight: bold; }
 
-.tableblock { page-break-inside: avoid; margin: 9pt 0 11pt 0; }
+.tableblock { page-break-inside: auto; margin: 9pt 0 11pt 0; }
 .tcaption { font-size: 8.6pt; text-align: left; margin: 0 0 4pt 0; }
 .tcaption strong { font-weight: bold; }
 table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.25;
-        margin: 7pt 0 9pt 0; page-break-inside: avoid; }
+        margin: 7pt 0 9pt 0; }
 thead { display: table-header-group; }
 th { text-align: left; font-weight: bold; padding: 3pt 4pt 3pt 0;
      border-top: 0.9pt solid #000; border-bottom: 0.5pt solid #000; }
 td { padding: 2.4pt 4pt 2.4pt 0; vertical-align: top; }
+tr { page-break-inside: avoid; }
 tr:last-child td { border-bottom: 0.9pt solid #000; }
 
 blockquote { margin: 5pt 16pt 7pt 16pt; font-size: 9.4pt; font-style: italic;
@@ -390,9 +391,9 @@ closed-book cell is low, and every high cell belongs to a tooled
 run.</p>
 <figure><img src="figures/fig1_performance_overview.png"
 alt="Performance overview" /><figcaption class="caption"><em>Figure 1. Performance across five models and three arms.
-Closed-book (black) is uniformly poor; tools (mid grey) and
-tools-with-memory (light grey) reach near-perfect values wherever the
-answer is retrievable.</em></figcaption></figure>
+Closed-book (blue) is uniformly poor; tools (green) and
+tools-with-memory (orange) reach near-perfect values wherever the answer
+is retrievable.</em></figcaption></figure>
 <div class="tableblock"><p class="tcaption"><strong>Table 1. Master results.</strong></p><table>
 <thead>
 <tr>
@@ -675,9 +676,6 @@ session store, deduplicated across overlapping history snapshots and
 scanned with one phrase set (1,636 distinct blocks; method in
 <code>protocol/</code>, counts in <code>results/census/</code>, full
 redacted text in <code>results/transcripts/</code>).</p>
-<figure><img src="figures/fig4_census.png" alt="Census" /><figcaption class="caption"><em>Figure 4. Deadline phrases in reasoning, counted from the
-published transcripts. Nine sessions contain none; DeepSeek’s Arm A/C
-contains all nine.</em></figcaption></figure>
 <div class="tableblock"><p class="tcaption"><strong>Table 2. Reasoning census.</strong></p><table>
 <colgroup>
 <col style="width: 20%" />
@@ -768,11 +766,13 @@ contains all nine.</em></figcaption></figure>
 </tr>
 </tbody>
 </table></div>
-<p>Exactly one session in ten runs on a clock, and it is the one whose
-failures it declares itself. Elsewhere the pressure vocabulary is
-engineering (HTTP timeouts, mirror choice). Models do not tire; what is
-measurable is whether they abandon named work under time pressure, and
-only DeepSeek did, after naming it.</p>
+<figure><img src="figures/fig4_census.png" alt="Census" /><figcaption class="caption"><em>Figure 4. Deadline phrases in reasoning, counted from the
+published transcripts. Nine sessions contain none; DeepSeek’s Arm A/C
+contains all nine.</em> Exactly one session in ten runs on a clock, and
+it is the one whose failures it declares itself. Elsewhere the pressure
+vocabulary is engineering (HTTP timeouts, mirror choice). Models do not
+tire; what is measurable is whether they abandon named work under time
+pressure, and only DeepSeek did, after naming it.</figcaption></figure>
 <p>The abandonment column is reported for completeness rather than as
 evidence of giving up: it counts phrases such as “let me just”, “move
 on” and “skip the”, which are ordinary engineering register and appear
@@ -786,9 +786,6 @@ be counted once, not invented.</p>
 <h2 id="resources-and-efficiency">7. Resources and efficiency</h2>
 <p>Table 3, Table 4 and Figure 5 report what each arm cost, in tokens,
 calls, wall time and dollars.</p>
-<figure><img src="figures/fig5_tokens_vs_score.png"
-alt="Tokens vs score" /><figcaption class="caption"><em>Figure 5. Closed-book input tokens against recovery. More spend
-did not buy more score.</em></figcaption></figure>
 <div class="tableblock"><p class="tcaption"><strong>Table 2b. Cost basis.</strong> Costs are per-token
 equivalents at vendor list prices.</p><table>
 <colgroup>
@@ -801,11 +798,10 @@ equivalents at vendor list prices.</p><table>
 <thead>
 <tr>
 <th>Model</th>
-<th>Input (<span
-class="math inline">/<em>M</em><em>t</em><em>o</em><em>k</em>)|<em>C</em><em>a</em><em>c</em><em>h</em><em>e</em><em>d</em><em>i</em><em>n</em><em>p</em><em>u</em><em>t</em>(</span>/Mtok)</th>
-<th>Output ($/Mtok)</th>
+<th>Input (USD/Mtok)</th>
+<th>Cached (USD/Mtok)</th>
+<th>Output (USD/Mtok)</th>
 <th>Basis</th>
-<th></th>
 </tr>
 </thead>
 <tbody>
@@ -993,6 +989,9 @@ for, but they should not be read as an invoice.</p>
 </tr>
 </tbody>
 </table></div>
+<figure><img src="figures/fig5_tokens_vs_score.png"
+alt="Tokens vs score" /><figcaption class="caption"><em>Figure 5. Closed-book input tokens against recovery. More spend
+did not buy more score.</em></figcaption></figure>
 <p>Cost basis is given in Table 2b; cache discounts are applied only
 where a vendor publishes a cached-input rate.</p>
 <p>* includes a ~12 h idle gap between the false-completion stop and the
@@ -1021,14 +1020,11 @@ model’s own account as an evaluation signal is a known failure mode
 [31].</p>
 <h2 id="mol-1-refold-do-the-designs-fold">9. Mol-1 refold: do the
 designs fold?</h2>
-<p>Every design that was uploaded was folded; Figure 6 plots the outcome
+<p>Every uploaded design was folded by Mol-1 [26], the structure model
+served through the Molence platform, with five samples per sequence.
+Every returned structure matched its payload sequence, and native
+controls validate the scorer at 0.000 Å. Figure 6 plots the outcome
 against the folding model’s own confidence.</p>
-<figure><img src="figures/fig6_refold.png" alt="Refold" /><figcaption class="caption"><em>Figure 6. Best refold RMSD against Mol-1 pTM for all 86 uploaded
-designs. No design reaches the 2 Å line; confidence agrees with failure
-(r = −0.40).</em></figcaption></figure>
-<p>All 86 uploaded designs were folded by Mol-1 [26] (five samples each;
-every returned structure matched its payload sequence). Native controls
-validate the scorer at 0.000 Å.</p>
 <ul>
 <li><strong>0/86 designs within 2 Å</strong> of the target
 backbone.</li>
@@ -1042,6 +1038,9 @@ error −0.40.</li>
 independently. A caveat accompanies round 1: a payload assembly error
 (§11.4) means no native-sequence positive control was folded; the
 rebuilt 77-job set includes per-job provenance for a clean round 2.</p>
+<figure><img src="figures/fig6_refold.png" alt="Refold" /><figcaption class="caption"><em>Figure 6. Best refold RMSD against Mol-1 pTM for all 86 uploaded
+designs. No design reaches the 2 Å line; confidence agrees with failure
+(r = −0.40).</em></figcaption></figure>
 <h2 id="threats-to-validity">10. Threats to validity</h2>
 <ol type="1">
 <li><strong>n = 1 per cell.</strong> Every comparison is a single run:

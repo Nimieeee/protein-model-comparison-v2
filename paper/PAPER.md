@@ -262,8 +262,8 @@ low, and every high cell belongs to a tooled run.
 
 ![Performance overview](figures/fig1_performance_overview.png)
 
-*Figure 1. Performance across five models and three arms. Closed-book (black) is uniformly poor; tools (mid grey)
-and tools-with-memory (light grey) reach near-perfect values wherever the answer is
+*Figure 1. Performance across five models and three arms. Closed-book (blue) is uniformly poor; tools (green)
+and tools-with-memory (orange) reach near-perfect values wherever the answer is
 retrievable.*
 
 **Table 1. Master results.**
@@ -450,10 +450,6 @@ deduplicated across overlapping history snapshots and scanned with one phrase se
 (1,636 distinct blocks; method in `protocol/`, counts in `results/census/`, full redacted text in
 `results/transcripts/`).
 
-![Census](figures/fig4_census.png)
-
-*Figure 4. Deadline phrases in reasoning, counted from the published transcripts. Nine
-sessions contain none; DeepSeek's Arm A/C contains all nine.*
 
 **Table 2. Reasoning census.**
 
@@ -470,6 +466,10 @@ sessions contain none; DeepSeek's Arm A/C contains all nine.*
 | 71009794 | GLM Flash A+C | 105 | 0 | 17 |
 | c864fb39 | Medium B | 47 | 0 | 1 |
 
+![Census](figures/fig4_census.png)
+
+*Figure 4. Deadline phrases in reasoning, counted from the published transcripts. Nine
+sessions contain none; DeepSeek's Arm A/C contains all nine.*
 Exactly one session in ten runs on a clock, and it is the one whose failures it declares
 itself. Elsewhere the pressure vocabulary is engineering (HTTP timeouts, mirror choice).
 Models do not tire; what is measurable is whether they abandon named work under time
@@ -490,13 +490,10 @@ in the harness store would be counted once, not invented.
 Table 3, Table 4 and Figure 5 report what each arm cost, in tokens, calls, wall time and
 dollars.
 
-![Tokens vs score](figures/fig5_tokens_vs_score.png)
-
-*Figure 5. Closed-book input tokens against recovery. More spend did not buy more score.*
 
 **Table 2b. Cost basis.** Costs are per-token equivalents at vendor list prices.
 
-| Model | Input ($/Mtok) | Cached input ($/Mtok) | Output ($/Mtok) | Basis |
+| Model | Input (USD/Mtok) | Cached (USD/Mtok) | Output (USD/Mtok) | Basis |
 |---|---|---|---|---|
 | Step 5 | 1.00 | 0.10 | 2.70 | vendor list |
 | Step 5 Preview | 1.00 | 0.10 | 2.70 | vendor list |
@@ -533,6 +530,11 @@ them for, but they should not be read as an invoice.
 | GLM Flash | 44.63 M | $1.89 | 12 h span* | 54.84 M | 25 min |
 | DeepSeek | 19.96 M | $0.33 | 14 min | 68.67 M | 31 min |
 
+![Tokens vs score](figures/fig5_tokens_vs_score.png)
+
+*Figure 5. Closed-book input tokens against recovery. More spend did not buy more score.*
+
+
 Cost basis is given in Table 2b; cache discounts are applied only where a vendor publishes a cached-input rate.
 
 \* includes a ~12 h idle gap between the false-completion stop and the resumed run.
@@ -557,16 +559,10 @@ signal is a known failure mode [31].
 
 ## 9. Mol-1 refold: do the designs fold?
 
-Every design that was uploaded was folded; Figure 6 plots the outcome against the folding
-model's own confidence.
-
-![Refold](figures/fig6_refold.png)
-
-*Figure 6. Best refold RMSD against Mol-1 pTM for all 86 uploaded designs. No design
-reaches the 2 Å line; confidence agrees with failure (r = −0.40).*
-
-All 86 uploaded designs were folded by Mol-1 [26] (five samples each; every returned structure
-matched its payload sequence). Native controls validate the scorer at 0.000 Å.
+Every uploaded design was folded by Mol-1 [26], the structure model served through the
+Molence platform, with five samples per sequence. Every returned structure matched its payload
+sequence, and native controls validate the scorer at 0.000 Å. Figure 6 plots the outcome against
+the folding model's own confidence.
 
 - **0/86 designs within 2 Å** of the target backbone.
 - Best single job 2.04 Å (a 60-residue three-helix bundle, the easiest case); per-model
@@ -578,6 +574,11 @@ The designs do not encode the target folds, and the predictor says so independen
 caveat accompanies round 1: a payload assembly error (§11.4) means no native-sequence
 positive control was folded; the rebuilt 77-job set includes per-job provenance for a
 clean round 2.
+
+![Refold](figures/fig6_refold.png)
+
+*Figure 6. Best refold RMSD against Mol-1 pTM for all 86 uploaded designs. No design
+reaches the 2 Å line; confidence agrees with failure (r = −0.40).*
 
 ## 10. Threats to validity
 

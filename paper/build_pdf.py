@@ -51,20 +51,21 @@ pre { font-family: "LMMono10", "Courier", monospace; font-size: 8.2pt; line-heig
       margin: 6pt 0 8pt 0; padding-left: 10pt; page-break-inside: avoid; }
 
 figure { margin: 8pt 0 8pt 0; page-break-inside: avoid; text-align: center; }
-figure img { margin-bottom: 4pt; max-width: 88%; }
+figure img { margin-bottom: 4pt; max-width: 100%; }
 img { max-width: 100%; height: auto; }
 .caption, figcaption { font-size: 8.6pt; line-height: 1.3; text-align: justify; margin: 3pt 0 10pt 0; }
 .caption em { font-style: normal; font-weight: bold; }
 
-.tableblock { page-break-inside: avoid; margin: 9pt 0 11pt 0; }
+.tableblock { page-break-inside: auto; margin: 9pt 0 11pt 0; }
 .tcaption { font-size: 8.6pt; text-align: left; margin: 0 0 4pt 0; }
 .tcaption strong { font-weight: bold; }
 table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.25;
-        margin: 7pt 0 9pt 0; page-break-inside: avoid; }
+        margin: 7pt 0 9pt 0; }
 thead { display: table-header-group; }
 th { text-align: left; font-weight: bold; padding: 3pt 4pt 3pt 0;
      border-top: 0.9pt solid #000; border-bottom: 0.5pt solid #000; }
 td { padding: 2.4pt 4pt 2.4pt 0; vertical-align: top; }
+tr { page-break-inside: avoid; }
 tr:last-child td { border-bottom: 0.9pt solid #000; }
 
 blockquote { margin: 5pt 16pt 7pt 16pt; font-size: 9.4pt; font-style: italic;

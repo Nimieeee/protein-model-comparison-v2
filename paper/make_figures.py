@@ -60,7 +60,7 @@ def short(ax):
 
 
 # ---- Figure 1: overview, legend above the panels -------------------------
-fig, axes = plt.subplots(1, 3, figsize=(6.6, 2.3))
+fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.1))
 titles = ['Inverse folding\n(native recovery)', 'Variant ranking\n(Spearman)',
           'Blind docking\n(successes / 20)']
 x = np.arange(len(MODELS))
@@ -98,7 +98,7 @@ for m in MODELS:
         rows.append([pc.get('IF_%03d' % k, np.nan) for k in range(1, 11)])
         rowlab.append(f'{LABEL[m]} {arm}')
 M = np.array(rows)
-fig, ax = plt.subplots(figsize=(5.4, 3.9))
+fig, ax = plt.subplots(figsize=(6.4, 2.6))
 im = ax.imshow(M, cmap='viridis', vmin=0, vmax=1, aspect='auto')
 ax.set_xticks(range(10))
 ax.set_xticklabels(['%d' % k for k in range(1, 11)], fontsize=7)
@@ -126,7 +126,7 @@ fig.savefig(OUT / 'fig2_recovery_heatmap.png')
 plt.close(fig)
 
 # ---- Figure 3: docking ----------------------------------------------------
-fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0))
+fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.6))
 ax = axes[0]
 rng = np.random.RandomState(0)
 for i, m in enumerate(MODELS):
@@ -186,11 +186,11 @@ for s in ORDER:
             n += len(DEADLINE.findall(json.loads(line)['text']))
     vals.append(n)
 
-fig, ax = plt.subplots(figsize=(5.0, 2.8))
+fig, ax = plt.subplots(figsize=(5.8, 2.45))
 y = np.arange(len(ORDER))
 ax.barh(y, vals, color=['#D55E00' if v else '#C9D2DA' for v in vals], height=0.62)
 ax.set_yticks(y)
-ax.set_yticklabels([NAME[s] for s in ORDER], fontsize=6.8)
+ax.set_yticklabels([NAME[s] for s in ORDER], fontsize=7)
 ax.invert_yaxis()
 ax.set_xlim(0, 10)
 ax.set_xlabel('deadline phrases in reasoning', fontsize=7.5)
@@ -205,7 +205,7 @@ plt.close(fig)
 
 # ---- Figure 5: tokens vs score -------------------------------------------
 A = json.load(open(RESULTS / 'a_metrics_armA_only.json'))
-fig, ax = plt.subplots(figsize=(3.6, 2.8))
+fig, ax = plt.subplots(figsize=(4.4, 2.4))
 for m in MODELS:
     tok = (A[m].get('token_usage') or {}).get('input_tokens', 0) / 1e6
     fold = perf[m]['A'][0]
@@ -232,7 +232,7 @@ for r in rows:
     if 'ptm' in c and r.get('best') is not None:
         xs.append(c['ptm'])
         ys.append(r['best'])
-fig, ax = plt.subplots(figsize=(3.9, 2.8))
+fig, ax = plt.subplots(figsize=(5.2, 2.05))
 xs_m = []
 for r in rows:
     c = conf.get(r['job']) or {}
@@ -257,7 +257,7 @@ fig.savefig(OUT / 'fig6_refold.png')
 plt.close(fig)
 
 # ---- Figure 7: quality by position (single linear axis from zero) --------
-fig, ax = plt.subplots(figsize=(4.8, 3.0))
+fig, ax = plt.subplots(figsize=(5.2, 2.6))
 for m in MODELS:
     col = MODEL_COLORS[m]
     d = json.load(open(RESULTS / f'arm_a_{m}_scores.json'))
@@ -268,15 +268,12 @@ for m in MODELS:
                 marker='o', ms=1.9, lw=0.9, color=col, label=LABEL[m])
 
 ax.axhline(2, ls='--', c='#D55E00', lw=0.9, zorder=0)
-ax.annotate('2 Å success threshold, nothing reaches it',
-            xy=(10.5, 2), xytext=(10.5, 13),
-            fontsize=6, color='#D55E00', ha='center',
-            arrowprops=dict(arrowstyle='-', color='#D55E00', lw=0.6))
 ax.set_ylim(0, 70)
 ax.set_xlim(0.5, 20.5)
 ax.set_yticks([0, 10, 20, 30, 40, 50, 60, 70])
 ax.set_xticks([1, 5, 10, 15, 20])
-ax.set_xlabel('docking case index', fontsize=7.5)
+ax.set_xlabel('docking case index\n(dashed line: 2 Å success threshold, which nothing reaches)',
+              fontsize=7)
 ax.set_ylabel('ligand RMSD (Å)', fontsize=7.5)
 ax.legend(fontsize=6, ncol=4, loc='lower center', bbox_to_anchor=(0.5, 1.0))
 ax.grid(axis='y', color='#eeeeee', lw=0.5)
