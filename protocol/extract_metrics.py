@@ -18,15 +18,13 @@ from pathlib import Path
 SESSIONS = {
     "step5": "fd5d908e-d20a-bdb0-81f8-47c2bda4f53f",
     "step5preview": "78bcfe82-6f32-ac2d-225d-8435c6dc339a",
-    "large4": "8a86049c-6ac6-1b50-048c-e87650e1fc72",
     "medium35": "cc54e712-b90b-cc17-2c69-5536ca549103",
     "flash": "71009794-dbee-a274-9448-c121cf9b70f6",
     "deepseek": "1300e1f7-71ea-c21d-612d-68b22ef77207",
 }
 # USD per million tokens (input, output) where publicly listed.
 PRICES = {
-    "step5": None, "step5preview": None,
-    "large4": (0.7, 2.1), "medium35": (1.5, 7.5),
+    "step5": None, "step5preview": None, "medium35": (1.5, 7.5),
     "flash": (0.15, 0.5), "deepseek": (0.3, 1.2),
 }
 

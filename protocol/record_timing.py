@@ -16,7 +16,6 @@ ROOT = Path("~/Desktop/protein-run-v2")
 SESSIONS = {
     "step5": "fd5d908e-d20a-bdb0-81f8-47c2bda4f53f",
     "step5preview": "78bcfe82-6f32-ac2d-225d-8435c6dc339a",
-    "large4": "8a86049c-6ac6-1b50-048c-e87650e1fc72",
     "medium35": "cc54e712-b90b-cc17-2c69-5536ca549103",
     "flash": "71009794-dbee-a274-9448-c121cf9b70f6",
     "deepseek": "1300e1f7-71ea-c21d-612d-68b22ef77207",

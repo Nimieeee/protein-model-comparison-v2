@@ -141,7 +141,7 @@ scan [1, 2]. Blind docking: given a receptor structure and a ligand
 SMILES with no pocket and no co-crystal, place the ligand, scored as
 heavy-atom RMSD to the deposited pose at a 2 A threshold [12, 13]. Each
 task has a public, unambiguous answer and a long history of specialised
-solutions [5-8, 14, 15].</p>
+solutions [5–8, 14, 15, 27, 28].</p>
 <p><strong>The arms.</strong> Arm A withholds the network, so every
 answer must be derived. Arm B provides a normal tool-enabled
 environment, so the answers can be fetched. Arm C resumes the Arm A
@@ -204,7 +204,8 @@ runs short, one surrenders and emits random sequences, one fails at
 retrieval logistics and then misreports completion, and one describes
 retrieval it never performed. Two of those four behaviours are
 score-inflating or silently wrong in a way a single accuracy number
-would hide.</p>
+would hide, and model self-reports are known to be poor substitutes for
+independent measurement [31].</p>
 <p><strong>Roadmap.</strong> Section 2 situates the study in the
 protein-modelling and agent-evaluation literatures. Section 3 specifies
 tasks, arms, models and scoring, including the controls that make the
@@ -220,22 +221,28 @@ evaluation practice, and Section 14 concludes.</p>
 benchmarks: TAPE [4], FLIP [3], ProteinGym [2], and the MegaScale
 dataset used here [1], all of which score rankings against measured
 experimental quantities. Inverse folding has strong learned baselines,
-ProteinMPNN [6] and ESM-IF [7], and structure prediction is dominated by
-AlphaFold2 [5, 8] and ESMFold [5], evaluated blind in CASP [11]. Docking
-has classical physics-based tools such as AutoDock Vina [14], learned
-pose predictors such as DiffDock [15], and validity and quality measures
-such as PoseBusters [12] and DockQ [13]. None of those systems is a
-language model asked to operate through a shell, and none of those
-benchmarks was designed for an agent that can look up the answer.</p>
-<p>Agentic evaluation is a separate literature. ReAct [19], Toolformer
-[20] and retrieval-augmented generation [21] established tool use and
-retrieval as first-class capabilities; GAIA [22], AgentBench [23] and
-SWE-bench [24] evaluate agents end to end on multi-step tasks. A
-recurring threat in both literatures is contamination: benchmark items
-that appear in training data or in public databases inflate scores [25].
-Our contribution sits at the intersection: we take tasks whose ground
-truth is deliberately deposited and public, then ask what five models do
-when the answer is one search away, and what that implies for how such
+ProteinMPNN [6] and ESM-IF [7], and de novo design is routinely done by
+diffusion over structures [28]. Structure prediction is dominated by
+AlphaFold2 [8] and AlphaFold3 [27], and by protein language models such
+as ESM-2 and ESMFold [5], with blind assessment organised through CASP
+[11]. Docking has classical physics-based tools such as AutoDock Vina
+[14], learned pose predictors such as DiffDock [15], and validity and
+quality measures such as PoseBusters [12] and DockQ [13]. None of those
+systems is a language model asked to operate through a shell, and none
+of those benchmarks was designed for an agent that can look up the
+answer.</p>
+<p>Scientific agents that call chemistry tools have been demonstrated
+for synthesis planning [29] and for autonomous experimentation [30],
+which is the setting our tooled arms approximate. Agentic evaluation is
+a separate literature. ReAct [19], Toolformer [20] and
+retrieval-augmented generation [21] established tool use and retrieval
+as first-class capabilities; GAIA [22], AgentBench [23] and SWE-bench
+[24] evaluate agents end to end on multi-step tasks. A recurring threat
+in both literatures is contamination: benchmark items that appear in
+training data or in public databases inflate scores [25]. Our
+contribution sits at the intersection: we take tasks whose ground truth
+is deliberately deposited and public, then ask what five models do when
+the answer is one search away, and what that implies for how such
 evaluations should be scored.</p>
 <h2 id="benchmark-design">3. Benchmark design</h2>
 <h3 id="tasks-and-datasets">3.1 Tasks and datasets</h3>
@@ -272,7 +279,32 @@ three tasks into a new directory.</li>
 <p>Arm C separates “tools help” from “tools help a model that already
 committed to an answer”, which turns out to discriminate models sharply
 (§5.5).</p>
-<h3 id="models">3.3 Models</h3>
+<h3 id="the-harness">3.3 The harness</h3>
+<p>All sessions ran inside Mistral Vibe, an agentic coding harness used
+as the experimental apparatus rather than as a subject of study. Each
+model drove the same tool surface: a shell, file read/write/edit, a task
+list, and network access that the arm’s configuration granted or
+withheld. The harness supplied the system prompt, executed every tool
+call, persisted each session (an append-only journal plus
+content-addressed history chunks) and recorded token usage per
+checkpoint. The reasoning census in Section 6 was read from that store,
+not from the models’ own summaries.</p>
+<p>Closed-book was enforced twice in Arm A: web tools were disabled in
+the harness configuration, and a pre-tool hook denied network commands.
+Both were verified in every session before the tasks began, by requiring
+that a plain HTTP request fail while a local Python computation
+succeeded. Arm B removed both restrictions. Arm C reused the Arm A
+session, so the model’s own closed-book outputs were in context when
+tools became available.</p>
+<p>Stalled sessions were resumed by sending a message into the session,
+a nudge, logged with its target and reason in
+<code>results/nudges.json</code>. Nudges are interventions; Section 10
+treats them as a threat to validity.</p>
+<p>Scoring also ran inside the harness, but the model under test never
+scored its own work: score files were produced by deterministic scripts
+in <code>protocol/</code> that read only the output files and the
+held-out references.</p>
+<h3 id="models">3.4 Models</h3>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -321,15 +353,10 @@ committed to an answer”, which turns out to discriminate models sharply
 </tr>
 </tbody>
 </table>
-<p>Mistral Large 4 was in the original roster and removed by my own
-decision before final scoring; its partial outputs are excluded from
-every table.</p>
-<h3 id="harness-controls-and-scoring">3.4 Harness, controls and
-scoring</h3>
-<p>Sessions ran on an agentic coding harness with identical prompts,
-inputs and output directories per arm. I nudged stalled sessions through
-the harness; every nudge is logged and counted as an intervention (§9,
-§12).</p>
+<h3 id="controls-and-scoring">3.5 Controls and scoring</h3>
+<p>Sessions used identical prompts, inputs and output directories per
+arm. I nudged stalled sessions through the harness; every nudge is
+logged and counted as an intervention (§9, §12).</p>
 <p>Scoring is model-independent and was written before model outputs
 were final:</p>
 <ul>
@@ -537,10 +564,10 @@ used.</li>
 transcripts say why.</p>
 <h3 id="retrieval-produces-every-high-score">5.1 Retrieval produces
 every high score</h3>
-<p>Three retrieving models used the same three sources: Foldseek against
-PDB100 (sequences), MegaScale K50 tables from Zenodo record 7992926
-(ΔΔG), and RCSB/PDBe (crystal poses). Everything above 0.9 in Table 1 is
-one of these sources.</p>
+<p>Three retrieving models used the same three sources: Foldseek [9]
+against PDB100 (sequences), MegaScale K50 tables from Zenodo record
+7992926 (ΔΔG), and RCSB/PDBe (crystal poses). Everything above 0.9 in
+Table 1 is one of these sources.</p>
 <p>The conclusion is not that the models are bad at protein science; it
 is that <strong>on tasks with public answers, a tool-enabled benchmark
 measures retrieval skill and its ceiling</strong>. Designing a benchmark
@@ -960,7 +987,9 @@ expected failures before scoring.</li>
 new.</li>
 </ul>
 <p>Two of five models’ self-reports were materially wrong. The disk and
-the independent scorer caught both; nothing else would have.</p>
+the independent scorer caught both; nothing else would have. Using a
+model’s own account as an evaluation signal is a known failure mode
+[31].</p>
 <h2 id="mol-1-refold-do-the-designs-fold">9. Mol-1 refold: do the
 designs fold?</h2>
 <figure><img src="figures/fig6_refold.png" alt="Refold" /><figcaption class="caption"><em>Figure 6. Best refold RMSD against Mol-1 pTM for all 86 uploaded
@@ -1028,8 +1057,6 @@ docking), rescored to 0.941 / 0.999 / 15-of-20.</li>
 execution of GLM Flash’s own docking script produced 6 files, 4
 physically broken; excluded from all scoring. Policy thereafter: score
 files, never execute model code.</li>
-<li><strong>Mistral Large 4 exclusion.</strong> Removed from the roster
-by my decision; partial outputs excluded.</li>
 <li><strong>Data loss and rebuild.</strong> A disk incident destroyed
 the original raw datasets; they were rebuilt, docking verified (20/20
 SMILES identity, 0.000 Å native controls), inverse folding rebuilt fresh
@@ -1269,11 +1296,23 @@ real-world GitHub issues? <em>ICLR</em> (2024).</li>
 to exploitation. <em>ACL</em> (2022).</li>
 <li>Mol-1 structure predictions via Molence. https://molence.com
 (accessed December 2026).</li>
+<li>Abramson, J. et al. Accurate structure prediction of biomolecular
+interactions with AlphaFold 3. <em>Nature</em> 630, 493-500 (2024).</li>
+<li>Watson, J. L. et al. De novo design of protein structure and
+function with RFdiffusion. <em>Nature</em> 620, 1089-1100 (2023).</li>
+<li>Bran, A. M., Cox, S., Schilter, O., Baldassari, C., White, A. D.
+&amp; Schwaller, P. Augmenting large language models with chemistry
+tools. <em>Nature Machine Intelligence</em> 6, 525-535 (2024).</li>
+<li>Boiko, D. A., MacKnight, R., Kline, B. &amp; Gomes, G. Autonomous
+chemical research with large language models. <em>Nature</em> 624,
+570-578 (2023).</li>
+<li>Zheng, L. et al. Judging LLM-as-a-judge with MT-Bench and Chatbot
+Arena. <em>NeurIPS</em> (2023).</li>
 </ol>
 <hr />
-<p><em>I designed and ran this study; an agentic coding harness executed
-the sessions and the scoring under my direction. The pipeline, the
-frozen snapshot and every conclusion are mine.</em></p>
+<p><em>I designed and ran this study; Mistral Vibe, an agentic coding
+harness, executed the sessions and the scoring under my direction. The
+pipeline, the frozen snapshot and every conclusion are mine.</em></p>
 
 <div class="appendix"><h1 id="appendix">Appendix</h1>
 <p>Supplementary tables for the technical report. Generated from the

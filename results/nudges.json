@@ -1,7 +1,12 @@
 {
-  "note": "turns the harness had to restart because a session ended its turn with work outstanding; a reliability metric, not a scoring adjustment",
-  "flash_armA": {"nudges": 4, "final": "40/40 files, completed after repeated restarts"},
-  "flash_armB": {"nudges": 3, "final": "in progress: 7/40 at last check"},
-  "large4_armA": {"nudges": 1, "final": "excluded by user decision"},
-  "others": "no nudges needed; all four other sessions finished within their first turn"
+ "note": "turns the harness had to restart because a session ended its turn with work outstanding; a reliability metric, not a scoring adjustment",
+ "flash_armA": {
+  "nudges": 4,
+  "final": "40/40 files, completed after repeated restarts"
+ },
+ "flash_armB": {
+  "nudges": 3,
+  "final": "in progress: 7/40 at last check"
+ },
+ "others": "no nudges needed; all four other sessions finished within their first turn"
 }

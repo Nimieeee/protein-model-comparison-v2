@@ -44,9 +44,13 @@ MODELS = ['step5', 'step5preview', 'medium35', 'flash', 'deepseek']
 LABEL = {'step5': 'Step 5', 'step5preview': 'Step 5 Preview', 'medium35': 'Medium 3.5',
          'flash': 'GLM Flash', 'deepseek': 'DeepSeek'}
 ARMS = ['A', 'B', 'C']
-ARM_STYLE = {'A': ('#1a1a1a', 'closed book'),
-             'B': ('#7d7d7d', 'tools'),
-             'C': ('#b9b9b9', 'tools + memory')}
+ARM_STYLE = {'A': ('#0072B2', 'closed book'),
+             'B': ('#009E73', 'tools'),
+             'C': ('#E69F00', 'tools + memory')}
+
+# colour-blind safe categorical palette for models (Okabe-Ito)
+MODEL_COLORS = {'step5': '#0072B2', 'step5preview': '#56B4E9', 'medium35': '#009E73',
+                'flash': '#E69F00', 'deepseek': '#D55E00'}
 
 perf = json.load(open(RESULTS / 'master_performance.json'))
 
@@ -130,8 +134,8 @@ for i, m in enumerate(MODELS):
     pc = (d.get('docking') or {}).get('per_case_rmsd') or {}
     vals = [v for v in pc.values() if isinstance(v, (int, float))]
     if vals:
-        ax.scatter(i + rng.uniform(-0.12, 0.12, len(vals)), vals, s=7,
-                   color='#1a1a1a', alpha=0.75, linewidths=0)
+        ax.scatter(i + rng.uniform(-0.12, 0.12, len(vals)), vals, s=9,
+                   color=MODEL_COLORS[m], alpha=0.85, linewidths=0)
 ax.axhline(2, ls='--', c='#8c8c8c', lw=0.7)
 ax.set_yscale('log')
 ax.set_yticks([3, 5, 10, 20, 50])
@@ -180,7 +184,7 @@ name = {'1300e1f7': 'DeepSeek A+C', '1ca3ce24': 'Step 5 B', 'd6de8388': 'Preview
 fig, ax = plt.subplots(figsize=(5.2, 2.9))
 vals = [dl.get(s, 0) for s in order]
 y = np.arange(len(order))
-ax.barh(y, vals, color=['#2b2b2b' if v else '#d2d2d2' for v in vals], height=0.62)
+ax.barh(y, vals, color=['#D55E00' if v else '#B8C4CE' for v in vals], height=0.62)
 ax.set_yticks(y)
 ax.set_yticklabels([name[s] for s in order], fontsize=6.8)
 ax.invert_yaxis()
@@ -197,7 +201,7 @@ fig, ax = plt.subplots(figsize=(3.6, 2.8))
 for m in MODELS:
     tok = (A[m].get('token_usage') or {}).get('input_tokens', 0) / 1e6
     fold = perf[m]['A'][0]
-    ax.scatter(tok, fold, s=16, color='#1a1a1a', linewidths=0)
+    ax.scatter(tok, fold, s=26, color=MODEL_COLORS[m], linewidths=0)
     ax.annotate(LABEL[m], (tok, fold), textcoords='offset points', xytext=(3, 3), fontsize=6.5)
 ax.set_xlabel('input tokens, closed book (M)', fontsize=7.5)
 ax.set_ylabel('native recovery', fontsize=7.5)
@@ -221,7 +225,19 @@ for r in rows:
         xs.append(c['ptm'])
         ys.append(r['best'])
 fig, ax = plt.subplots(figsize=(3.9, 2.8))
-ax.scatter(xs, ys, s=9, color='#1a1a1a', alpha=0.75, linewidths=0)
+xs_m = []
+for r in rows:
+    c = conf.get(r['job']) or {}
+    if 'ptm' in c and r.get('best') is not None:
+        name = r['job'].replace('armB_', '').replace('armC_', '')
+        xs_m.append(name.split('_')[0])
+for m in MODELS:
+    px = [x for x, mm in zip(xs, xs_m) if mm == m]
+    py = [y for y, mm in zip(ys, xs_m) if mm == m]
+    if px:
+        ax.scatter(px, py, s=12, color=MODEL_COLORS[m], alpha=0.85, linewidths=0,
+                   label=LABEL[m])
+ax.legend(fontsize=6, frameon=False, loc='upper right')
 ax.axhline(2, ls='--', c='#8c8c8c', lw=0.7)
 ax.text(0.03, 2.4, '2 Å', fontsize=6.5, color='#555555')
 ax.set_xlabel('Mol-1 pTM', fontsize=7.5)
@@ -234,8 +250,8 @@ plt.close(fig)
 
 # ---- Figure 7: quality by position ---------------------------------------
 fig, ax = plt.subplots(figsize=(4.2, 2.7))
-shades = ['#1a1a1a', '#555555', '#8a8a8a', '#b5b5b5', '#d0d0d0']
-for m, col in zip(MODELS, shades):
+for m in MODELS:
+    col = MODEL_COLORS[m]
     d = json.load(open(RESULTS / f'arm_a_{m}_scores.json'))
     pc = (d.get('docking') or {}).get('per_case_rmsd') or {}
     ks = sorted(pc)

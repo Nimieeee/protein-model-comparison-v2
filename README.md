@@ -91,9 +91,6 @@ blind method reached 1/20.
 | GLM 5.3 Flash | max | 1M | |
 | DeepSeek V4.1 Flash | max | 1M | |
 
-Mistral Large 4 was part of the original roster and was **excluded from the entire study by
-my own decision** before final scoring; its partial data exists on disk and is not used.
-
 Three arms, each a separate fresh session per model (except C):
 
 - **Arm A, closed book.** Fresh sessions. Web tools disabled in the harness config and a
@@ -411,16 +408,13 @@ Full candor, because most of these affected numbers or conclusions.
 6. **Quarantined harness run.** An early harness-side execution of GLM Flash's own
  docking script produced 6 files, 4 physically broken; quarantined and excluded from
  all scoring. Policy thereafter: never execute the models' code; score files only.
-7. **Mistral Large 4 exclusion.** Removed from the roster by my decision partway
- through; its partial outputs remain on disk, excluded from every table here.
-8. **Data loss and dataset rebuild.** A disk incident on Dec 5 destroyed the original
  raw datasets; they were rebuilt, and the docking rebuild verified (20/20 SMILES
  matches, native controls 0.000 Å). The inverse-folding set was rebuilt fresh; three
  of its ten backbone references are fragments or close-homologue entries rather than
  exact deposits, which slightly benefits retrieval scoring on those cases.
-9. **Nudges.** Stalled sessions were nudged (logged in `results/nudges.json`).
+8. **Nudges.** Stalled sessions were nudged (logged in `results/nudges.json`).
  Runs are therefore not uniform-intervention; GLM Flash received ~4 per arm.
-10. **Single runs.** Each model ran each arm once. Every comparison in this report is
+9. **Single runs.** Each model ran each arm once. Every comparison in this report is
  n=1 per cell: demonstrations of behaviour, not statistically robust model rankings.
 
 ## 12. Limitations

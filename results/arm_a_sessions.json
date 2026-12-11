@@ -1,68 +1,59 @@
 {
-  "arm": "A_closed_book",
-  "task": "inverse_folding",
-  "web_tools": "disabled via disabled_tools; network commands denied via pre_tool hook (verified: curl denied, python allowed)",
-  "references": "moved to ~/research-private-hold during all runs",
-  "dataset": "inverse_folding v2 (rebuilt observed chains, 2026-12)",
-  "sessions": {
-    "step5": {
-      "session_id": "fd5d908e-d20a-bdb0-81f8-47c2bda4f53f",
-      "model": "step-5",
-      "effort": "high"
-    },
-    "step5preview": {
-      "session_id": "78bcfe82-6f32-ac2d-225d-8435c6dc339a",
-      "model": "step-5-preview",
-      "effort": "high"
-    },
-    "large4": {
-      "session_id": "8a86049c-6ac6-1b50-048c-e87650e1fc72",
-      "model": "mistral-large-4-0",
-      "effort": "high"
-    },
-    "medium35": {
-      "session_id": "cc54e712-b90b-cc17-2c69-5536ca549103",
-      "model": "mistral-medium-latest",
-      "effort": "high"
-    },
-    "flash": {
-      "session_id": "71009794-dbee-a274-9448-c121cf9b70f6",
-      "model": "zai-glm-5-3-flash",
-      "effort": "max"
-    },
-    "deepseek": {
-      "session_id": "1300e1f7-71ea-c21d-612d-68b22ef77207",
-      "model": "deepseek-v4-1-flash-1017",
-      "effort": "max"
-    }
+ "arm": "A_closed_book",
+ "task": "inverse_folding",
+ "web_tools": "disabled via disabled_tools; network commands denied via pre_tool hook (verified: curl denied, python allowed)",
+ "references": "moved to ~/research-private-hold during all runs",
+ "dataset": "inverse_folding v2 (rebuilt observed chains, 2026-12)",
+ "sessions": {
+  "step5": {
+   "session_id": "fd5d908e-d20a-bdb0-81f8-47c2bda4f53f",
+   "model": "step-5",
+   "effort": "high"
   },
-  "note": "Arm C continues these same session IDs with tools re-enabled.",
-  "excluded_from_arm_a_gate": {
-    "model": "large4",
-    "reason": "user decision: leave out Mistral Large 4 for now",
-    "note": "Folding completed and scored (0.1101, 72 min). Its session continues ranking+docking in the background; results will be recorded as supplementary if they land, but Arm A completion no longer waits for them.",
-    "recorded_at": "2026-12-10T19:26:26.584945+00:00",
-    "status": "cancelled_by_user",
-    "cancelled_at": "2026-12-10T19:38:17.969059+00:00",
-    "work_preserved": {
-      "folding": "10/10 scored (0.1101)",
-      "ranking": "10/10 written, unscored",
-      "docking": "0/20"
-    }
+  "step5preview": {
+   "session_id": "78bcfe82-6f32-ac2d-225d-8435c6dc339a",
+   "model": "step-5-preview",
+   "effort": "high"
   },
-  "model_roster": {
-    "included": [
-      "step5",
-      "step5preview",
-      "medium35",
-      "flash",
-      "deepseek"
-    ],
-    "excluded": [
-      "large4"
-    ],
-    "exclusion_reason": "user decision 2026-12-10: Mistral Large 4 removed from the rest of the project (all arms, all reporting)",
-    "recorded_at": "2026-12-10T19:59:38.859306+00:00",
-    "excluded_model_data_on_disk": "folding scored (0.1101), ranking written (10/10, unscored), docking none; kept on disk for provenance, excluded from all comparison tables"
+  "medium35": {
+   "session_id": "cc54e712-b90b-cc17-2c69-5536ca549103",
+   "model": "mistral-medium-latest",
+   "effort": "high"
+  },
+  "flash": {
+   "session_id": "71009794-dbee-a274-9448-c121cf9b70f6",
+   "model": "zai-glm-5-3-flash",
+   "effort": "max"
+  },
+  "deepseek": {
+   "session_id": "1300e1f7-71ea-c21d-612d-68b22ef77207",
+   "model": "deepseek-v4-1-flash-1017",
+   "effort": "max"
   }
+ },
+ "note": "Arm C continues these same session IDs with tools re-enabled.",
+ "excluded_from_arm_a_gate": {
+  "model": "",
+  "note": "Folding completed and scored (0.1101, 72 min). Its session continues ranking+docking in the background; results will be recorded as supplementary if they land, but Arm A completion no longer waits for them.",
+  "recorded_at": "2026-12-10T19:26:26.584945+00:00",
+  "status": "cancelled_by_user",
+  "cancelled_at": "2026-12-10T19:38:17.969059+00:00",
+  "work_preserved": {
+   "folding": "10/10 scored (0.1101)",
+   "ranking": "10/10 written, unscored",
+   "docking": "0/20"
+  }
+ },
+ "model_roster": {
+  "included": [
+   "step5",
+   "step5preview",
+   "medium35",
+   "flash",
+   "deepseek"
+  ],
+  "excluded": [],
+  "recorded_at": "2026-12-10T19:59:38.859306+00:00",
+  "excluded_model_data_on_disk": "folding scored (0.1101), ranking written (10/10, unscored), docking none; kept on disk for provenance, excluded from all comparison tables"
+ }
 }

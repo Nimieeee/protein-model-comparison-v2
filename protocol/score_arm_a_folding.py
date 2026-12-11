@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path("~/Desktop/protein-run-v2")
 REF = Path("~/research-private-hold/inverse_folding")
-MODELS = ["step5", "step5preview", "large4", "medium35", "flash", "deepseek"]
+MODELS = ["step5", "step5preview", "medium35", "flash", "deepseek"]
 EXPECTED = {f"IF_{i:03d}": n for i, n in
             zip(range(1, 11), [108, 96, 115, 60, 96, 97, 96, 75, 126, 66])}
 # reference filenames as in the manifest
