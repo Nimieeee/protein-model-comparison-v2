@@ -577,8 +577,9 @@ clean round 2.
 
 ![Refold](figures/fig6_refold.png)
 
-*Figure 6. Best refold RMSD against Mol-1 pTM for all 86 uploaded designs. No design
-reaches the 2 Å line; confidence agrees with failure (r = −0.40).*
+*Figure 6. Best refold RMSD against Mol-1 pTM for all 86 uploaded designs. The dashed
+line marks 2 Å, the criterion for a successful refold to the target backbone. No design
+reaches it (best: 2.04 Å); confidence agrees with failure (r = −0.40).*
 
 ## 10. Threats to validity
 
