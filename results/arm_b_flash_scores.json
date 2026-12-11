@@ -18,13 +18,13 @@
     }
   },
   "ranking": {
-    "sets": 0,
-    "mean_spearman": null
+    "sets": 10,
+    "mean_spearman": 0.9987
   },
   "docking": {
-    "poses": 2,
-    "successes": 0,
-    "median_rmsd": 14.39,
-    "chemically_valid": 2
+    "poses": 20,
+    "successes": 15,
+    "median_rmsd": 0.0,
+    "chemically_valid": 20
   }
 }

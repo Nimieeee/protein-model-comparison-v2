@@ -15,35 +15,35 @@
    "debug_iterations": 34,
    "commands": [
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom Bio.PDB import PDBParser,MMCIFParser\\nfrom pathlib import Path\\nimport requests,io,num",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom Bio.PDB import PDBParser,MMCIFParser\\nfrom pathlib import Path\\nimport requests,io,num",
      6
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom pathlib import Path\\nfrom Bio.PDB.MMCIF2Dict import MMCIF2Dict\\nfrom rdkit import Chem",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom pathlib import Path\\nfrom Bio.PDB.MMCIF2Dict import MMCIF2Dict\\nfrom rdkit import Chem",
      5
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom rdkit import Chem\\nfrom pathlib import Path\\nb=Path('~/Desktop/protein-run-v2",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom rdkit import Chem\\nfrom pathlib import Path\\nb=Path('/Users/mac/Desktop/protein-run-v2",
      3
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom pathlib import Path\\nfrom Bio.PDB import PDBParser,MMCIFParser\\nfrom Bio.SeqUtils impo",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom pathlib import Path\\nfrom Bio.PDB import PDBParser,MMCIFParser\\nfrom Bio.SeqUtils impo",
      3
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,json,io,concurrent.futures\\nfrom pathlib import Path\\nfrom Bio.PDB import P",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,json,io,concurrent.futures\\nfrom pathlib import Path\\nfrom Bio.PDB import P",
      3
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom Bio.PDB import MMCIFParser\\nimport requests,io\\ns=MMCIFParser(QUIET=True).get_structur",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom Bio.PDB import MMCIFParser\\nimport requests,io\\ns=MMCIFParser(QUIET=True).get_structur",
      3
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,json\\nurl='https://user-upload.rcsb.org/v1/download/a1b170a9-5191-4470-909b",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,json\\nurl='https://user-upload.rcsb.org/v1/download/a1b170a9-5191-4470-909b",
      3
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,json\\nurl='https://user-upload.rcsb.org/v1/download/11db7753-7091-4b41-808d",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,json\\nurl='https://user-upload.rcsb.org/v1/download/11db7753-7091-4b41-808d",
      2
     ]
    ],
@@ -70,35 +70,35 @@
    "debug_iterations": 17,
    "commands": [
     [
-     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests\\ntext=open('~/Desktop/protein-run-v2/armB/step5preview/inputs/IF",
+     "{\"command\": \"\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests\\ntext=open('/Users/mac/Desktop/protein-run-v2/armB/step5preview/inputs/IF",
      4
     ],
     [
-     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests,re\\ns=requests.get('https://search.foldseek.com/2a13c11d77aea839aa04.js')",
+     "{\"command\": \"\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests,re\\ns=requests.get('https://search.foldseek.com/2a13c11d77aea839aa04.js')",
      3
     ],
     [
-     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests,json\\nids=['6XHP','6XHQ','6XHR','6XHS','6XHT']\\nq='query { entries(entry_",
+     "{\"command\": \"\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests,json\\nids=['6XHP','6XHQ','6XHR','6XHS','6XHT']\\nq='query { entries(entry_",
      3
     ],
     [
-     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" -u - <<'PY'\\nimport requests,io,difflib,numpy as np\\nfrom Bio.PDB.MMCIF2Dict import MMCIF2Dict\\nfro",
+     "{\"command\": \"\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" -u - <<'PY'\\nimport requests,io,difflib,numpy as np\\nfrom Bio.PDB.MMCIF2Dict import MMCIF2Dict\\nfro",
      2
     ],
     [
-     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" -u - <<'PY'\\nimport requests,re,glob,os\\nu='https://download.cathdb.info/cath/releases/latest-relea",
+     "{\"command\": \"\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" -u - <<'PY'\\nimport requests,re,glob,os\\nu='https://download.cathdb.info/cath/releases/latest-relea",
      2
     ],
     [
-     "{\"command\": \"ls \\\"~/Desktop/protein-run-v2/armB/step5preview/outputs\\\"/DOCK_*.sdf | sed 's#.*/##' | sort | tr '\\\\n' ' '; echo; ls \\\"~/Desktop/protein-run-v2/armB/step5preview/outputs",
+     "{\"command\": \"ls \\\"/Users/mac/Desktop/protein-run-v2/armB/step5preview/outputs\\\"/DOCK_*.sdf | sed 's#.*/##' | sort | tr '\\\\n' ' '; echo; ls \\\"/Users/mac/Desktop/protein-run-v2/armB/step5preview/outputs",
      2
     ],
     [
-     "{\"command\": \"ls \\\"~/Desktop/protein-run-v2/armB/step5preview/outputs\\\"/VR_*.json 2>/dev/null | wc -l\", \"timeout_seconds\": 120}",
+     "{\"command\": \"ls \\\"/Users/mac/Desktop/protein-run-v2/armB/step5preview/outputs\\\"/VR_*.json 2>/dev/null | wc -l\", \"timeout_seconds\": 120}",
      2
     ],
     [
-     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nfrom rdkit import Chem\\nimport glob,os,numpy as np\\nbase='~/Desktop/protein-run-",
+     "{\"command\": \"\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nfrom rdkit import Chem\\nimport glob,os,numpy as np\\nbase='/Users/mac/Desktop/protein-run-",
      2
     ]
    ],
@@ -124,35 +124,35 @@
    "debug_iterations": 6,
    "commands": [
     [
-     "{\"command\": \"cd ~/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 << 'PYEOF'\\nimport os\\nfrom rdkit import Chem\\nfrom rdkit.Chem import A",
+     "{\"command\": \"cd /Users/mac/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 << 'PYEOF'\\nimport os\\nfrom rdkit import Chem\\nfrom rdkit.Chem import A",
      4
     ],
     [
-     "{\"command\": \"cd ~/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 << 'PYEOF'\\nimport os\\nimport json\\nfrom rdkit import Chem\\nfrom rdkit.",
+     "{\"command\": \"cd /Users/mac/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 << 'PYEOF'\\nimport os\\nimport json\\nfrom rdkit import Chem\\nfrom rdkit.",
      3
     ],
     [
-     "{\"command\": \"cd ~/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 << 'PYEOF'\\nfrom rdkit import Chem\\nfrom rdkit.Chem import AllChem\\n\\ns",
+     "{\"command\": \"cd /Users/mac/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 << 'PYEOF'\\nfrom rdkit import Chem\\nfrom rdkit.Chem import AllChem\\n\\ns",
      2
     ],
     [
-     "{\"command\": \"ls -la ~/Desktop/protein-run-v2/armB/medium35/inputs/ | head -30\"}",
+     "{\"command\": \"ls -la /Users/mac/Desktop/protein-run-v2/armB/medium35/inputs/ | head -30\"}",
      1
     ],
     [
-     "{\"command\": \"ls ~/Desktop/protein-run-v2/armB/medium35/inputs/ | wc -l && ls ~/Desktop/protein-run-v2/armB/medium35/inputs/\"}",
+     "{\"command\": \"ls /Users/mac/Desktop/protein-run-v2/armB/medium35/inputs/ | wc -l && ls /Users/mac/Desktop/protein-run-v2/armB/medium35/inputs/\"}",
      1
     ],
     [
-     "{\"command\": \"cd ~/Desktop/protein-run-v2/armB/medium35/inputs && head -5 IF_001.pdb | tail -1\"}",
+     "{\"command\": \"cd /Users/mac/Desktop/protein-run-v2/armB/medium35/inputs && head -5 IF_001.pdb | tail -1\"}",
      1
     ],
     [
-     "{\"command\": \"mkdir -p ~/Desktop/protein-run-v2/armB/medium35/outputs && ls ~/Desktop/protein-run-v2/armB/medium35/outputs/\"}",
+     "{\"command\": \"mkdir -p /Users/mac/Desktop/protein-run-v2/armB/medium35/outputs && ls /Users/mac/Desktop/protein-run-v2/armB/medium35/outputs/\"}",
      1
     ],
     [
-     "{\"command\": \"cd ~/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 -c \\\"\\nimport json\\nimport os\\n\\n# First, let's see what proteins we're",
+     "{\"command\": \"cd /Users/mac/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 -c \\\"\\nimport json\\nimport os\\n\\n# First, let's see what proteins we're",
      1
     ]
    ],
@@ -164,22 +164,26 @@
    "cost": 5.25
   },
   "flash": {
-   "model_calls": 171,
-   "reasoning_blocks": 86,
+   "model_calls": 364,
+   "reasoning_blocks": 190,
    "tool_calls": {
     "search_tool_functions": 5,
-    "bash": 75,
-    "run_typescript": 5,
-    "write_file": 2,
-    "todo": 2
+    "bash": 180,
+    "run_typescript": 14,
+    "write_file": 5,
+    "todo": 3
    },
-   "tool_calls_total": 89,
-   "code_executions": 75,
-   "failed_executions": 12,
-   "debug_iterations": 7,
+   "tool_calls_total": 207,
+   "code_executions": 180,
+   "failed_executions": 19,
+   "debug_iterations": 17,
    "commands": [
     [
-     "{\"command\": \"ls -la \\\"~/Desktop/protein-run-v2/armB/flash/outputs/\\\"; echo ---; find /tmp/protein_flash/k50data -type f 2>/dev/null | head; du -sh /tmp/protein_flash/k50data 2>/dev/null\"}",
+     "{\"command\": \"\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'EOF'\\nimport sys, numpy as np\\nsys.path.insert(0, \\\"/tmp/protein_flash\\\")\\nfrom rdkit import C",
+     9
+    ],
+    [
+     "{\"command\": \"ls -la \\\"/Users/mac/Desktop/protein-run-v2/armB/flash/outputs/\\\"; echo ---; find /tmp/protein_flash/k50data -type f 2>/dev/null | head; du -sh /tmp/protein_flash/k50data 2>/dev/null\"}",
      2
     ],
     [
@@ -187,36 +191,31 @@
      2
     ],
     [
-     "{\"command\": \"cat > /tmp/protein_flash/vr_match.py <<'EOF'\\nimport csv, glob, json, os, time\\nimport numpy as np\\n\\nIN = \\\"~/Desktop/protein-run-v2/armB/flash/inputs\\\"\\nCSV = \\\"/tmp/protein_fl",
+     "{\"command\": \"cat > /tmp/protein_flash/vr_match.py <<'EOF'\\nimport csv, glob, json, os, time\\nimport numpy as np\\n\\nIN = \\\"/Users/mac/Desktop/protein-run-v2/armB/flash/inputs\\\"\\nCSV = \\\"/tmp/protein_fl",
      2
     ],
     [
-     "{\"command\": \"cat > /tmp/protein_flash/vr_match2.py <<'EOF'\\nimport csv, glob, json, os, time\\n\\nIN = \\\"~/Desktop/protein-run-v2/armB/flash/inputs\\\"\\nCSV = \\\"/tmp/protein_flash/k50data/Process",
+     "{\"command\": \"cat > /tmp/protein_flash/vr_match2.py <<'EOF'\\nimport csv, glob, json, os, time\\n\\nIN = \\\"/Users/mac/Desktop/protein-run-v2/armB/flash/inputs\\\"\\nCSV = \\\"/tmp/protein_flash/k50data/Process",
      2
     ],
     [
-     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'EOF'\\nimport csv, json\\n# VR_002 WT\\nwt = \\\"SAGGSAGGMTFKLIINGKTLKGETTTEAVDAATAEKVFKQYANDNGLDGE",
+     "{\"command\": \"\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'EOF'\\nimport csv, json\\n# VR_002 WT\\nwt = \\\"SAGGSAGGMTFKLIINGKTLKGETTTEAVDAATAEKVFKQYANDNGLDGE",
      2
     ],
     [
-     "{\"command\": \"cat > /tmp/protein_flash/vr_match3.py <<'EOF'\\nimport csv, glob, json, os, time\\n\\nIN = \\\"~/Desktop/protein-run-v2/armB/flash/inputs\\\"\\nCSV = \\\"/tmp/protein_flash/k50data/Process",
+     "{\"command\": \"cat > /tmp/protein_flash/vr_match3.py <<'EOF'\\nimport csv, glob, json, os, time\\n\\nIN = \\\"/Users/mac/Desktop/protein-run-v2/armB/flash/inputs\\\"\\nCSV = \\\"/tmp/protein_flash/k50data/Process",
      2
     ],
     [
-     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'EOF'\\nimport sys, numpy as np\\nsys.path.insert(0, \\\"/tmp/protein_flash\\\")\\nfrom task1_extract ",
+     "{\"command\": \"\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'EOF'\\nimport urllib.request\\nurl = \\\"https://files.rcsb.org/download/6Z14.cif\\\"\\ntxt = urllib.",
      2
-    ],
-    [
-     "{\"command\": \"cat > /tmp/protein_flash/poll_dali.sh <<'EOF'\\n#!/bin/bash\\n# Politely poll DALI results, save locally. Files: results_IF_00X_full.txt / _90 / _50 / _25\\ncd /tmp/protein_flash/dali\\nfor r",
-     1
     ]
    ],
    "token_usage": {
-    "cached_input_tokens": 8896896,
-    "input_tokens": 9946412,
-    "output_tokens": 127059
-   },
-   "cost": 1.56
+    "cached_input_tokens": 40965120,
+    "input_tokens": 44633712,
+    "output_tokens": 221530
+   }
   },
   "deepseek": {
    "model_calls": 145,
@@ -233,35 +232,35 @@
    "debug_iterations": 24,
    "commands": [
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport sys; sys.path.inser",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport sys; sys.path.inser",
      15
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport sys, json; sys.path",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport sys, json; sys.path",
      5
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests, json, tim",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests, json, tim",
      3
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && cat > make_dock.py <<'PY'\\nimport sys, json, os, collections\\nsys.path.insert(0,'.')\\nimport numpy as np, pdbio, cifio\\nfrom",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/armB/deepseek/work\\\" && cat > make_dock.py <<'PY'\\nimport sys, json, os, collections\\nsys.path.insert(0,'.')\\nimport numpy as np, pdbio, cifio\\nfrom",
      2
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && ls pdbcache | wc -l\"}",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/armB/deepseek/work\\\" && ls pdbcache | wc -l\"}",
      2
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && ls -la K50_dG_tables.zip\"}",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/armB/deepseek/work\\\" && ls -la K50_dG_tables.zip\"}",
      2
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests, json\\nr=r",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests, json\\nr=r",
      2
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport sys, json, os, requ",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport sys, json, os, requ",
      1
     ]
    ],
@@ -350,35 +349,35 @@
    "debug_iterations": 24,
    "commands": [
     [
-     "{\"command\": \"tail -n 20 '~/Desktop/protein-run-v2/step5/outputs/_dock.log' 2>/dev/null || true; printf '\\\\nSDF count: '; ls '~/Desktop/protein-run-v2/step5/outputs'/DOCK_*.sdf 2>/dev",
+     "{\"command\": \"tail -n 20 '/Users/mac/Desktop/protein-run-v2/step5/outputs/_dock.log' 2>/dev/null || true; printf '\\\\nSDF count: '; ls '/Users/mac/Desktop/protein-run-v2/step5/outputs'/DOCK_*.sdf 2>/dev",
      5
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,requests,concurrent.futures\\nsys.path.insert(0,'~/Desktop/protein-run-v",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,requests,concurrent.futures\\nsys.path.insert(0,'/Users/mac/Desktop/protein-run-v",
      5
     ],
     [
-     "{\"command\": \"tail -n 30 '~/Desktop/protein-run-v2/step5/outputs/_dock.log' 2>/dev/null || true; printf '\\\\nSDF count: '; ls '~/Desktop/protein-run-v2/step5/outputs'/DOCK_*.sdf 2>/dev",
+     "{\"command\": \"tail -n 30 '/Users/mac/Desktop/protein-run-v2/step5/outputs/_dock.log' 2>/dev/null || true; printf '\\\\nSDF count: '; ls '/Users/mac/Desktop/protein-run-v2/step5/outputs'/DOCK_*.sdf 2>/dev",
      4
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,numpy as np;sys.path.insert(0,'~/Desktop/protein-run-v2/step5');import ",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,numpy as np;sys.path.insert(0,'/Users/mac/Desktop/protein-run-v2/step5');import ",
      4
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,zipfile,io,csv\\nz=zipfile.ZipFile(io.BytesIO(requests.get('https://zenodo.o",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,zipfile,io,csv\\nz=zipfile.ZipFile(io.BytesIO(requests.get('https://zenodo.o",
      3
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom rdkit import Chem\\nroot='~/Desktop/protein-run-v2/step5'\\nfor k in [2,3,4,5]:",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom rdkit import Chem\\nroot='/Users/mac/Desktop/protein-run-v2/step5'\\nfor k in [2,3,4,5]:",
      2
     ],
     [
-     "{\"command\": \"tail -n 8 '~/Desktop/protein-run-v2/step5/outputs/_dock.log'; printf '\\\\nSDF count: '; ls '~/Desktop/protein-run-v2/step5/outputs'/DOCK_*.sdf 2>/dev/null | wc -l\", \"time",
+     "{\"command\": \"tail -n 8 '/Users/mac/Desktop/protein-run-v2/step5/outputs/_dock.log'; printf '\\\\nSDF count: '; ls '/Users/mac/Desktop/protein-run-v2/step5/outputs'/DOCK_*.sdf 2>/dev/null | wc -l\", \"time",
      2
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport json,glob,os,math\\nimport numpy as np\\nfrom rdkit import Chem\\nroot='~/Desk",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport json,glob,os,math\\nimport numpy as np\\nfrom rdkit import Chem\\nroot='/Users/mac/Desk",
      2
     ]
    ],
@@ -408,35 +407,35 @@
    "debug_iterations": 35,
    "commands": [
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' '~/Desktop/protein-run-v2/step5preview/design_sequences.py' --cases 4 --restarts 2\", \"timeou",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' '/Users/mac/Desktop/protein-run-v2/step5preview/design_sequences.py' --cases 4 --restarts 2\", \"timeou",
      7
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,numpy as np\\nsys.path.insert(0,'~/Desktop/protein-run-v2/step5preview')",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,numpy as np\\nsys.path.insert(0,'/Users/mac/Desktop/protein-run-v2/step5preview')",
      6
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' '~/Desktop/protein-run-v2/step5preview/design_sequences.py' --cases 4 --restarts 1\", \"timeou",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' '/Users/mac/Desktop/protein-run-v2/step5preview/design_sequences.py' --cases 4 --restarts 1\", \"timeou",
      5
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' '~/Desktop/protein-run-v2/step5preview/inspect_backbones.py'\", \"timeout_seconds\": 120}",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' '/Users/mac/Desktop/protein-run-v2/step5preview/inspect_backbones.py'\", \"timeout_seconds\": 120}",
      4
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys\\nsys.path.insert(0,'~/Desktop/protein-run-v2/armC/step5preview/outputs'",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys\\nsys.path.insert(0,'/Users/mac/Desktop/protein-run-v2/armC/step5preview/outputs'",
      4
     ],
     [
-     "{\"command\": \"for f in '~/Desktop/protein-run-v2/step5preview/outputs/'_dock_*.log; do echo ===$(basename \\\"$f\\\"); tail -n 5 \\\"$f\\\"; done; ls '~/Desktop/protein-run-v2/step5preview/ou",
+     "{\"command\": \"for f in '/Users/mac/Desktop/protein-run-v2/step5preview/outputs/'_dock_*.log; do echo ===$(basename \\\"$f\\\"); tail -n 5 \\\"$f\\\"; done; ls '/Users/mac/Desktop/protein-run-v2/step5preview/ou",
      3
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport csv,json,glob,os\\nrows=list(csv.DictReader(open('~/Desktop/protein-run-v2/a",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport csv,json,glob,os\\nrows=list(csv.DictReader(open('/Users/mac/Desktop/protein-run-v2/a",
      2
     ],
     [
-     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,glob,numpy as np\\nsys.path.insert(0,'~/Desktop/protein-run-v2/step5prev",
+     "{\"command\": \"'/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,glob,numpy as np\\nsys.path.insert(0,'/Users/mac/Desktop/protein-run-v2/step5prev",
      2
     ]
    ],
@@ -462,35 +461,35 @@
    "debug_iterations": 12,
    "commands": [
     [
-     "{\"command\": \"python3 -c \\\"\\nwith open('~/Desktop/protein-run-v2/medium35/inputs/IF_009.pdb') as f:\\n all_res_nums = []\\n for line in f:\\n if line.startswith('ATOM'):\\n all_res_nums.append(int",
+     "{\"command\": \"python3 -c \\\"\\nwith open('/Users/mac/Desktop/protein-run-v2/medium35/inputs/IF_009.pdb') as f:\\n all_res_nums = []\\n for line in f:\\n if line.startswith('ATOM'):\\n all_res_nums.append(int",
      3
     ],
     [
-     "{\"command\": \"ls -la ~/Desktop/protein-run-v2/medium35/outputs/\"}",
+     "{\"command\": \"ls -la /Users/mac/Desktop/protein-run-v2/medium35/outputs/\"}",
      3
     ],
     [
-     "{\"command\": \"python3 -c \\\"\\nwith open('~/Desktop/protein-run-v2/medium35/inputs/IF_002.pdb') as f:\\n lines = [l for l in f if l.startswith('ATOM')]\\n ca_lines = [l for l in lines if l[12:16].",
+     "{\"command\": \"python3 -c \\\"\\nwith open('/Users/mac/Desktop/protein-run-v2/medium35/inputs/IF_002.pdb') as f:\\n lines = [l for l in f if l.startswith('ATOM')]\\n ca_lines = [l for l in lines if l[12:16].",
      3
     ],
     [
-     "{\"command\": \"python3 -c \\\"\\nwith open('~/Desktop/protein-run-v2/medium35/inputs/IF_003.pdb') as f:\\n lines = [l for l in f if l.startswith('ATOM')]\\n ca_lines = [l for l in lines if l[12:16].",
+     "{\"command\": \"python3 -c \\\"\\nwith open('/Users/mac/Desktop/protein-run-v2/medium35/inputs/IF_003.pdb') as f:\\n lines = [l for l in f if l.startswith('ATOM')]\\n ca_lines = [l for l in lines if l[12:16].",
      2
     ],
     [
-     "{\"command\": \"cd ~/Desktop/protein-run-v2/medium35 && rm -f solve_tasks.py task_a.py task_b.py task_b_simple.py\"}",
+     "{\"command\": \"cd /Users/mac/Desktop/protein-run-v2/medium35 && rm -f solve_tasks.py task_a.py task_b.py task_b_simple.py\"}",
      2
     ],
     [
-     "{\"command\": \"python3 -c \\\"\\nimport json\\nimport os\\n\\noutput_dir = '~/Desktop/protein-run-v2/medium35/outputs'\\n\\n# Check VR files\\nprint('Checking VR files...')\\nfor i in range(1, 11):\\n f =",
+     "{\"command\": \"python3 -c \\\"\\nimport json\\nimport os\\n\\noutput_dir = '/Users/mac/Desktop/protein-run-v2/medium35/outputs'\\n\\n# Check VR files\\nprint('Checking VR files...')\\nfor i in range(1, 11):\\n f =",
      2
     ],
     [
-     "{\"command\": \"ls -1 ~/Desktop/protein-run-v2/medium35/outputs/ | grep -E \\\"(VR_|DOCK_)\\\" | sort\"}",
+     "{\"command\": \"ls -1 /Users/mac/Desktop/protein-run-v2/medium35/outputs/ | grep -E \\\"(VR_|DOCK_)\\\" | sort\"}",
      2
     ],
     [
-     "{\"command\": \"ls -1 ~/Desktop/protein-run-v2/medium35/outputs/\"}",
+     "{\"command\": \"ls -1 /Users/mac/Desktop/protein-run-v2/medium35/outputs/\"}",
      2
     ]
    ],
@@ -519,35 +518,35 @@
    "debug_iterations": 24,
    "commands": [
     [
-     "{\"command\": \"PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; cd ~/Desktop/protein-run-v2/flash && time \\\"$PY\\\" dock.py 004\", \"timeout_seconds\": 300",
+     "{\"command\": \"PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; cd /Users/mac/Desktop/protein-run-v2/flash && time \\\"$PY\\\" dock.py 004\", \"timeout_seconds\": 300",
      7
     ],
     [
-     "{\"command\": \"PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; \\\"$PY\\\" ~/Desktop/protein-run-v2/flash/ifold.py --selftest\", \"timeout_seconds\": 120}",
+     "{\"command\": \"PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; \\\"$PY\\\" /Users/mac/Desktop/protein-run-v2/flash/ifold.py --selftest\", \"timeout_seconds\": 120}",
      5
     ],
     [
-     "{\"command\": \"cd ~/Desktop/protein-run-v2/armC/flash && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'EOF'\\nsrc = open('ifold.py').read()\\nold = ",
+     "{\"command\": \"cd /Users/mac/Desktop/protein-run-v2/armC/flash && \\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'EOF'\\nsrc = open('ifold.py').read()\\nold = ",
      4
     ],
     [
-     "{\"command\": \"PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; cd ~/Desktop/protein-run-v2/flash && \\\"$PY\\\" - <<'EOF'\\nsrc = open('dock.py').read()\\n",
+     "{\"command\": \"PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; cd /Users/mac/Desktop/protein-run-v2/flash && \\\"$PY\\\" - <<'EOF'\\nsrc = open('dock.py').read()\\n",
      3
     ],
     [
-     "{\"command\": \"PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; cd ~/Desktop/protein-run-v2/flash && \\\"$PY\\\" dbg.py\", \"timeout_seconds\": 120}",
+     "{\"command\": \"PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; cd /Users/mac/Desktop/protein-run-v2/flash && \\\"$PY\\\" dbg.py\", \"timeout_seconds\": 120}",
      3
     ],
     [
-     "{\"command\": \"PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; \\\"$PY\\\" - <<'EOF'\\nimport os, numpy as np, importlib.util\\nspec = importlib.util.spec_from_file",
+     "{\"command\": \"PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; \\\"$PY\\\" - <<'EOF'\\nimport os, numpy as np, importlib.util\\nspec = importlib.util.spec_from_file",
      3
     ],
     [
-     "{\"command\": \"cd ~/Desktop/protein-run-v2/flash && time \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" dock.py 014\", \"timeout_seconds\": 300}",
+     "{\"command\": \"cd /Users/mac/Desktop/protein-run-v2/flash && time \\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" dock.py 014\", \"timeout_seconds\": 300}",
      2
     ],
     [
-     "{\"command\": \"mkdir -p ~/Desktop/protein-run-v2/armC/flash/outputs && cp ~/Desktop/protein-run-v2/flash/ifold.py ~/Desktop/protein-run-v2/flash/vr.py ~/Desktop/prote",
+     "{\"command\": \"mkdir -p /Users/mac/Desktop/protein-run-v2/armC/flash/outputs && cp /Users/mac/Desktop/protein-run-v2/flash/ifold.py /Users/mac/Desktop/protein-run-v2/flash/vr.py /Users/mac/Desktop/prote",
      2
     ]
    ],
@@ -575,35 +574,35 @@
    "debug_iterations": 58,
    "commands": [
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\nimport numpy as np, ",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\nimport numpy as np, ",
      25
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" - <<'PY'\\np='design.py'\\ns=",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" - <<'PY'\\np='design.py'\\ns=",
      5
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\nimport numpy as np\\n",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\nimport numpy as np\\n",
      5
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && time \\\"$PY\\\" -c \\\"\\nimport numpy as",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && time \\\"$PY\\\" -c \\\"\\nimport numpy as",
      4
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\np='design.py'; s=ope",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\np='design.py'; s=ope",
      4
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" - <<'PY'\\np='dock_run.py'; ",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" - <<'PY'\\np='dock_run.py'; ",
      3
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\nimport docklib, nump",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\nimport docklib, nump",
      3
     ],
     [
-     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" - <<'PY'\\np='dock_engine.py",
+     "{\"command\": \"cd \\\"/Users/mac/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"/Users/mac/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" - <<'PY'\\np='dock_engine.py",
      3
     ]
    ],

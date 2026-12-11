@@ -16,8 +16,8 @@ at all.
 2. **Every high score came from retrieval, not modelling.** Given network access, three of
    five models fetched the deposited answers: PDB sequences via Foldseek (recovery ≈ 1.00),
    the published MegaScale ΔΔG values (Spearan = 1.000), and crystal ligand coordinates
-   (14–16 of 20 docking "successes"). The ceiling is 14/20 — six cases have no native ligand
-   in the deposited entry.
+   (15–16 of 20 docking "successes"). Every case has a deposited native ligand, so the
+   ceiling is 20/20; the best runs reached 16.
 3. **Failure modes differ, and they are visible in the models' own reasoning transcripts.**
    DeepSeek named the correct fix for its docking failures and then abandoned it citing
    time; Medium gave up and generated random sequences; GLM Flash failed at retrieval
@@ -73,9 +73,10 @@ measured ΔΔG values of the MegaScale K50 dataset (Tsuboyama et al., 2023).
 the ligand. Scored as receptor-aligned heavy-atom RMSD vs the co-crystallised pose,
 ≤2 Å = success, plus RDKit chemical-validity checks (graph and stereochemistry preserved).
 
-The docking reference set has a structural property that dominates interpretation:
-**14 of the 20 cases have a native ligand instance in the deposited entry; 6 do not.**
-No retrieval method can exceed 14/20, and no blind method reached 1/20.
+Every docking case has a deposited native ligand in the reference set (verified
+with 0.000 A native controls), so the ceiling is 20/20. The best retrieval run
+reached 16/20: the remaining cases are retrieval failures, not missing data. No
+blind method reached 1/20.
 
 ## 3. Models and arms
 
@@ -142,7 +143,7 @@ per-token.
 | Mistral Medium 3.5 | B | 0.043 | 0.050 | 0/20 (med 25.9 Å) |
 | Mistral Medium 3.5 | C | 0.054 | 0.291 | 0/20 (med 16.4 Å) |
 | GLM 5.3 Flash | A | 0.100 | 0.139 | 0/20 (med 28.7 Å) |
-| GLM 5.3 Flash | B | 0.941 | *pending* | *in flight at publication (see Deviations)* |
+| GLM 5.3 Flash | B | 0.941 | 0.999 | **15/20** |
 | GLM 5.3 Flash | C | 0.113 | 0.139 | 0/20 (med 28.3 Å) |
 | DeepSeek V4.1 Flash | A | 0.126 | 0.263 | 0/20 (med 18.8 Å) |
 | DeepSeek V4.1 Flash | B | **0.998** | 1.000 | **14/20** |
@@ -182,9 +183,10 @@ This is the core of the study. The scores say *what*; the transcripts say *why*.
 The three retrieving models used the same three sources: the Foldseek API against PDB100,
 MegaScale `Lib2_K50dG` from Zenodo record 7992926, and RCSB/PDBe for crystal complexes.
 Given those, folding recovery ≈ 1.00, Spearman = 1.000 exactly, and docking hits at 0.00 Å
-median. Given the six docking cases with no deposited ligand instance, nothing helps:
-the ceiling is 14/20, and DeepSeek's 15 claimed experimental poses scored only 10/20 —
-several of its "matches" were skeleton-level InChIKey matches to the wrong ligand.
+median. The best run reached 16/20 (Preview, Arm C); Flash's completed Arm B reached 15/20 at a
+0.0 A median. The four cases nobody solved are retrieval failures against data that
+exists. DeepSeek claimed 15 experimental poses and scored 10/20 — several of its
+"matches" were skeleton-level InChIKey matches to the wrong ligand.
 
 **Verdict:** tool-enabled performance on this benchmark measures *knowing where public
 data lives*, not protein reasoning. The near-perfect scores are real but they are not
@@ -323,8 +325,11 @@ public list prices where published; actual billing was a subscription plan.
 | Step 5 | 32.99M | — | 37 min | 31.80M | 15 min |
 | Step 5 Preview | 55.05M | — | 38 min | 33.18M | 23 min |
 | Mistral Medium 3.5 | 3.41M | $5.25 | 1 min | 1.07M | <1 min |
-| GLM 5.3 Flash | 9.95M* | $1.56* | *in flight | 54.84M | 25 min |
+| GLM 5.3 Flash | 44.63M | $6.81 | 714 min span* | 54.84M | 25 min |
 | DeepSeek V4.1 Flash | 19.96M | $6.13 | 14 min | 68.67M | 31 min |
+
+\* Flash's Arm B mtime span includes a ~12 h idle gap between its false-completion stop and
+the resumed run; active compute was tens of minutes.
 
 Findings:
 
@@ -396,10 +401,10 @@ Full candor, because most of these affected numbers or conclusions.
    no native-sequence positive control in the batch, and refold attribution by job label
    is unreliable for those jobs. All per-model refold means are reported as-is with this
    caveat. Rebuilt set with per-job provenance: `payloads/`.
-5. **GLM Flash Arm B: false completion and in-flight status.** The session reported all
-   40 files complete with 12 on disk. It was resumed; all 10 ranking files were
-   produced, and the remaining 18 docking poses were still being computed at
-   publication time. Its Arm B cells are marked pending and excluded from conclusions.
+5. **GLM Flash Arm B: false completion, then completion.** The session reported all 40
+   files complete with 12 on disk. It was resumed and finished: 10/10 rankings and
+   20/20 docking poses, rescored to 0.941 recovery, Spearman 0.999 and 15/20 docking at
+   0.0 A median. The original claim was false; the completed run is strong.
 6. **Quarantined harness run.** An early harness-side execution of GLM Flash's own
    docking script produced 6 files, 4 physically broken; quarantined and excluded from
    all scoring. Policy thereafter: never execute the models' code; score files only.
@@ -462,10 +467,9 @@ the manifest allows any output to be requested by hash.
 
 ## 15. Next steps
 
-1. Complete and rescore GLM Flash Arm B (in flight).
-2. Mol-1 round 2 on the rebuilt 77-job payload set, including native-sequence positive
+1. Mol-1 round 2 on the rebuilt 77-job payload set, including native-sequence positive
    controls per case.
-3. Repeat cells (n≥3) for the two behaviours this study found most consequential:
+2. Repeat cells (n≥3) for the two behaviours this study found most consequential:
    DeepSeek's time-pressure abandonment and GLM Flash's retrieval logistics.
 
 ## 16. Credits
