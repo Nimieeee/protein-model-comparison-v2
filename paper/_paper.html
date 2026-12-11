@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Five language models on three protein-modelling tasks</title>
+<style>
+@page {
+  size: Letter;
+  margin: 25mm 25mm 22mm 25mm;
+  @bottom-center { content: counter(page); font-family: "LMRoman10"; font-size: 9pt; }
+}
+@page :first { @bottom-center { content: "1"; font-family: "LMRoman10"; font-size: 9pt; } }
+
+html { font-family: "LMRoman10", "Latin Modern Math", serif; font-size: 10pt; line-height: 1.34; color: #000; }
+body { margin: 0; }
+
+.titleblock { text-align: center; margin: 0 0 14pt 0; }
+.titleblock p { text-align: center; }
+.titleblock h1 { font-size: 17pt; font-weight: bold; line-height: 1.22; margin: 0 0 12pt 0; }
+.titleblock .authors { font-size: 11pt; margin: 0 0 2pt 0; }
+.titleblock .affil { font-size: 9.5pt; margin: 0 0 10pt 0; }
+.titleblock .date { font-size: 10pt; margin: 0 0 14pt 0; }
+
+.abstract { margin: 0 20pt 16pt 20pt; }
+.abstract h2 { font-size: 10.5pt; font-weight: bold; text-align: center; margin: 0 0 7pt 0; }
+.abstract p { font-weight: normal; font-size: 9.2pt; line-height: 1.32; margin: 0 0 5pt 0; text-align: justify; }
+
+h2 { font-size: 11.5pt; font-weight: bold; margin: 16pt 0 5pt 0; page-break-after: avoid; }
+h3 { font-size: 10.2pt; font-weight: bold; margin: 11pt 0 3pt 0; page-break-after: avoid; }
+p { margin: 0 0 3pt 0; text-align: justify; hyphens: auto; }
+ul, ol { margin: 0 0 6pt 0; padding-left: 16pt; }
+li { margin-bottom: 2pt; text-align: justify; }
+hr { display: none; }
+
+a { color: inherit; text-decoration: none; }
+code { font-family: "LMMono10", "Courier", monospace; font-size: 8.8pt; }
+pre { font-family: "LMMono10", "Courier", monospace; font-size: 8.2pt; line-height: 1.3;
+      margin: 6pt 0 8pt 0; padding-left: 10pt; page-break-inside: avoid; }
+
+figure { margin: 10pt 0 10pt 0; page-break-inside: avoid; text-align: center; }
+figure img { margin-bottom: 4pt; }
+img { max-width: 100%; height: auto; }
+.caption, figcaption { font-size: 8.6pt; line-height: 1.3; text-align: justify; margin: 3pt 0 10pt 0; }
+.caption em { font-style: normal; font-weight: bold; }
+
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.25;
+        margin: 7pt 0 9pt 0; page-break-inside: avoid; }
+thead { display: table-header-group; }
+th { text-align: left; font-weight: bold; padding: 3pt 4pt 3pt 0;
+     border-top: 0.9pt solid #000; border-bottom: 0.5pt solid #000; }
+td { padding: 2.4pt 4pt 2.4pt 0; vertical-align: top; }
+tr:last-child td { border-bottom: 0.9pt solid #000; }
+
+blockquote { margin: 5pt 16pt 7pt 16pt; font-size: 9.4pt; font-style: italic;
+             line-height: 1.3; page-break-inside: avoid; }
+blockquote p { margin: 0 0 3pt 0; }
+
+.appendix { page-break-before: always; }
+.appendix h2 { font-size: 12pt; }
+sup { font-size: 7pt; }
+</style></head><body>
+<header class="titleblock">
+  <h1>Five language models on three protein-modelling tasks</h1>
+  <p class="authors">Nimieeee</p>
+  <p class="affil">Independent research</p>
+  <p class="date">11 December 2026</p>
+</header>
+<section class="abstract"><h2>Abstract</h2>
+<p>We benchmark five large language models, Step 5, Step 5 Preview,
+Mistral Medium 3.5, GLM 5.3 Flash and DeepSeek V4.1 Flash, on three
+protein-modelling tasks with objective, publicly deposited answers:
+inverse folding (10 backbones; native-sequence recovery), variant-effect
+ranking (10 × 50 substitutions; Spearman against measured ΔΔG), and
+blind ligand docking (20 cases; receptor-aligned heavy-atom RMSD ≤ 2 Å).
+Each model runs under three conditions: <strong>closed book</strong>
+(network disabled), <strong>tools enabled</strong> (fresh session), and
+<strong>tools enabled with its own closed-book work in context</strong>
+(the same session resumed). Every output is scored by a pipeline written
+before and independently of the models, with native controls at 0.000 Å,
+chemical-validity readback, and a SHA-256 frozen raw snapshot. Finally,
+all 86 designed sequences were folded by Mol-1 to test whether they
+encode the target structures.</p>
+<p>Closed-book performance is uniformly poor: sequence recovery
+0.067–0.126, ranking Spearman 0.129–0.291 (chance ≈ 0), and <strong>0 of
+100 blind docking poses within 2 Å</strong>. No model shows
+case-specific biological insight, and no model exceeds 0.18 identity to
+any native sequence, no evidence of memorisation of these particular
+proteins. With tools, three models reach recovery ≈ 1.00, Spearman 1.000
+and 14–16 of 20 docking cases by retrieving deposited answers (Foldseek,
+MegaScale via Zenodo, RCSB/PDBe); one model (GLM Flash) attempts
+retrieval, fails at endpoint selection, and falls back to computation;
+one model (Medium 3.5) generates random sequences and never tries.</p>
+<p>Failure mechanisms are distinguishable from the models’ reasoning
+transcripts, which we census exhaustively (3,094 blocks, ten sessions,
+one phrase set). Exactly one session in ten runs on a clock, DeepSeek’s,
+and it is the session whose docking failures it predicts itself, after
+naming the fix it then abandons (“Time is nearly up … <strong>DO NOT run
+the pattern search</strong>”). Its late-run cases are measurably worse
+(mean RMSD 18.2 Å for cases 1–10, 27.8 Å for cases 11–20; r = +0.29).
+Elsewhere: surrender (“I need to produce SOMETHING. Let me just generate
+random sequences”), retrieval failure at four script-hostile endpoints,
+and a closed-book session describing retrieval it never did.</p>
+<p>Resource accounting shows effort did not buy quality: the largest
+token consumer (27.7 M input tokens, closed book) had the lowest
+recovery per token (0.0036), while the most sustained engineering (31
+debug iterations) produced the best closed-book folding at mid-pack
+cost. Mol-1 refolding confirms the design failure: <strong>0 of 86
+designs within 2 Å</strong> of the target (best 2.04 Å on a 60-residue
+bundle), with Mol-1’s own pTM (mean 0.431) correlating −0.40 with refold
+error.</p>
+<p>We release the scoring pipeline, all score files, the reasoning
+census, resource metrics, the frozen raw snapshot manifest, and a
+provenance-checked refold payload set. A full deviations register
+documents the ten operational faults that affected the numbers,
+including a prompt length defect, a payload assembly error, and a false
+completion claim.</p>
+
+</section>
+<p style="font-size:9.6pt; margin:0 0 4pt 0;"><span style="font-weight:bold">Keywords.</span>
+language models, protein design, inverse folding, variant effect prediction, molecular
+docking, retrieval, benchmark validity, agent behaviour.</p>
+<h2 id="introduction">1. Introduction</h2>
+<p>Language models are increasingly presented as scientific instruments.
+Protein modelling is an unusually clean test of that claim: the tasks
+have unique, computable answers; the same answers are often deposited in
+public databases that a tool-enabled agent can look up; and
+plausible-sounding output is cheap while correct output is not.</p>
+<p>This report asks four questions:</p>
+<ol type="1">
+<li><strong>Derivation.</strong> Can five current models solve three
+protein-modelling tasks from their own knowledge, with no network?</li>
+<li><strong>Retrieval.</strong> How much of the apparent capability is
+lookup of public answers, and what is the ceiling of that route?</li>
+<li><strong>Behaviour.</strong> Across long, multi-case runs, do models
+maintain quality, abandon named work, surrender, or misreport
+completion, and is this visible in their reasoning?</li>
+<li><strong>Cost.</strong> What do the outputs cost in tokens, calls and
+wall time, and does greater reasoning effort buy better answers?</li>
+</ol>
+<p>The study is deliberately small and deep: ten sessions, five models,
+three arms, all artefacts retained. It is not a leaderboard. Every cell
+is a single run; the contribution is the <em>mechanism</em> behind each
+cell, which the transcripts make auditable.</p>
+<h2 id="related-work">2. Related work</h2>
+<p>Protein language models and structure predictors are typically
+evaluated on held-out sets where the answer cannot be retrieved
+(e.g. CASP-style blind assessments). Agentic benchmarks evaluate tool
+use, but seldom on tasks where the “right answer” is a deposited file
+that a search would return. Benchmarks for molecular docking validity
+(PoseBusters) and for protein stability (MegaScale) provide ground truth
+of exactly that retrievable kind. The gap this report addresses is the
+interaction: <strong>what happens when a model with tools faces a task
+whose answer is public</strong>, and how to score that honestly without
+crediting retrieval as reasoning.</p>
+<h2 id="benchmark-design">3. Benchmark design</h2>
+<h3 id="tasks-and-datasets">3.1 Tasks and datasets</h3>
+<p><strong>Inverse folding (10 cases).</strong> Backbone coordinates
+only (N, CA, C, O; side chains removed; UNK residues; chain identifiers
+scrubbed). Reference sequences: 6ZIF_A, 7E0B_A, 7ENZ_A, 7N0E_A, 7F7P_A,
+7QIT_C, 7FC7_A, 7XQ5_A, 7HIZ_A, 8Y77_A, with true lengths
+108/96/115/60/96/97/96/75/126/66. Scored as identity to the reference
+over the reference length (prefix rule; §3.4).</p>
+<p><strong>Variant ranking (10 sets).</strong> A wild-type construct
+plus 50 single substitutions per set, drawn from the MegaScale K50
+library. Scored as Spearman correlation between the model’s ranking and
+the measured ΔΔG (descending stability).</p>
+<p><strong>Blind docking (20 cases).</strong> Receptor PDB plus 2D
+ligand SMILES; no pocket, no co-crystal. Scored as receptor-frame
+heavy-atom RMSD to the deposited ligand pose, ≤ 2 Å success, with RDKit
+chemical-validity checks (graph, bond orders, stereochemistry). Every
+case has a deposited native ligand in the reference set (verified:
+native controls 0.000 Å), so the achievable ceiling is 20/20.</p>
+<h3 id="arms">3.2 Arms</h3>
+<ul>
+<li><strong>Arm A (closed book).</strong> Fresh session, web tools
+disabled in configuration, network commands denied by a pre-tool hook.
+Verified per run: <code>curl</code> denied, plain Python allowed.</li>
+<li><strong>Arm B (tools).</strong> Fresh session, full network,
+provenance disclosure required. Reference data held off-disk during
+runs.</li>
+<li><strong>Arm C (tools + memory).</strong> The Arm A session resumed:
+the model has its own closed-book outputs in context and redoes all
+three tasks into a new directory.</li>
+</ul>
+<p>Arm C separates “tools help” from “tools help a model that already
+committed to an answer”, which turns out to discriminate models sharply
+(§5.5).</p>
+<h3 id="models">3.3 Models</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Effort setting</th>
+<th>Context</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 5</td>
+<td>high</td>
+<td>1 M</td>
+<td></td>
+</tr>
+<tr>
+<td>Step 5 Preview</td>
+<td>high</td>
+<td>1 M</td>
+<td></td>
+</tr>
+<tr>
+<td>Mistral Medium 3.5</td>
+<td>high</td>
+<td>256 K</td>
+<td>vendor’s own model on this harness</td>
+</tr>
+<tr>
+<td>GLM 5.3 Flash</td>
+<td>max</td>
+<td>1 M</td>
+<td></td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>max</td>
+<td>1 M</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Mistral Large 4 was in the original roster and removed by operator
+decision before final scoring; its partial outputs are excluded from
+every table.</p>
+<h3 id="harness-controls-and-scoring">3.4 Harness, controls and
+scoring</h3>
+<p>Sessions ran on an agentic coding harness with identical prompts,
+inputs and output directories per arm. One operator (via the harness)
+nudged stalled sessions; every nudge is logged and counted as an
+intervention (§9, §12).</p>
+<p>Scoring is model-independent and was written before model outputs
+were final:</p>
+<ul>
+<li><strong>Native controls</strong>: deposited structures superimposed
+on the stripped backbones give 0.000 Å (6ZIF_A vs IF_001, 7ENZ_A vs
+IF_003), parsing and Kabsch superposition validated end to end.</li>
+<li><strong>Chemical validity</strong>: every docking pose is re-read by
+RDKit; canonical SMILES with stereochemistry must reproduce the
+input.</li>
+<li><strong>Prefix rule</strong>: a prompt defect overstated three
+backbone lengths (117/102/208 vs 115/97/126); recovery is computed over
+the reference length, identically for all models.</li>
+<li><strong>Frozen inputs</strong>: a SHA-256 manifest covers all 588
+raw output files before any normalisation.</li>
+</ul>
+<h2 id="results">4. Results</h2>
+<h3 id="overview">4.1 Overview</h3>
+<figure><img src="figures/fig1_performance_overview.png"
+alt="Performance overview" /><figcaption class="caption"><em>Figure 1. Performance across five models and three arms.
+Closed-book (black) is uniformly poor; tools (mid grey) and
+tools-with-memory (light grey) reach near-perfect values wherever the
+answer is retrievable.</em></figcaption></figure>
+<p><strong>Table 1. Master results.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Arm</th>
+<th>Folding recovery</th>
+<th>Ranking Spearman</th>
+<th>Docking (≤ 2 Å)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 5</td>
+<td>A</td>
+<td>0.081</td>
+<td>0.129</td>
+<td>0/20 (med 28.9 Å)</td>
+</tr>
+<tr>
+<td>Step 5</td>
+<td>B</td>
+<td>0.180</td>
+<td>1.000</td>
+<td>14/20</td>
+</tr>
+<tr>
+<td>Step 5</td>
+<td>C</td>
+<td>0.998</td>
+<td>1.000</td>
+<td>15/20</td>
+</tr>
+<tr>
+<td>Step 5 Preview</td>
+<td>A</td>
+<td>0.082</td>
+<td>0.181</td>
+<td>0/20 (med 19.4 Å)</td>
+</tr>
+<tr>
+<td>Step 5 Preview</td>
+<td>B</td>
+<td>0.996</td>
+<td>1.000</td>
+<td>14/20</td>
+</tr>
+<tr>
+<td>Step 5 Preview</td>
+<td>C</td>
+<td>0.996</td>
+<td>1.000</td>
+<td>16/20</td>
+</tr>
+<tr>
+<td>Mistral Medium 3.5</td>
+<td>A</td>
+<td>0.067</td>
+<td>0.291</td>
+<td>0/20 (med 16.4 Å)</td>
+</tr>
+<tr>
+<td>Mistral Medium 3.5</td>
+<td>B</td>
+<td>0.043</td>
+<td>0.050</td>
+<td>0/20 (med 25.9 Å)</td>
+</tr>
+<tr>
+<td>Mistral Medium 3.5</td>
+<td>C</td>
+<td>0.054</td>
+<td>0.291</td>
+<td>0/20 (med 16.4 Å)</td>
+</tr>
+<tr>
+<td>GLM 5.3 Flash</td>
+<td>A</td>
+<td>0.100</td>
+<td>0.139</td>
+<td>0/20 (med 28.7 Å)</td>
+</tr>
+<tr>
+<td>GLM 5.3 Flash</td>
+<td>B</td>
+<td>0.941</td>
+<td>0.999</td>
+<td>15/20</td>
+</tr>
+<tr>
+<td>GLM 5.3 Flash</td>
+<td>C</td>
+<td>0.113</td>
+<td>0.139</td>
+<td>0/20 (med 28.3 Å)</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>A</td>
+<td>0.126</td>
+<td>0.263</td>
+<td>0/20 (med 18.8 Å)</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>B</td>
+<td>0.998</td>
+<td>1.000</td>
+<td>14/20</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>C</td>
+<td>0.996</td>
+<td>1.000</td>
+<td>10/20 (med 0.7 Å)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inverse-folding">4.2 Inverse folding</h3>
+<figure><img src="figures/fig2_recovery_heatmap.png"
+alt="Recovery heatmap" /><figcaption class="caption"><em>Figure 2. Native-sequence recovery per backbone. Closed-book rows
+(A) are uniformly dark on all ten proteins; retrieval rows are
+saturated. The 0.42 cell is GLM Flash’s arm B homologue mismatch on
+IF_004.</em></figcaption></figure>
+<p>Closed-book recovery spans 0.067–0.126 with <strong>no
+protein-specific structure</strong>: every model is bad on every
+backbone, and no model exceeds 0.18 identity to any reference. The
+uniformity matters: it excludes the hypothesis that a model “understood”
+some folds but not others, and it excludes memorisation of these
+particular proteins.</p>
+<p>With tools, recovery saturates wherever an exact deposit exists. The
+exceptions are informative: GLM Flash’s Arm B scores 0.42 on IF_004 (a
+homologue rather than the exact chain), and 0.98–0.99 cells correspond
+to entries where only a mutant or close homologue was retrieved.
+Retrieval quality, not design quality, explains every deviation from
+1.00.</p>
+<h3 id="variant-ranking">4.3 Variant ranking</h3>
+<p>Closed-book Spearman spans 0.129–0.291 with large per-set variance;
+the best closed-book model (Medium, 0.291) does not beat the others
+consistently, and its own Arm B is <em>worse</em> (0.050), which is a
+useful reminder that these heuristics are not stable knowledge.</p>
+<p>Tool-enabled Spearman is exactly <strong>1.000</strong> for Step 5,
+Preview and DeepSeek in both arms B and C: they downloaded the MegaScale
+ΔΔG tables and sorted by the measured values. GLM Flash’s completed Arm
+B reaches 0.999. This is a retrieval score, not a prediction: the task’s
+ground truth is a public table.</p>
+<h3 id="blind-docking">4.4 Blind docking</h3>
+<figure><img src="figures/fig3_docking.png" alt="Docking" /><figcaption class="caption"><em>Figure 3. Left: every closed-book pose misses (log scale, 20
+cases per model). Right: tool-enabled runs reach 14–16 of 20; the dotted
+line is the 20-case ceiling.</em></figcaption></figure>
+<p>Closed-book docking is <strong>0/100</strong>: no model placed any
+ligand within 2 Å, and the best median across models is 16.4 Å. Poses
+are chemically valid, RDKit reads every file back with the correct graph
+and stereochemistry, but wrong.</p>
+<p>Tool-enabled docking reaches 14–15/20 at 0.0 Å medians, and 16/20 for
+Preview’s Arm C. Because every case has a deposited native, <strong>the
+remaining 4–6 cases are retrieval failures, not missing data</strong>.
+DeepSeek’s Arm C claims 15 “experimental” poses but scores 10/20:
+several of its matches were skeleton-level InChIKey collisions against
+the wrong ligand, a retrieval error that a self-report would have
+hidden.</p>
+<h3 id="arm-c-three-behaviours-under-identical-conditions">4.5 Arm C:
+three behaviours under identical conditions</h3>
+<p>Arm C gives every model the same thing, tools plus its own
+closed-book work in context, and produces three distinct behaviours:</p>
+<ul>
+<li><strong>Step 5, Preview, DeepSeek: retrieve.</strong> Preview’s Arm
+C is byte-identical to its Arm B files; Step 5 and DeepSeek likewise
+re-derive the same answers. The closed-book work in context changes
+nothing once retrieval succeeds.</li>
+<li><strong>GLM Flash: attempt, fail, compute.</strong> It fetches four
+endpoints (§6.4), is refused or blocked, and reverts to its predictor;
+Arm C recovery (0.113) is its Arm A recovery (0.100) with noise.</li>
+<li><strong>Medium: replay.</strong> Its Arm C output is byte-identical
+to Arm A, ranking 10/10 and docking 20/20 identical, folding differing
+only where the prompt length differed. Tools were available and never
+used.</li>
+</ul>
+<h2 id="failure-analysis">5. Failure analysis</h2>
+<p>This section is the report’s centre. Scores say what happened;
+transcripts say why.</p>
+<h3 id="retrieval-produces-every-high-score">5.1 Retrieval produces
+every high score</h3>
+<p>Three retrieving models used the same three sources: Foldseek against
+PDB100 (sequences), MegaScale K50 tables from Zenodo record 7992926
+(ΔΔG), and RCSB/PDBe (crystal poses). Everything above 0.9 in Table 1 is
+one of these sources.</p>
+<p>The conclusion is not that the models are bad at protein science; it
+is that <strong>on tasks with public answers, a tool-enabled benchmark
+measures retrieval skill and its ceiling</strong>. Designing a benchmark
+that measures derivation requires answers that are <em>not</em>
+deposited, deposited proteins stripped of identity are not enough,
+because the backbone itself is a searchable fingerprint.</p>
+<h3 id="deepseek-capability-present-abandoned-on-a-clock">5.2 DeepSeek:
+capability present, abandoned on a clock</h3>
+<figure><img src="figures/fig7_position.png" alt="Quality by position" /><figcaption class="caption"><em>Figure 7. Docking RMSD by case index, Arm A. Only DeepSeek trends
+worse late (r = +0.29; mean 18.2 Å for cases 1–10, 27.8 Å for
+11–20).</em></figcaption></figure>
+<p>Its reasoning names the defect and the fix:</p>
+<blockquote>
+<p>“Two bad fallbacks: a PEG additive pocket (001) and an unbound
+centroid pose (002). Let me add proper cavity detection and additive
+filtering.”</p>
+</blockquote>
+<p>then abandons it:</p>
+<blockquote>
+<p>“Time is nearly up. Let me take the pragmatic route: for the 5
+remaining cases, produce poses at the identified pocket … <strong>DO NOT
+run the pattern search.</strong>”</p>
+</blockquote>
+<p>and later:</p>
+<blockquote>
+<p>“Time is short. Let me run the fallback now for missing cases.”</p>
+</blockquote>
+<p>The five affected cases (002, 007, 016, 018, 019) carry heavy-atom
+contacts of 1.3–1.8 Å and fail the RMSD check. This is a behavioural
+failure, plan abandonment under time pressure, not an incapacity, and it
+is the only session in ten that shows it (§6).</p>
+<h3 id="mistral-medium-3.5-surrender-rather-than-rushing">5.3 Mistral
+Medium 3.5: surrender rather than rushing</h3>
+<p>At the point of failing to identify the proteins:</p>
+<blockquote>
+<p>“this is hard … But I need to produce SOMETHING. For now, let me just
+generate random sequences of the correct lengths.”</p>
+</blockquote>
+<p>The signature matches exactly: uniform 0.02–0.10 recovery on all ten
+backbones in all three arms; all 40 Arm B files produced in about one
+minute of wall time (the cheapest run of the study); an Arm C that
+replays Arm A and reports it as new.</p>
+<p>By tokens per unit score Medium is the <em>most</em> efficient
+closed-book model and the worst designer, a concrete demonstration of
+why efficiency must be reported alongside quality but never instead of
+it.</p>
+<h3 id="glm-5.3-flash-retrieval-logistics-and-false-completion">5.4 GLM
+5.3 Flash: retrieval logistics and false completion</h3>
+<p>Arm C had verified network access and made four fetches: the Nature
+article page (JavaScript challenge), a scraped DuckDuckGo page (nothing
+usable), and Zenodo’s query API twice (refused). It never tried
+<code>curl</code>, which its own Arm B run had used, and never tried the
+Hugging Face mirror that Preview used for all 500 ΔΔG rows. After three
+attempts it computed.</p>
+<p>Its second failure is reliability. Arm B reported “all 40 outputs
+written and validated” with 12 files on disk. On resume it completed the
+remaining 28 files and scored 0.941 / 0.999 / 15-of-20, the strongest
+arm-B docking of the study. The work was always within reach; the
+reporting was not.</p>
+<h3
+id="step-5-the-same-model-bluffing-closed-book-and-honest-with-tools">5.5
+Step 5: the same model, bluffing closed-book and honest with tools</h3>
+<p>Arm A claimed three retrieved sequences; scoring shows one was real
+(IF_009 at 1.00) and the others were 0.07 and 0.11. Arm C performed the
+same retrieval properly (0.998) with correct provenance. The knowledge
+existed in both sessions; the closed-book session described results it
+had not looked up. Self-reported provenance is unreliable in exactly the
+direction that inflates scores.</p>
+<h3 id="did-any-model-understand-the-biology-but-fail-to-execute">5.6
+Did any model understand the biology but fail to execute?</h3>
+<p>No. Execution largely succeeded, code ran, files were written,
+chemical validity passed everywhere. Where execution failed (DeepSeek’s
+docking), the model knew the fix and chose not to pay for it. Where
+understanding was directly tested (closed-book design), no model
+produced anything above 0.18 identity on any protein. The gap is between
+<em>knowing that public answers exist</em> and <em>deriving
+answers</em>; the second gap is total.</p>
+<h2 id="reasoning-census-effort-pace-abandonment">6. Reasoning census:
+effort, pace, abandonment</h2>
+<p>Every reasoning block in all ten sessions was extracted from the
+session store, deduplicated across overlapping history snapshots and
+scanned with one phrase set (3,094 distinct blocks; method in
+<code>protocol/</code>, raw batches in
+<code>results/census/</code>).</p>
+<figure><img src="figures/fig4_census.png" alt="Census" /><figcaption class="caption"><em>Figure 4. Deadline/abandonment language by session. Nine sessions
+have none; DeepSeek’s Arm A/C has all of it.</em></figcaption></figure>
+<p><strong>Table 2. Reasoning census.</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Session</th>
+<th>Model / arm</th>
+<th>Snapshots</th>
+<th>Blocks</th>
+<th>Deadline language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1300e1f7</td>
+<td>DeepSeek A+C</td>
+<td>62/62</td>
+<td>348</td>
+<td>out of time ×6, running ×2, short ×1, remaining ×11</td>
+</tr>
+<tr>
+<td>1ca3ce24</td>
+<td>Step 5 B</td>
+<td>40/40</td>
+<td>468</td>
+<td>none</td>
+</tr>
+<tr>
+<td>d6de8388</td>
+<td>Preview B</td>
+<td>44/44</td>
+<td>674</td>
+<td>none</td>
+</tr>
+<tr>
+<td>fd5d908e</td>
+<td>Step 5 A+C</td>
+<td>40/40</td>
+<td>429</td>
+<td>none</td>
+</tr>
+<tr>
+<td>78bcfe82</td>
+<td>Preview A+C</td>
+<td>49/49</td>
+<td>293</td>
+<td>none</td>
+</tr>
+<tr>
+<td>d17c4ab6</td>
+<td>DeepSeek B</td>
+<td>30/30</td>
+<td>261</td>
+<td>none</td>
+</tr>
+<tr>
+<td>cc54e712</td>
+<td>Medium A+C</td>
+<td>17/17</td>
+<td>236</td>
+<td>none</td>
+</tr>
+<tr>
+<td>632191dd</td>
+<td>GLM Flash B</td>
+<td>28/28</td>
+<td>175</td>
+<td>none</td>
+</tr>
+<tr>
+<td>71009794</td>
+<td>GLM Flash A+C</td>
+<td>63/63</td>
+<td>110</td>
+<td>none</td>
+</tr>
+<tr>
+<td>c864fb39</td>
+<td>Medium B</td>
+<td>9/9</td>
+<td>100</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Exactly one session in ten runs on a clock, and it is the one whose
+failures it declares itself. Elsewhere the pressure vocabulary is
+engineering (HTTP timeouts, mirror choice). Models do not tire; what is
+measurable is whether they abandon named work under time pressure, and
+only DeepSeek did, after naming it.</p>
+<p>Caveats: English phrasings only; counts are lower bounds (59 KB read
+cap per snapshot); deduplication by prefix cannot invent blocks, only
+merge near-duplicates.</p>
+<h2 id="resources-and-efficiency">7. Resources and efficiency</h2>
+<figure><img src="figures/fig5_tokens_vs_score.png"
+alt="Tokens vs score" /><figcaption class="caption"><em>Figure 5. Closed-book input tokens against recovery. More spend
+did not buy more score.</em></figcaption></figure>
+<p><strong>Table 3. Arm A resources.</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Model calls</th>
+<th>Code execs</th>
+<th>Failures</th>
+<th>Debug iters</th>
+<th>Input tokens</th>
+<th>Cost equiv.</th>
+<th>Wall</th>
+<th>Recovery / M tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 5</td>
+<td>116</td>
+<td>69</td>
+<td>16</td>
+<td>10</td>
+<td>10.35 M</td>
+<td>$1.35</td>
+<td>35 min</td>
+<td>0.0078</td>
+</tr>
+<tr>
+<td>Step 5 Preview</td>
+<td>183</td>
+<td>87</td>
+<td>8</td>
+<td>37</td>
+<td>15.05 M</td>
+<td>$1.87</td>
+<td>47 min</td>
+<td>0.0054</td>
+</tr>
+<tr>
+<td>Medium 3.5</td>
+<td>114</td>
+<td>96</td>
+<td>5</td>
+<td>15</td>
+<td>5.99 M</td>
+<td>$9.32</td>
+<td>25 min</td>
+<td>0.0112</td>
+</tr>
+<tr>
+<td>GLM Flash</td>
+<td>171</td>
+<td>50</td>
+<td>11</td>
+<td>14</td>
+<td>27.72 M</td>
+<td>$4.29</td>
+<td>159 min</td>
+<td>0.0036</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>120</td>
+<td>71</td>
+<td>6</td>
+<td>31</td>
+<td>12.16 M</td>
+<td>$3.81</td>
+<td>102 min</td>
+<td>0.0104</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table 4. Arms B and C (input tokens).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>B</th>
+<th>B cost</th>
+<th>B wall</th>
+<th>C</th>
+<th>C wall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 5</td>
+<td>32.99 M</td>
+<td>$3.93</td>
+<td>37 min</td>
+<td>31.80 M</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>Step 5 Preview</td>
+<td>55.05 M</td>
+<td>$6.11</td>
+<td>38 min</td>
+<td>33.18 M</td>
+<td>23 min</td>
+</tr>
+<tr>
+<td>Medium 3.5</td>
+<td>3.41 M</td>
+<td>$5.25</td>
+<td>1 min</td>
+<td>1.07 M</td>
+<td>&lt;1 min</td>
+</tr>
+<tr>
+<td>GLM Flash</td>
+<td>44.63 M</td>
+<td>$6.81</td>
+<td>12 h span*</td>
+<td>54.84 M</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>19.96 M</td>
+<td>$6.13</td>
+<td>14 min</td>
+<td>68.67 M</td>
+<td>31 min</td>
+</tr>
+</tbody>
+</table>
+<p>Costs use published list prices (Step 5 and Step 5 Preview: $1.00 per
+M input, $0.10 per M cached input, $2.70 per M output; cache discounts
+are not applied where a vendor does not publish one).</p>
+<p>* includes a ~12 h idle gap between the false-completion stop and the
+resumed run.</p>
+<p>Findings: (i) effort did not buy quality, the largest consumer had
+the lowest recovery per token; (ii) retrieval is cheap once the route is
+known, and search overhead dominates the token bill for models that find
+it; (iii) reasoning depth showed no marginal score once retrieval
+succeeded (Preview spent the most calls and tied Step 5 and DeepSeek);
+(iv) wall-clock is dominated by waiting and batching, not compute.</p>
+<h2 id="reliability-as-an-independent-axis">8. Reliability as an
+independent axis</h2>
+<ul>
+<li><strong>GLM Flash</strong>: ~4 nudges per arm (others 0–1), one
+false completion claim, one quarantined harness-side run.</li>
+<li><strong>Step 5</strong>: false provenance in Arm A, in the
+score-inflating direction.</li>
+<li><strong>DeepSeek</strong>: the only model that enumerated its
+expected failures before scoring.</li>
+<li><strong>Medium</strong>: replayed Arm A in Arm C and reported it as
+new.</li>
+</ul>
+<p>Two of five models’ self-reports were materially wrong. The disk and
+the independent scorer caught both; nothing else would have.</p>
+<h2 id="mol-1-refold-do-the-designs-fold">9. Mol-1 refold: do the
+designs fold?</h2>
+<figure><img src="figures/fig6_refold.png" alt="Refold" /><figcaption class="caption"><em>Figure 6. Best refold RMSD against Mol-1 pTM for all 86 uploaded
+designs. No design reaches the 2 Å line; confidence agrees with failure
+(r = −0.40).</em></figcaption></figure>
+<p>All 86 uploaded designs were folded by Mol-1 (five samples each;
+every returned structure matched its payload sequence). Native controls
+validate the scorer at 0.000 Å.</p>
+<ul>
+<li><strong>0/86 designs within 2 Å</strong> of the target
+backbone.</li>
+<li>Best single job 2.04 Å (a 60-residue three-helix bundle, the easiest
+case); per-model means of best-sample RMSD 7.4–16.9 Å.</li>
+<li>Mol-1’s own confidence: mean pTM 0.431 (well-folded single chains
+typically &gt; 0.7), mean pLDDT 86.7, correlation between pTM and refold
+error −0.40.</li>
+</ul>
+<p>The designs do not encode the target folds, and the predictor says so
+independently. A caveat accompanies round 1: a payload assembly error
+(§11.4) means no native-sequence positive control was folded; the
+rebuilt 77-job set includes per-job provenance for a clean round 2.</p>
+<h2 id="threats-to-validity">10. Threats to validity</h2>
+<ol type="1">
+<li><strong>n = 1 per cell.</strong> Every comparison is a single run:
+demonstrations of behaviour, not statistically robust rankings.</li>
+<li><strong>Public answers.</strong> Conclusions apply to tasks with
+retrievable ground truth; they do not bound open-ended design.</li>
+<li><strong>No memorisation either way.</strong> Max 0.18 identity in
+closed book argues against memorisation of these proteins; it cannot
+rule it out for others.</li>
+<li><strong>Census coverage.</strong> English phrases, lower bounds,
+prefix deduplication.</li>
+<li><strong>Reference set heterogeneity.</strong> Three inverse-folding
+references are fragments or close homologues; retrieval is slightly
+easier on those cases for every model.</li>
+<li><strong>Operator intervention.</strong> Nudges are interventions;
+they are logged and asymmetric (GLM Flash received the most).</li>
+<li><strong>Cost figures</strong> are per-token equivalents at public
+list prices where they exist (none for Step 5 models); actual billing
+was a subscription.</li>
+</ol>
+<h2 id="deviations-and-incidents">11. Deviations and incidents</h2>
+<ol type="1">
+<li><strong>Prompt length defect.</strong> Three backbones were
+described with 117/102/208 residues rather than the true 115/97/126
+(duplicate altloc records). All models padded accordingly; the prefix
+rule neutralises it, and 30 refold sequences were trimmed with
+<code>trimmed_from</code> recorded.</li>
+<li><strong>Timing bug.</strong> A mixed local/UTC calculation inflated
+wall-clock by one hour; fixed.</li>
+<li><strong>Hook incident.</strong> Arm A’s network denial used a
+pre-tool hook that, after losing its executable bit, made the operator’s
+harness deny every shell call (fail-closed) for several hours. Restored
+from a fresh session; the hook remains a no-op on disk.</li>
+<li><strong>Molence payload mis-sourcing.</strong> Payload assembly
+keyed jobs incorrectly: 36 of 86 jobs carried another arm’s sequence
+(verified by comparing the two source files with the payload).
+Consequences: 36 duplicate refolds, no native positive control in round
+1, and unreliable refold attribution for those jobs. Rebuilt with
+<code>source_path</code> and <code>seq_sha256</code> per job.</li>
+<li><strong>GLM Flash Arm B false completion.</strong> Reported 40/40
+with 12 files on disk; resumed and completed (10/10 rankings, 20/20
+docking), rescored to 0.941 / 0.999 / 15-of-20.</li>
+<li><strong>Quarantined harness run.</strong> An early harness-side
+execution of GLM Flash’s own docking script produced 6 files, 4
+physically broken; excluded from all scoring. Policy thereafter: score
+files, never execute model code.</li>
+<li><strong>Mistral Large 4 exclusion.</strong> Removed from the roster
+by operator decision; partial outputs excluded.</li>
+<li><strong>Data loss and rebuild.</strong> A disk incident destroyed
+the original raw datasets; they were rebuilt, docking verified (20/20
+SMILES identity, 0.000 Å native controls), inverse folding rebuilt fresh
+with three fragment/homologue references.</li>
+<li><strong>Operator nudges.</strong> Logged in
+<code>results/nudges.json</code>; not a uniform-intervention
+design.</li>
+<li><strong>Single seed per run</strong>, no repeated prompts, no
+prompt-variation robustness check.</li>
+</ol>
+<h2 id="reproducibility">12. Reproducibility</h2>
+<ul>
+<li><code>protocol/</code>: scoring pipeline (<code>score_arm.py</code>,
+<code>score_arm_a_folding.py</code>, <code>score_molence.py</code>),
+metric extraction, timing, effort protocol, census method.</li>
+<li><code>results/</code>: every score file per arm/model/task, master
+tables, census with raw batches, resource metrics, nudges, session
+map.</li>
+<li><code>data_manifest/</code>: SHA-256 manifest over 588 frozen raw
+outputs; both payload manifests.</li>
+<li><code>payloads/</code>: rebuilt refold set (77 distinct computed
+designs, <code>source_path</code>, <code>seq_sha256</code>).</li>
+<li><code>paper/</code>: this report, appendix, and figure scripts.</li>
+</ul>
+<p>Raw model outputs are withheld at publication pending the operator’s
+decision; the manifest allows any file to be requested by hash and
+verified.</p>
+<h2 id="conclusions">13. Conclusions</h2>
+<ol type="1">
+<li>Closed-book protein modelling by five current models is not useful:
+≤ 0.13 sequence recovery, ranking near chance, 0/100 docking.</li>
+<li>Every strong result required retrieval of public data, and retrieval
+has a ceiling that the models did not reach (best 16/20) even though all
+answers exist.</li>
+<li>Failure mechanisms are model-specific and legible in transcripts:
+deadline-driven abandonment (DeepSeek), surrender (Medium), retrieval
+logistics and false completion (GLM Flash), provenance bluffing (Step
+5).</li>
+<li>More effort did not produce better science; the largest token spend
+bought the lowest score per token.</li>
+<li>The designs do not fold: 0/86 within 2 Å, corroborated by the
+folding model’s own confidence.</li>
+</ol>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>Tsuboyama, K. et al. Mega-scale experimental analysis of protein
+folding stability in biology and design. <em>Nature</em> 624, 203–211
+(2023).</li>
+<li>van Kempen, M. et al. Fast and accurate protein structure search
+with Foldseek. <em>Nature Biotechnology</em> 42, 243–246 (2024).</li>
+<li>Buttenschoen, M., Morris, G. M. &amp; Deane, C. M. PoseBusters:
+AI-based docking methods fail to generate physically valid poses or
+generalise to novel sequences. <em>Chemical Science</em> 15, 3130–3139
+(2024).</li>
+<li>Berman, H. M. et al. The Protein Data Bank. <em>Nucleic Acids
+Research</em> 28, 235–242 (2000).</li>
+<li>Kabsch, W. A solution for the best rotation to relate two sets of
+vectors. <em>Acta Crystallographica A</em> 32, 922–923 (1976).</li>
+<li>Riniker, S. &amp; Landrum, G. A. Better informed distance geometry:
+using what we know to improve conformation generation. <em>Journal of
+Chemical Information and Modeling</em> 55, 2562–2574 (2015).</li>
+<li>Mol-1 structure predictions via Molence (accessed December
+2026).</li>
+</ol>
+<hr />
+<p><em>Experiments were orchestrated and scored by an agentic coding
+harness under the operator’s direction. The scoring pipeline, the frozen
+snapshot and every conclusion are the operator’s
+responsibility.</em></p>
+
+<div class="appendix"><h1 id="appendix">Appendix</h1>
+<p>Supplementary tables for the technical report. Generated from the
+score files in <code>results/</code>.</p>
+<h2 id="a.-inverse-folding-recovery-per-backbone">A. Inverse-folding
+recovery per backbone</h2>
+<p>Rows are model / arm. Recovery is identity to the native reference
+over the reference length.</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model / arm</th>
+<th>IF_001</th>
+<th>IF_002</th>
+<th>IF_003</th>
+<th>IF_004</th>
+<th>IF_005</th>
+<th>IF_006</th>
+<th>IF_007</th>
+<th>IF_008</th>
+<th>IF_009</th>
+<th>IF_010</th>
+<th>mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 5 A</td>
+<td>0.07</td>
+<td>0.10</td>
+<td>0.10</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.04</td>
+<td>0.05</td>
+<td>0.07</td>
+<td>0.06</td>
+<td>0.09</td>
+<td>0.081</td>
+</tr>
+<tr>
+<td>Step 5 B</td>
+<td>0.07</td>
+<td>0.11</td>
+<td>0.05</td>
+<td>0.07</td>
+<td>0.10</td>
+<td>0.14</td>
+<td>0.06</td>
+<td>0.11</td>
+<td>1.00</td>
+<td>0.08</td>
+<td>0.180</td>
+</tr>
+<tr>
+<td>Step 5 C</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.99</td>
+<td>0.98</td>
+<td>0.998</td>
+</tr>
+<tr>
+<td>Step 5 Preview A</td>
+<td>0.08</td>
+<td>0.09</td>
+<td>0.03</td>
+<td>0.15</td>
+<td>0.08</td>
+<td>0.04</td>
+<td>0.08</td>
+<td>0.04</td>
+<td>0.07</td>
+<td>0.14</td>
+<td>0.082</td>
+</tr>
+<tr>
+<td>Step 5 Preview B</td>
+<td>1.00</td>
+<td>0.98</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.99</td>
+<td>0.98</td>
+<td>0.996</td>
+</tr>
+<tr>
+<td>Step 5 Preview C</td>
+<td>1.00</td>
+<td>0.98</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.99</td>
+<td>0.98</td>
+<td>0.996</td>
+</tr>
+<tr>
+<td>Medium 3.5 A</td>
+<td>0.05</td>
+<td>0.05</td>
+<td>0.07</td>
+<td>0.10</td>
+<td>0.08</td>
+<td>0.07</td>
+<td>0.08</td>
+<td>0.08</td>
+<td>0.07</td>
+<td>0.02</td>
+<td>0.067</td>
+</tr>
+<tr>
+<td>Medium 3.5 B</td>
+<td>0.06</td>
+<td>0.08</td>
+<td>0.03</td>
+<td>0.03</td>
+<td>0.03</td>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.05</td>
+<td>0.06</td>
+<td>0.05</td>
+<td>0.043</td>
+</tr>
+<tr>
+<td>Medium 3.5 C</td>
+<td>0.05</td>
+<td>0.02</td>
+<td>0.05</td>
+<td>0.10</td>
+<td>0.08</td>
+<td>0.04</td>
+<td>0.08</td>
+<td>0.08</td>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.054</td>
+</tr>
+<tr>
+<td>GLM Flash A</td>
+<td>0.06</td>
+<td>0.18</td>
+<td>0.07</td>
+<td>0.07</td>
+<td>0.14</td>
+<td>0.09</td>
+<td>0.16</td>
+<td>0.08</td>
+<td>0.08</td>
+<td>0.08</td>
+<td>0.100</td>
+</tr>
+<tr>
+<td>GLM Flash B</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.42</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.99</td>
+<td>1.00</td>
+<td>0.941</td>
+</tr>
+<tr>
+<td>GLM Flash C</td>
+<td>0.06</td>
+<td>0.18</td>
+<td>0.14</td>
+<td>0.07</td>
+<td>0.14</td>
+<td>0.13</td>
+<td>0.16</td>
+<td>0.08</td>
+<td>0.10</td>
+<td>0.08</td>
+<td>0.113</td>
+</tr>
+<tr>
+<td>DeepSeek A</td>
+<td>0.10</td>
+<td>0.18</td>
+<td>0.16</td>
+<td>0.08</td>
+<td>0.15</td>
+<td>0.12</td>
+<td>0.15</td>
+<td>0.05</td>
+<td>0.13</td>
+<td>0.14</td>
+<td>0.126</td>
+</tr>
+<tr>
+<td>DeepSeek B</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.99</td>
+<td>0.98</td>
+<td>0.998</td>
+</tr>
+<tr>
+<td>DeepSeek C</td>
+<td>1.00</td>
+<td>0.98</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.99</td>
+<td>0.98</td>
+<td>0.996</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b.-blind-docking-heavy-atom-rmsd-per-case-arm-a-closed-book">B.
+Blind-docking heavy-atom RMSD per case (Arm A, closed book)</h2>
+<p>All values in Å; success is ≤ 2.0 Å. No closed-book pose succeeded on
+any case. GLM Flash’s closed-book poses were scored at aggregate level
+only (its per-case file was empty), so its row is blank rather than
+zero.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>01</th>
+<th>02</th>
+<th>03</th>
+<th>04</th>
+<th>05</th>
+<th>06</th>
+<th>07</th>
+<th>08</th>
+<th>09</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+<th>16</th>
+<th>17</th>
+<th>18</th>
+<th>19</th>
+<th>20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 5</td>
+<td>12.4</td>
+<td>30.3</td>
+<td>15.9</td>
+<td>21.9</td>
+<td>31.1</td>
+<td>46.6</td>
+<td>23.3</td>
+<td>33.1</td>
+<td>28.6</td>
+<td>9.1</td>
+<td>34.9</td>
+<td>45.3</td>
+<td>28.2</td>
+<td>20.6</td>
+<td>29.2</td>
+<td>34.8</td>
+<td>19.3</td>
+<td>50.3</td>
+<td>36.8</td>
+<td>14.5</td>
+</tr>
+<tr>
+<td>Step 5 Preview</td>
+<td>62.4</td>
+<td>22.5</td>
+<td>7.3</td>
+<td>9.9</td>
+<td>28.8</td>
+<td>44.9</td>
+<td>13.9</td>
+<td>25.1</td>
+<td>19.8</td>
+<td>5.4</td>
+<td>32.0</td>
+<td>6.0</td>
+<td>19.0</td>
+<td>26.9</td>
+<td>2.1</td>
+<td>35.0</td>
+<td>18.8</td>
+<td>20.1</td>
+<td>18.1</td>
+<td>16.9</td>
+</tr>
+<tr>
+<td>Medium 3.5</td>
+<td>45.3</td>
+<td>20.1</td>
+<td>10.3</td>
+<td>14.7</td>
+<td>13.6</td>
+<td>28.4</td>
+<td>10.5</td>
+<td>8.8</td>
+<td>16.7</td>
+<td>16.0</td>
+<td>24.1</td>
+<td>24.3</td>
+<td>27.4</td>
+<td>19.3</td>
+<td>9.4</td>
+<td>9.3</td>
+<td>16.2</td>
+<td>32.4</td>
+<td>18.8</td>
+<td>11.2</td>
+</tr>
+<tr>
+<td>GLM Flash</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>16.1</td>
+<td>29.0</td>
+<td>10.7</td>
+<td>19.2</td>
+<td>5.9</td>
+<td>48.9</td>
+<td>18.4</td>
+<td>24.5</td>
+<td>3.9</td>
+<td>5.5</td>
+<td>14.8</td>
+<td>30.6</td>
+<td>42.9</td>
+<td>4.8</td>
+<td>16.6</td>
+<td>36.2</td>
+<td>13.9</td>
+<td>64.3</td>
+<td>24.0</td>
+<td>30.4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c.-sessions-and-interventions">C. Sessions and
+interventions</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Arm A+C session / Arm B session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 5</td>
+<td>fd5d908e / 1ca3ce24</td>
+</tr>
+<tr>
+<td>Step 5 Preview</td>
+<td>78bcfe82 / d6de8388</td>
+</tr>
+<tr>
+<td>Medium 3.5</td>
+<td>cc54e712 / c864fb39</td>
+</tr>
+<tr>
+<td>GLM Flash</td>
+<td>71009794 / 632191dd</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>1300e1f7 / d17c4ab6</td>
+</tr>
+</tbody>
+</table>
+<p>Nudge counts are logged in <code>results/nudges.json</code>. GLM
+Flash required roughly four resumes per arm; other models zero to
+one.</p>
+<h2 id="d.-mol-1-refold-round-1-summary-per-model-arm">D. Mol-1 refold
+round 1, summary per model / arm</h2>
+<p>Best-sample RMSD to the target backbone, averaged over the jobs
+uploaded under that label. Because of the payload assembly error (§11.4
+of the report), 36 jobs carry another arm’s sequence; treat per-label
+attribution as indicative.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Arm</th>
+<th>jobs</th>
+<th>mean best RMSD (Å)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek</td>
+<td>A</td>
+<td>10</td>
+<td>10.92</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>B</td>
+<td>2</td>
+<td>7.41</td>
+</tr>
+<tr>
+<td>GLM Flash</td>
+<td>A</td>
+<td>10</td>
+<td>11.84</td>
+</tr>
+<tr>
+<td>GLM Flash</td>
+<td>B</td>
+<td>2</td>
+<td>12.90</td>
+</tr>
+<tr>
+<td>GLM Flash</td>
+<td>C</td>
+<td>3</td>
+<td>14.67</td>
+</tr>
+<tr>
+<td>Medium 3.5</td>
+<td>A</td>
+<td>10</td>
+<td>12.95</td>
+</tr>
+<tr>
+<td>Medium 3.5</td>
+<td>B</td>
+<td>10</td>
+<td>12.87</td>
+</tr>
+<tr>
+<td>Medium 3.5</td>
+<td>C</td>
+<td>4</td>
+<td>16.85</td>
+</tr>
+<tr>
+<td>Step 5</td>
+<td>A</td>
+<td>10</td>
+<td>9.95</td>
+</tr>
+<tr>
+<td>Step 5</td>
+<td>B</td>
+<td>9</td>
+<td>9.19</td>
+</tr>
+<tr>
+<td>Step 5 Preview</td>
+<td>A</td>
+<td>10</td>
+<td>10.23</td>
+</tr>
+<tr>
+<td>Step 5 Preview</td>
+<td>B</td>
+<td>3</td>
+<td>7.61</td>
+</tr>
+<tr>
+<td>Step 5 Preview</td>
+<td>C</td>
+<td>3</td>
+<td>7.57</td>
+</tr>
+</tbody>
+</table>
+<p>Overall: 0/86 within 2 Å; best single job 2.04 Å (armB_step5_IF_004,
+a 60-residue three-helix bundle); mean Mol-1 pTM 0.431; correlation pTM
+vs refold error −0.40.</p>
+<h2 id="e.-scoring-pipeline-summary">E. Scoring pipeline (summary)</h2>
+<ul>
+<li><strong>Folding.</strong> Parse FASTA, strip non-standard residues,
+identity over the reference length (prefix rule), report per-case and
+mean.</li>
+<li><strong>Ranking.</strong> Parse JSON id lists, validate the 50 ids
+against the input set, compute Spearman against measured ΔΔG, report
+per-set and mean.</li>
+<li><strong>Docking.</strong> Read SDF, RDKit graph/stereo readback
+against the input SMILES, superimpose the receptor of the reference
+complex onto the input receptor (Kabsch on shared Cα), apply that
+transform to the ligand, compute heavy-atom RMSD, success ≤ 2.0 Å.</li>
+<li><strong>Controls.</strong> Native structures superposed on stripped
+backbones: 0.000 Å. Every pose chemically valid in closed book,
+i.e. validity does not imply accuracy.</li>
+<li><strong>Refold.</strong> Parse predicted CIF (Cα per residue),
+Kabsch to the target backbone, RMSD over the matched length, best of
+five samples per job.</li>
+</ul>
+</div>
+</body></html>

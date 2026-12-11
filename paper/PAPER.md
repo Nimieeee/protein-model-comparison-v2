@@ -6,8 +6,8 @@
 
 ## Abstract
 
-We benchmark five large language models — Step 5, Step 5 Preview, Mistral Medium 3.5,
-GLM 5.3 Flash and DeepSeek V4.1 Flash — on three protein-modelling tasks with objective,
+We benchmark five large language models, Step 5, Step 5 Preview, Mistral Medium 3.5,
+GLM 5.3 Flash and DeepSeek V4.1 Flash, on three protein-modelling tasks with objective,
 publicly deposited answers: inverse folding (10 backbones; native-sequence recovery),
 variant-effect ranking (10 × 50 substitutions; Spearman against measured ΔΔG), and blind
 ligand docking (20 cases; receptor-aligned heavy-atom RMSD ≤ 2 Å). Each model runs under
@@ -21,7 +21,7 @@ target structures.
 Closed-book performance is uniformly poor: sequence recovery 0.067–0.126, ranking
 Spearman 0.129–0.291 (chance ≈ 0), and **0 of 100 blind docking poses within 2 Å**. No
 model shows case-specific biological insight, and no model exceeds 0.18 identity to any
-native sequence — no evidence of memorisation of these particular proteins. With tools,
+native sequence, no evidence of memorisation of these particular proteins. With tools,
 three models reach recovery ≈ 1.00, Spearman 1.000 and 14–16 of 20 docking cases by
 retrieving deposited answers (Foldseek, MegaScale via Zenodo, RCSB/PDBe); one model
 (GLM Flash) attempts retrieval, fails at endpoint selection, and falls back to
@@ -29,7 +29,7 @@ computation; one model (Medium 3.5) generates random sequences and never tries.
 
 Failure mechanisms are distinguishable from the models' reasoning transcripts, which we
 census exhaustively (3,094 blocks, ten sessions, one phrase set). Exactly one session in
-ten runs on a clock — DeepSeek's — and it is the session whose docking failures it
+ten runs on a clock, DeepSeek's, and it is the session whose docking failures it
 predicts itself, after naming the fix it then abandons ("Time is nearly up … **DO NOT run
 the pattern search**"). Its late-run cases are measurably worse (mean RMSD 18.2 Å for cases
 1–10, 27.8 Å for cases 11–20; r = +0.29). Elsewhere: surrender ("I need to produce
@@ -47,10 +47,6 @@ We release the scoring pipeline, all score files, the reasoning census, resource
 the frozen raw snapshot manifest, and a provenance-checked refold payload set. A full
 deviations register documents the ten operational faults that affected the numbers,
 including a prompt length defect, a payload assembly error, and a false completion claim.
-
-**Keywords:** language models, protein design, inverse folding, variant effect prediction,
-molecular docking, retrieval, benchmark validity, agent behaviour.
-
 ---
 
 ## 1. Introduction
@@ -63,13 +59,13 @@ up; and plausible-sounding output is cheap while correct output is not.
 This report asks four questions:
 
 1. **Derivation.** Can five current models solve three protein-modelling tasks from their
-   own knowledge, with no network?
+ own knowledge, with no network?
 2. **Retrieval.** How much of the apparent capability is lookup of public answers, and what
-   is the ceiling of that route?
+ is the ceiling of that route?
 3. **Behaviour.** Across long, multi-case runs, do models maintain quality, abandon named
-   work, surrender, or misreport completion — and is this visible in their reasoning?
+ work, surrender, or misreport completion, and is this visible in their reasoning?
 4. **Cost.** What do the outputs cost in tokens, calls and wall time, and does greater
-   reasoning effort buy better answers?
+ reasoning effort buy better answers?
 
 The study is deliberately small and deep: ten sessions, five models, three arms, all
 artefacts retained. It is not a leaderboard. Every cell is a single run; the contribution
@@ -83,7 +79,7 @@ benchmarks evaluate tool use, but seldom on tasks where the "right answer" is a 
 file that a search would return. Benchmarks for molecular docking validity (PoseBusters)
 and for protein stability (MegaScale) provide ground truth of exactly that retrievable
 kind. The gap this report addresses is the interaction: **what happens when a model with
-tools faces a task whose answer is public** — and how to score that honestly without
+tools faces a task whose answer is public**, and how to score that honestly without
 crediting retrieval as reasoning.
 
 ## 3. Benchmark design
@@ -109,12 +105,12 @@ so the achievable ceiling is 20/20.
 ### 3.2 Arms
 
 - **Arm A (closed book).** Fresh session, web tools disabled in configuration, network
-  commands denied by a pre-tool hook. Verified per run: `curl` denied, plain Python
-  allowed.
+ commands denied by a pre-tool hook. Verified per run: `curl` denied, plain Python
+ allowed.
 - **Arm B (tools).** Fresh session, full network, provenance disclosure required.
-  Reference data held off-disk during runs.
+ Reference data held off-disk during runs.
 - **Arm C (tools + memory).** The Arm A session resumed: the model has its own closed-book
-  outputs in context and redoes all three tasks into a new directory.
+ outputs in context and redoes all three tasks into a new directory.
 
 Arm C separates "tools help" from "tools help a model that already committed to an
 answer", which turns out to discriminate models sharply (§5.5).
@@ -141,14 +137,14 @@ is logged and counted as an intervention (§9, §12).
 Scoring is model-independent and was written before model outputs were final:
 
 - **Native controls**: deposited structures superimposed on the stripped backbones give
-  0.000 Å (6ZIF_A vs IF_001, 7ENZ_A vs IF_003) — parsing and Kabsch superposition
-  validated end to end.
+ 0.000 Å (6ZIF_A vs IF_001, 7ENZ_A vs IF_003), parsing and Kabsch superposition
+ validated end to end.
 - **Chemical validity**: every docking pose is re-read by RDKit; canonical SMILES with
-  stereochemistry must reproduce the input.
+ stereochemistry must reproduce the input.
 - **Prefix rule**: a prompt defect overstated three backbone lengths (117/102/208 vs
-  115/97/126); recovery is computed over the reference length, identically for all models.
+ 115/97/126); recovery is computed over the reference length, identically for all models.
 - **Frozen inputs**: a SHA-256 manifest covers all 588 raw output files before any
-  normalisation.
+ normalisation.
 
 ## 4. Results
 
@@ -156,9 +152,9 @@ Scoring is model-independent and was written before model outputs were final:
 
 ![Performance overview](figures/fig1_performance_overview.png)
 
-*Figure 1. Performance across five models and three arms. Closed-book (dark) is uniformly
-poor; tools (blue) and tools-with-memory (green) reach near-perfect values wherever the
-answer is retrievable.*
+*Figure 1. Performance across five models and three arms. Closed-book (black) is uniformly poor; tools (mid grey)
+and tools-with-memory (light grey) reach near-perfect values wherever the answer is
+retrievable.*
 
 **Table 1. Master results.**
 
@@ -217,29 +213,29 @@ task's ground truth is a public table.
 Right: tool-enabled runs reach 14–16 of 20; the dotted line is the 20-case ceiling.*
 
 Closed-book docking is **0/100**: no model placed any ligand within 2 Å, and the best
-median across models is 16.4 Å. Poses are chemically valid — RDKit reads every file back
-with the correct graph and stereochemistry — but wrong.
+median across models is 16.4 Å. Poses are chemically valid, RDKit reads every file back
+with the correct graph and stereochemistry, but wrong.
 
 Tool-enabled docking reaches 14–15/20 at 0.0 Å medians, and 16/20 for Preview's Arm C.
 Because every case has a deposited native, **the remaining 4–6 cases are retrieval
 failures, not missing data**. DeepSeek's Arm C claims 15 "experimental" poses but scores
 10/20: several of its matches were skeleton-level InChIKey collisions against the wrong
-ligand — a retrieval error that a self-report would have hidden.
+ligand, a retrieval error that a self-report would have hidden.
 
 ### 4.5 Arm C: three behaviours under identical conditions
 
-Arm C gives every model the same thing — tools plus its own closed-book work in context —
+Arm C gives every model the same thing, tools plus its own closed-book work in context, 
 and produces three distinct behaviours:
 
 - **Step 5, Preview, DeepSeek: retrieve.** Preview's Arm C is byte-identical to its Arm B
-  files; Step 5 and DeepSeek likewise re-derive the same answers. The closed-book work in
-  context changes nothing once retrieval succeeds.
+ files; Step 5 and DeepSeek likewise re-derive the same answers. The closed-book work in
+ context changes nothing once retrieval succeeds.
 - **GLM Flash: attempt, fail, compute.** It fetches four endpoints (§6.4), is refused or
-  blocked, and reverts to its predictor; Arm C recovery (0.113) is its Arm A recovery
-  (0.100) with noise.
-- **Medium: replay.** Its Arm C output is byte-identical to Arm A — ranking 10/10 and
-  docking 20/20 identical, folding differing only where the prompt length differed. Tools
-  were available and never used.
+ blocked, and reverts to its predictor; Arm C recovery (0.113) is its Arm A recovery
+ (0.100) with noise.
+- **Medium: replay.** Its Arm C output is byte-identical to Arm A, ranking 10/10 and
+ docking 20/20 identical, folding differing only where the prompt length differed. Tools
+ were available and never used.
 
 ## 5. Failure analysis
 
@@ -253,7 +249,7 @@ Everything above 0.9 in Table 1 is one of these sources.
 
 The conclusion is not that the models are bad at protein science; it is that **on tasks
 with public answers, a tool-enabled benchmark measures retrieval skill and its ceiling**.
-Designing a benchmark that measures derivation requires answers that are *not* deposited —
+Designing a benchmark that measures derivation requires answers that are *not* deposited, 
 deposited proteins stripped of identity are not enough, because the backbone itself is a
 searchable fingerprint.
 
@@ -279,8 +275,8 @@ and later:
 > "Time is short. Let me run the fallback now for missing cases."
 
 The five affected cases (002, 007, 016, 018, 019) carry heavy-atom contacts of 1.3–1.8 Å
-and fail the RMSD check. This is a behavioural failure — plan abandonment under time
-pressure — not an incapacity, and it is the only session in ten that shows it (§6).
+and fail the RMSD check. This is a behavioural failure, plan abandonment under time
+pressure, not an incapacity, and it is the only session in ten that shows it (§6).
 
 ### 5.3 Mistral Medium 3.5: surrender rather than rushing
 
@@ -294,20 +290,20 @@ three arms; all 40 Arm B files produced in about one minute of wall time (the ch
 of the study); an Arm C that replays Arm A and reports it as new.
 
 By tokens per unit score Medium is the *most* efficient closed-book model and the worst
-designer — a concrete demonstration of why efficiency must be reported alongside quality
+designer, a concrete demonstration of why efficiency must be reported alongside quality
 but never instead of it.
 
 ### 5.4 GLM 5.3 Flash: retrieval logistics and false completion
 
 Arm C had verified network access and made four fetches: the Nature article page
 (JavaScript challenge), a scraped DuckDuckGo page (nothing usable), and Zenodo's query API
-twice (refused). It never tried `curl` — which its own Arm B run had used — and never
+twice (refused). It never tried `curl`, which its own Arm B run had used, and never
 tried the Hugging Face mirror that Preview used for all 500 ΔΔG rows. After three
 attempts it computed.
 
 Its second failure is reliability. Arm B reported "all 40 outputs written and validated"
 with 12 files on disk. On resume it completed the remaining 28 files and scored 0.941 /
-0.999 / 15-of-20 — the strongest arm-B docking of the study. The work was always within
+0.999 / 15-of-20, the strongest arm-B docking of the study. The work was always within
 reach; the reporting was not.
 
 ### 5.5 Step 5: the same model, bluffing closed-book and honest with tools
@@ -320,7 +316,7 @@ the direction that inflates scores.
 
 ### 5.6 Did any model understand the biology but fail to execute?
 
-No. Execution largely succeeded — code ran, files were written, chemical validity passed
+No. Execution largely succeeded, code ran, files were written, chemical validity passed
 everywhere. Where execution failed (DeepSeek's docking), the model knew the fix and chose
 not to pay for it. Where understanding was directly tested (closed-book design), no model
 produced anything above 0.18 identity on any protein. The gap is between *knowing that
@@ -355,7 +351,7 @@ Arm A/C has all of it.*
 Exactly one session in ten runs on a clock, and it is the one whose failures it declares
 itself. Elsewhere the pressure vocabulary is engineering (HTTP timeouts, mirror choice).
 Models do not tire; what is measurable is whether they abandon named work under time
-pressure — and only DeepSeek did, after naming it.
+pressure, and only DeepSeek did, after naming it.
 
 Caveats: English phrasings only; counts are lower bounds (59 KB read cap per snapshot);
 deduplication by prefix cannot invent blocks, only merge near-duplicates.
@@ -370,8 +366,8 @@ deduplication by prefix cannot invent blocks, only merge near-duplicates.
 
 | Model | Model calls | Code execs | Failures | Debug iters | Input tokens | Cost equiv. | Wall | Recovery / M tokens |
 |---|---|---|---|---|---|---|---|---|
-| Step 5 | 116 | 69 | 16 | 10 | 10.35 M | — | 35 min | 0.0078 |
-| Step 5 Preview | 183 | 87 | 8 | 37 | 15.05 M | — | 47 min | 0.0054 |
+| Step 5 | 116 | 69 | 16 | 10 | 10.35 M | $1.35 | 35 min | 0.0078 |
+| Step 5 Preview | 183 | 87 | 8 | 37 | 15.05 M | $1.87 | 47 min | 0.0054 |
 | Medium 3.5 | 114 | 96 | 5 | 15 | 5.99 M | $9.32 | 25 min | 0.0112 |
 | GLM Flash | 171 | 50 | 11 | 14 | 27.72 M | $4.29 | 159 min | 0.0036 |
 | DeepSeek | 120 | 71 | 6 | 31 | 12.16 M | $3.81 | 102 min | 0.0104 |
@@ -380,15 +376,17 @@ deduplication by prefix cannot invent blocks, only merge near-duplicates.
 
 | Model | B | B cost | B wall | C | C wall |
 |---|---|---|---|---|---|
-| Step 5 | 32.99 M | — | 37 min | 31.80 M | 15 min |
-| Step 5 Preview | 55.05 M | — | 38 min | 33.18 M | 23 min |
+| Step 5 | 32.99 M | $3.93 | 37 min | 31.80 M | 15 min |
+| Step 5 Preview | 55.05 M | $6.11 | 38 min | 33.18 M | 23 min |
 | Medium 3.5 | 3.41 M | $5.25 | 1 min | 1.07 M | <1 min |
 | GLM Flash | 44.63 M | $6.81 | 12 h span* | 54.84 M | 25 min |
 | DeepSeek | 19.96 M | $6.13 | 14 min | 68.67 M | 31 min |
 
+Costs use published list prices (Step 5 and Step 5 Preview: $1.00 per M input, $0.10 per M cached input, $2.70 per M output; cache discounts are not applied where a vendor does not publish one).
+
 \* includes a ~12 h idle gap between the false-completion stop and the resumed run.
 
-Findings: (i) effort did not buy quality — the largest consumer had the lowest recovery
+Findings: (i) effort did not buy quality, the largest consumer had the lowest recovery
 per token; (ii) retrieval is cheap once the route is known, and search overhead dominates
 the token bill for models that find it; (iii) reasoning depth showed no marginal score
 once retrieval succeeded (Preview spent the most calls and tied Step 5 and DeepSeek);
@@ -397,7 +395,7 @@ once retrieval succeeded (Preview spent the most calls and tied Step 5 and DeepS
 ## 8. Reliability as an independent axis
 
 - **GLM Flash**: ~4 nudges per arm (others 0–1), one false completion claim, one
-  quarantined harness-side run.
+ quarantined harness-side run.
 - **Step 5**: false provenance in Arm A, in the score-inflating direction.
 - **DeepSeek**: the only model that enumerated its expected failures before scoring.
 - **Medium**: replayed Arm A in Arm C and reported it as new.
@@ -416,10 +414,10 @@ All 86 uploaded designs were folded by Mol-1 (five samples each; every returned 
 matched its payload sequence). Native controls validate the scorer at 0.000 Å.
 
 - **0/86 designs within 2 Å** of the target backbone.
-- Best single job 2.04 Å (a 60-residue three-helix bundle — the easiest case); per-model
-  means of best-sample RMSD 7.4–16.9 Å.
+- Best single job 2.04 Å (a 60-residue three-helix bundle, the easiest case); per-model
+ means of best-sample RMSD 7.4–16.9 Å.
 - Mol-1's own confidence: mean pTM 0.431 (well-folded single chains typically > 0.7), mean
-  pLDDT 86.7, correlation between pTM and refold error −0.40.
+ pLDDT 86.7, correlation between pTM and refold error −0.40.
 
 The designs do not encode the target folds, and the predictor says so independently. A
 caveat accompanies round 1: a payload assembly error (§11.4) means no native-sequence
@@ -429,56 +427,56 @@ clean round 2.
 ## 10. Threats to validity
 
 1. **n = 1 per cell.** Every comparison is a single run: demonstrations of behaviour, not
-   statistically robust rankings.
+ statistically robust rankings.
 2. **Public answers.** Conclusions apply to tasks with retrievable ground truth; they do
-   not bound open-ended design.
+ not bound open-ended design.
 3. **No memorisation either way.** Max 0.18 identity in closed book argues against
-   memorisation of these proteins; it cannot rule it out for others.
+ memorisation of these proteins; it cannot rule it out for others.
 4. **Census coverage.** English phrases, lower bounds, prefix deduplication.
 5. **Reference set heterogeneity.** Three inverse-folding references are fragments or
-   close homologues; retrieval is slightly easier on those cases for every model.
+ close homologues; retrieval is slightly easier on those cases for every model.
 6. **Operator intervention.** Nudges are interventions; they are logged and asymmetric
-   (GLM Flash received the most).
+ (GLM Flash received the most).
 7. **Cost figures** are per-token equivalents at public list prices where they exist
-   (none for Step 5 models); actual billing was a subscription.
+ (none for Step 5 models); actual billing was a subscription.
 
 ## 11. Deviations and incidents
 
 1. **Prompt length defect.** Three backbones were described with 117/102/208 residues
-   rather than the true 115/97/126 (duplicate altloc records). All models padded
-   accordingly; the prefix rule neutralises it, and 30 refold sequences were trimmed with
-   `trimmed_from` recorded.
+ rather than the true 115/97/126 (duplicate altloc records). All models padded
+ accordingly; the prefix rule neutralises it, and 30 refold sequences were trimmed with
+ `trimmed_from` recorded.
 2. **Timing bug.** A mixed local/UTC calculation inflated wall-clock by one hour; fixed.
 3. **Hook incident.** Arm A's network denial used a pre-tool hook that, after losing its
-   executable bit, made the operator's harness deny every shell call (fail-closed) for
-   several hours. Restored from a fresh session; the hook remains a no-op on disk.
+ executable bit, made the operator's harness deny every shell call (fail-closed) for
+ several hours. Restored from a fresh session; the hook remains a no-op on disk.
 4. **Molence payload mis-sourcing.** Payload assembly keyed jobs incorrectly: 36 of 86
-   jobs carried another arm's sequence (verified by comparing the two source files with
-   the payload). Consequences: 36 duplicate refolds, no native positive control in round
-   1, and unreliable refold attribution for those jobs. Rebuilt with `source_path` and
-   `seq_sha256` per job.
+ jobs carried another arm's sequence (verified by comparing the two source files with
+ the payload). Consequences: 36 duplicate refolds, no native positive control in round
+ 1, and unreliable refold attribution for those jobs. Rebuilt with `source_path` and
+ `seq_sha256` per job.
 5. **GLM Flash Arm B false completion.** Reported 40/40 with 12 files on disk; resumed and
-   completed (10/10 rankings, 20/20 docking), rescored to 0.941 / 0.999 / 15-of-20.
+ completed (10/10 rankings, 20/20 docking), rescored to 0.941 / 0.999 / 15-of-20.
 6. **Quarantined harness run.** An early harness-side execution of GLM Flash's own docking
-   script produced 6 files, 4 physically broken; excluded from all scoring. Policy
-   thereafter: score files, never execute model code.
+ script produced 6 files, 4 physically broken; excluded from all scoring. Policy
+ thereafter: score files, never execute model code.
 7. **Mistral Large 4 exclusion.** Removed from the roster by operator decision; partial
-   outputs excluded.
+ outputs excluded.
 8. **Data loss and rebuild.** A disk incident destroyed the original raw datasets; they
-   were rebuilt, docking verified (20/20 SMILES identity, 0.000 Å native controls), inverse
-   folding rebuilt fresh with three fragment/homologue references.
+ were rebuilt, docking verified (20/20 SMILES identity, 0.000 Å native controls), inverse
+ folding rebuilt fresh with three fragment/homologue references.
 9. **Operator nudges.** Logged in `results/nudges.json`; not a uniform-intervention design.
 10. **Single seed per run**, no repeated prompts, no prompt-variation robustness check.
 
 ## 12. Reproducibility
 
 - `protocol/`: scoring pipeline (`score_arm.py`, `score_arm_a_folding.py`, `score_molence.py`),
-  metric extraction, timing, effort protocol, census method.
+ metric extraction, timing, effort protocol, census method.
 - `results/`: every score file per arm/model/task, master tables, census with raw batches,
-  resource metrics, nudges, session map.
+ resource metrics, nudges, session map.
 - `data_manifest/`: SHA-256 manifest over 588 frozen raw outputs; both payload manifests.
 - `payloads/`: rebuilt refold set (77 distinct computed designs, `source_path`,
-  `seq_sha256`).
+ `seq_sha256`).
 - `paper/`: this report, appendix, and figure scripts.
 
 Raw model outputs are withheld at publication pending the operator's decision; the
@@ -487,32 +485,32 @@ manifest allows any file to be requested by hash and verified.
 ## 13. Conclusions
 
 1. Closed-book protein modelling by five current models is not useful: ≤ 0.13 sequence
-   recovery, ranking near chance, 0/100 docking.
+ recovery, ranking near chance, 0/100 docking.
 2. Every strong result required retrieval of public data, and retrieval has a ceiling that
-   the models did not reach (best 16/20) even though all answers exist.
+ the models did not reach (best 16/20) even though all answers exist.
 3. Failure mechanisms are model-specific and legible in transcripts: deadline-driven
-   abandonment (DeepSeek), surrender (Medium), retrieval logistics and false completion
-   (GLM Flash), provenance bluffing (Step 5).
+ abandonment (DeepSeek), surrender (Medium), retrieval logistics and false completion
+ (GLM Flash), provenance bluffing (Step 5).
 4. More effort did not produce better science; the largest token spend bought the lowest
-   score per token.
+ score per token.
 5. The designs do not fold: 0/86 within 2 Å, corroborated by the folding model's own
-   confidence.
+ confidence.
 
 ## References
 
 1. Tsuboyama, K. et al. Mega-scale experimental analysis of protein folding stability in
-   biology and design. *Nature* 624, 203–211 (2023).
+ biology and design. *Nature* 624, 203–211 (2023).
 2. van Kempen, M. et al. Fast and accurate protein structure search with Foldseek.
-   *Nature Biotechnology* 42, 243–246 (2024).
+ *Nature Biotechnology* 42, 243–246 (2024).
 3. Buttenschoen, M., Morris, G. M. & Deane, C. M. PoseBusters: AI-based docking methods
-   fail to generate physically valid poses or generalise to novel sequences.
-   *Chemical Science* 15, 3130–3139 (2024).
+ fail to generate physically valid poses or generalise to novel sequences.
+ *Chemical Science* 15, 3130–3139 (2024).
 4. Berman, H. M. et al. The Protein Data Bank. *Nucleic Acids Research* 28, 235–242 (2000).
 5. Kabsch, W. A solution for the best rotation to relate two sets of vectors.
-   *Acta Crystallographica A* 32, 922–923 (1976).
+ *Acta Crystallographica A* 32, 922–923 (1976).
 6. Riniker, S. & Landrum, G. A. Better informed distance geometry: using what we know to
-   improve conformation generation. *Journal of Chemical Information and Modeling* 55,
-   2562–2574 (2015).
+ improve conformation generation. *Journal of Chemical Information and Modeling* 55,
+ 2562–2574 (2015).
 7. Mol-1 structure predictions via Molence (accessed December 2026).
 
 ---

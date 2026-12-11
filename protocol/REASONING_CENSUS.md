@@ -1,4 +1,4 @@
-# Reasoning census — effort, pace and abandonment
+# Reasoning census, effort, pace and abandonment
 
 Method: every snapshot under $HARNESS_HOME/logs/session/unified/<session>/chunks/ was read,
 every object tagged "type":"reasoning" extracted, deduplicated across overlapping
@@ -24,12 +24,12 @@ snapshots by its first 60 characters, and scanned for 24 phrases. 42 batch files
 DeepSeek Arm A/C. Three distinct moments, in order:
 
 1. "Two bad fallbacks: a PEG additive pocket (001) and an unbound centroid pose (002).
-   Let me add proper cavity detection and additive filtering."   <- intent to do it properly
+ Let me add proper cavity detection and additive filtering." <- intent to do it properly
 2. "time is running short. Let me be pragmatic: kill task3c, re-run with a formula
-   prefilter and a per-case cap ... For anything unresolved, use the fallback docker."
+ prefilter and a per-case cap ... For anything unresolved, use the fallback docker."
 3. "Time is nearly up. Let me take the pragmatic route: for the 5 remaining cases,
-   produce poses at the identified pocket ... DO NOT run the pattern search."
-   Then: "Time is short. Let me run the fallback now for missing cases."
+ produce poses at the identified pocket ... DO NOT run the pattern search."
+ Then: "Time is short. Let me run the fallback now for missing cases."
 
 Its own final report confirms the result: five poses with 1.3-1.8 A heavy-atom
 contact, self-declared as bad. The mechanism is not fatigue; it is a clock, and the
@@ -39,13 +39,13 @@ abandoned work was named explicitly before it was dropped.
 
 No deadline language in nine of ten sessions. Words like "quickly", "faster",
 "acceptable" and "shortcut" occur in the other sessions but in engineering senses
-(HTTP timeout, download mirror, vectorisation) — inspected in context, not counted.
+(HTTP timeout, download mirror, vectorisation), inspected in context, not counted.
 
 ## Caveats
 
 - English phrasings only. A model that rushes in another register is not captured.
 - Counts are lower bounds: blocks truncated at a snapshot's 59 KB read cap are lost.
 - Deduplication by 60-character prefix can merge near-identical blocks; it cannot
-  invent them.
+ invent them.
 - Two passes over some ranges used a narrower phrase list first; every session was
-  re-scanned end to end with the final list, so no phrasing gap remains.
+ re-scanned end to end with the final list, so no phrasing gap remains.

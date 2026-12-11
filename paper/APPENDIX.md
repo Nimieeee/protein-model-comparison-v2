@@ -27,6 +27,8 @@ Rows are model / arm. Recovery is identity to the native reference over the refe
 ## B. Blind-docking heavy-atom RMSD per case (Arm A, closed book)
 
 All values in Å; success is ≤ 2.0 Å. No closed-book pose succeeded on any case.
+GLM Flash's closed-book poses were scored at aggregate level only (its per-case file was
+empty), so its row is blank rather than zero.
 
 | Model | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -49,7 +51,7 @@ All values in Å; success is ≤ 2.0 Å. No closed-book pose succeeded on any ca
 Nudge counts are logged in `results/nudges.json`. GLM Flash required roughly four
 resumes per arm; other models zero to one.
 
-## D. Mol-1 refold round 1 — summary per model / arm
+## D. Mol-1 refold round 1, summary per model / arm
 
 Best-sample RMSD to the target backbone, averaged over the jobs uploaded under that
 label. Because of the payload assembly error (§11.4 of the report), 36 jobs carry
@@ -77,13 +79,13 @@ three-helix bundle); mean Mol-1 pTM 0.431; correlation pTM vs refold error −0.
 ## E. Scoring pipeline (summary)
 
 - **Folding.** Parse FASTA, strip non-standard residues, identity over the reference
-  length (prefix rule), report per-case and mean.
+ length (prefix rule), report per-case and mean.
 - **Ranking.** Parse JSON id lists, validate the 50 ids against the input set, compute
-  Spearman against measured ΔΔG, report per-set and mean.
+ Spearman against measured ΔΔG, report per-set and mean.
 - **Docking.** Read SDF, RDKit graph/stereo readback against the input SMILES, superimpose
-  the receptor of the reference complex onto the input receptor (Kabsch on shared Cα),
-  apply that transform to the ligand, compute heavy-atom RMSD, success ≤ 2.0 Å.
+ the receptor of the reference complex onto the input receptor (Kabsch on shared Cα),
+ apply that transform to the ligand, compute heavy-atom RMSD, success ≤ 2.0 Å.
 - **Controls.** Native structures superposed on stripped backbones: 0.000 Å. Every pose
-  chemically valid in closed book, i.e. validity does not imply accuracy.
+ chemically valid in closed book, i.e. validity does not imply accuracy.
 - **Refold.** Parse predicted CIF (Cα per residue), Kabsch to the target backbone,
-  RMSD over the matched length, best of five samples per job.
+ RMSD over the matched length, best of five samples per job.
