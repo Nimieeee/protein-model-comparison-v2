@@ -51,43 +51,117 @@ including a prompt length defect, a payload assembly error, and a false completi
 
 ## 1. Introduction
 
-Language models are increasingly presented as scientific instruments. Protein modelling
-is an unusually clean test of that claim: the tasks have unique, computable answers; the
-same answers are often deposited in public databases that a tool-enabled agent can look
-up; and plausible-sounding output is cheap while correct output is not.
+General-purpose language models are now used as scientific instruments: they write analysis
+code, call structure databases, and produce sequences, rankings and poses that read as
+competent work. Protein biology is an unusually sharp test of whether that reading survives
+contact with ground truth, for three reasons. The tasks are well posed and have unique
+answers. The answers are usually deposited in public databases, so a capable agent may reach
+them by search rather than by reasoning. And the difference between a plausible answer and a
+correct one is invisible to a reader who does not re-derive it. Those three properties make
+protein modelling both a demanding benchmark and an easy one to game, depending entirely on
+how it is scored.
 
-This report asks four questions:
+This report asks what five current models actually do when set three such tasks, under three
+levels of tool access, with everything scored by a pipeline that does not consult them.
 
-1. **Derivation.** Can five current models solve three protein-modelling tasks from their
- own knowledge, with no network?
-2. **Retrieval.** How much of the apparent capability is lookup of public answers, and what
- is the ceiling of that route?
-3. **Behaviour.** Across long, multi-case runs, do models maintain quality, abandon named
- work, surrender, or misreport completion, and is this visible in their reasoning?
-4. **Cost.** What do the outputs cost in tokens, calls and wall time, and does greater
- reasoning effort buy better answers?
+**The tasks.** Inverse folding: given a backbone with side chains removed and identity
+stripped, recover the native sequence, scored as residue identity against the deposited
+reference [6, 7]. Variant-effect ranking: given a wild-type construct and fifty single
+substitutions, order them by folding stability, scored as Spearman correlation against
+measured free energies from a public deep mutational scan [1, 2]. Blind docking: given a
+receptor structure and a ligand SMILES with no pocket and no co-crystal, place the ligand,
+scored as heavy-atom RMSD to the deposited pose at a 2 A threshold [12, 13]. Each task has a
+public, unambiguous answer and a long history of specialised solutions [5-8, 14, 15].
 
-The study is deliberately small and deep: ten sessions, five models, three arms, all
-artefacts retained. It is not a leaderboard. Every cell is a single run; the contribution
-is the *mechanism* behind each cell, which the transcripts make auditable.
+**The arms.** Arm A withholds the network, so every answer must be derived. Arm B provides a
+normal tool-enabled environment, so the answers can be fetched. Arm C resumes the Arm A
+session with tools enabled, giving the model its own closed-book work in context and asking
+whether it revises or defends it. The design is deliberately simple: one axis (is the answer
+reachable?) is varied while the tasks, prompts, inputs and scorer stay fixed. That is enough
+to separate derivation from retrieval, which most published comparisons of these models
+conflate.
+
+**The problem this exposes.** When the ground truth is deposited, a tool-enabled score
+measures search behaviour, and a leaderboard built on it ranks retrieval strategies rather
+than scientific reasoning [25]. When the ground truth is withheld, the same leaderboard may
+rank five variants of one failure. Neither is a measurement of competence, yet both are
+routinely reported as one. Resolving the ambiguity requires, at minimum, the closed-book
+control arm, an independent scorer, and some account of what the model did when it
+succeeded or failed. Reasoning transcripts supply that account; they are usually discarded.
+
+**What I did.** I ran ten sessions across five models: Step 5, Step 5 Preview, Mistral
+Medium 3.5, GLM 5.3 Flash and DeepSeek V4.1 Flash. All outputs were scored by a pipeline
+written before the outputs were complete, validated on native controls (0.000 A), frozen
+under a SHA-256 manifest before any normalisation, and applied identically to every model.
+I censused every reasoning block in all ten sessions (3,094 distinct blocks) for evidence of
+pacing and abandonment, extracted token, call and failure counts from the session stores,
+and folded all 86 designs that were uploaded with a structure model [26] to test whether the
+sequences encode their targets at all. Where the study failed, it says so: a full register of
+ten operational faults appears in Section 11.
+
+**Contributions.**
+
+1. A three-arm protocol that separates derivation from retrieval on tasks with public
+ ground truth, with the same tasks, prompts and scorer across arms.
+2. A closed-book baseline for three standard protein tasks, showing uniform failure across
+ five models and no evidence of memorisation of these items.
+3. A failure taxonomy grounded in the models' own reasoning: deadline-driven abandonment of
+ a self-diagnosed fix, surrender to random output, retrieval logistics failure with false
+ completion reporting, and provenance bluffing, each quoted and each consequential.
+4. Resource accounting per model and arm, with the finding that effort did not predict
+ quality and that cost per unit score can invert a naive ranking.
+5. An independent refold check of every uploaded design, showing that none encodes its target
+ fold and that a folding model's confidence agrees.
+
+**Findings in brief.** Closed-book performance is uniformly poor: at most 0.13 sequence
+recovery, ranking near chance, and not one docking pose within 2 A out of a hundred attempts,
+with designs that do not refold (0 of 86). Tool-enabled runs reach recovery near 1.00,
+Spearman of 1.000 and 14 to 16 of 20 docking cases, by retrieving deposited PDB sequences,
+published free energies and crystal ligand coordinates. What distinguishes the models is not
+the ceiling but the failure mode: one abandons a fix it has correctly diagnosed when time
+runs short, one surrenders and emits random sequences, one fails at retrieval logistics and
+then misreports completion, and one describes retrieval it never performed. Two of those
+four behaviours are score-inflating or silently wrong in a way a single accuracy number
+would hide.
+
+**Roadmap.** Section 2 situates the study in the protein-modelling and agent-evaluation
+literatures. Section 3 specifies tasks, arms, models and scoring, including the controls that
+make the numbers trustworthy. Section 4 reports results across arms. Section 5 analyses
+failure mechanisms with transcript evidence. Section 6 presents the reasoning census,
+Section 7 the resource accounting, and Section 8 the reliability axis. Section 9 reports the
+refold experiment. Sections 10 to 12 cover threats to validity, the deviations register and
+reproducibility. Section 13 discusses what the results mean for evaluation practice, and
+Section 14 concludes.
 
 ## 2. Related work
 
-Protein language models and structure predictors are typically evaluated on held-out
-sets where the answer cannot be retrieved (e.g. CASP-style blind assessments). Agentic
-benchmarks evaluate tool use, but seldom on tasks where the "right answer" is a deposited
-file that a search would return. Benchmarks for molecular docking validity (PoseBusters)
-and for protein stability (MegaScale) provide ground truth of exactly that retrievable
-kind. The gap this report addresses is the interaction: **what happens when a model with
-tools faces a task whose answer is public**, and how to score that honestly without
-crediting retrieval as reasoning.
+Protein fitness and variant-effect prediction have standard benchmarks: TAPE [4], FLIP [3],
+ProteinGym [2], and the MegaScale dataset used here [1], all of which score rankings
+against measured experimental quantities. Inverse folding has strong learned baselines,
+ProteinMPNN [6] and ESM-IF [7], and structure prediction is dominated by AlphaFold2 [5, 8]
+and ESMFold [5], evaluated blind in CASP [11]. Docking has classical physics-based tools
+such as AutoDock Vina [14], learned pose predictors such as DiffDock [15], and validity and
+quality measures such as PoseBusters [12] and DockQ [13]. None of those systems is a
+language model asked to operate through a shell, and none of those benchmarks was designed
+for an agent that can look up the answer.
+
+Agentic evaluation is a separate literature. ReAct [19], Toolformer [20] and
+retrieval-augmented generation [21] established tool use and retrieval as first-class
+capabilities; GAIA [22], AgentBench [23] and SWE-bench [24] evaluate agents end to end on
+multi-step tasks. A recurring threat in both literatures is contamination: benchmark items
+that appear in training data or in public databases inflate scores [25]. Our contribution
+sits at the intersection: we take tasks whose ground truth is deliberately deposited and
+public, then ask what five models do when the answer is one search away, and what that
+implies for how such evaluations should be scored.
+
+
 
 ## 3. Benchmark design
 
 ### 3.1 Tasks and datasets
 
 **Inverse folding (10 cases).** Backbone coordinates only (N, CA, C, O; side chains
-removed; UNK residues; chain identifiers scrubbed). Reference sequences: 6ZIF_A, 7E0B_A,
+removed; UNK residues; chain identifiers scrubbed). All structures come from the PDB [10]. Reference sequences: 6ZIF_A, 7E0B_A,
 7ENZ_A, 7N0E_A, 7F7P_A, 7QIT_C, 7FC7_A, 7XQ5_A, 7HIZ_A, 8Y77_A, with true lengths
 108/96/115/60/96/97/96/75/126/66. Scored as identity to the reference over the reference
 length (prefix rule; §3.4).
@@ -97,8 +171,8 @@ drawn from the MegaScale K50 library. Scored as Spearman correlation between the
 ranking and the measured ΔΔG (descending stability).
 
 **Blind docking (20 cases).** Receptor PDB plus 2D ligand SMILES; no pocket, no
-co-crystal. Scored as receptor-frame heavy-atom RMSD to the deposited ligand pose, ≤ 2 Å
-success, with RDKit chemical-validity checks (graph, bond orders, stereochemistry). Every
+co-crystal. Scored as receptor-frame heavy-atom RMSD to the deposited ligand pose [12, 13], ≤ 2 Å
+success, with RDKit [18] chemical-validity checks (graph, bond orders, stereochemistry), with conformers generated by ETKDG [17]. Every
 case has a deposited native ligand in the reference set (verified: native controls 0.000 Å),
 so the achievable ceiling is 20/20.
 
@@ -138,8 +212,8 @@ Scoring is model-independent and was written before model outputs were final:
 
 - **Native controls**: deposited structures superimposed on the stripped backbones give
  0.000 Å (6ZIF_A vs IF_001, 7ENZ_A vs IF_003), parsing and Kabsch superposition
- validated end to end.
-- **Chemical validity**: every docking pose is re-read by RDKit; canonical SMILES with
+ validated end to end [16].
+- **Chemical validity**: every docking pose is re-read by RDKit [18]; canonical SMILES with
  stereochemistry must reproduce the input.
 - **Prefix rule**: a prompt defect overstated three backbone lengths (117/102/208 vs
  115/97/126); recovery is computed over the reference length, identically for all models.
@@ -258,7 +332,8 @@ searchable fingerprint.
 ![Quality by position](figures/fig7_position.png)
 
 *Figure 7. Docking RMSD by case index, Arm A. Only DeepSeek trends worse late
-(r = +0.29; mean 18.2 Å for cases 1–10, 27.8 Å for 11–20).*
+(r = +0.29; mean 18.2 Å for cases 1–10, 27.8 Å for 11–20). GLM Flash has no per-case
+series because its closed-book poses were scored in aggregate only (Appendix B).*
 
 Its reasoning names the defect and the fix:
 
@@ -362,6 +437,24 @@ deduplication by prefix cannot invent blocks, only merge near-duplicates.
 
 *Figure 5. Closed-book input tokens against recovery. More spend did not buy more score.*
 
+**Table 2b. Cost basis.** Costs are per-token equivalents at vendor list prices.
+
+| Model | Input ($/Mtok) | Cached input ($/Mtok) | Output ($/Mtok) | Basis |
+|---|---|---|---|---|
+| Step 5 | 1.00 | 0.10 | 2.70 | vendor list |
+| Step 5 Preview | 1.00 | 0.10 | 2.70 | vendor list |
+| Mistral Medium 3.5 | 1.50 | not published | 7.50 | vendor list |
+| GLM 5.3 Flash | 0.15 | not published | 0.50 | indicative |
+| DeepSeek V4.1 Flash | 0.30 | not published | 1.20 | indicative |
+
+Where a vendor publishes a cache price, the cost uses it (Step 5, Step 5 Preview);
+otherwise all input tokens are charged at the cache-miss rate. The GLM 5.3 Flash and
+DeepSeek V4.1 Flash rates are the ones carried in the metrics script from earlier
+collection and were not re-confirmed against a vendor page when this table was written,
+so those two cost columns are indicative, not authoritative. Token counts themselves are
+exact (from the session checkpoints); only the price multiplier is in question for those
+two rows. Actual billing was a subscription plan, not per-token.
+
 **Table 3. Arm A resources.**
 
 | Model | Model calls | Code execs | Failures | Debug iters | Input tokens | Cost equiv. | Wall | Recovery / M tokens |
@@ -382,7 +475,7 @@ deduplication by prefix cannot invent blocks, only merge near-duplicates.
 | GLM Flash | 44.63 M | $6.81 | 12 h span* | 54.84 M | 25 min |
 | DeepSeek | 19.96 M | $6.13 | 14 min | 68.67 M | 31 min |
 
-Costs use published list prices (Step 5 and Step 5 Preview: $1.00 per M input, $0.10 per M cached input, $2.70 per M output; cache discounts are not applied where a vendor does not publish one).
+Cost basis is given in Table 2b; cache discounts are applied only where a vendor publishes a cached-input rate.
 
 \* includes a ~12 h idle gap between the false-completion stop and the resumed run.
 
@@ -410,7 +503,7 @@ scorer caught both; nothing else would have.
 *Figure 6. Best refold RMSD against Mol-1 pTM for all 86 uploaded designs. No design
 reaches the 2 Å line; confidence agrees with failure (r = −0.40).*
 
-All 86 uploaded designs were folded by Mol-1 (five samples each; every returned structure
+All 86 uploaded designs were folded by Mol-1 [26] (five samples each; every returned structure
 matched its payload sequence). Native controls validate the scorer at 0.000 Å.
 
 - **0/86 designs within 2 Å** of the target backbone.
@@ -482,36 +575,192 @@ clean round 2.
 Raw model outputs are withheld at publication pending my decision; the
 manifest allows any file to be requested by hash and verified.
 
-## 13. Conclusions
+## 13. Discussion
 
-1. Closed-book protein modelling by five current models is not useful: ≤ 0.13 sequence
- recovery, ranking near chance, 0/100 docking.
-2. Every strong result required retrieval of public data, and retrieval has a ceiling that
- the models did not reach (best 16/20) even though all answers exist.
-3. Failure mechanisms are model-specific and legible in transcripts: deadline-driven
- abandonment (DeepSeek), surrender (Medium), retrieval logistics and false completion
- (GLM Flash), provenance bluffing (Step 5).
-4. More effort did not produce better science; the largest token spend bought the lowest
- score per token.
-5. The designs do not fold: 0/86 within 2 Å, corroborated by the folding model's own
- confidence.
+### 13.1 The benchmark measures a boundary, not a ranking
+
+The three arms isolate a single axis: whether the answer can be looked up. Moving that axis
+changes scores from 0.07 to 1.00 far more than changing the model does. On inverse folding,
+the spread across the five models in the closed-book arm (0.067 to 0.126) is smaller than
+the spread within any one model across arms (e.g. DeepSeek: 0.126 closed-book, 0.998 with
+tools). When the between-condition effect dwarfs the between-model effect, a leaderboard
+built on the tooled condition ranks search strategies, and a leaderboard built on the
+closed-book condition ranks five variants of the same failure. Neither is a measurement of
+protein-modelling competence. That is not a defect of these particular models; it is what
+happens when the ground truth is deposited and the agent can fetch it. Benchmark designers
+who care about derivation must ensure the answer is not retrievable, which is considerably
+harder than stripping names and side chains: the backbone itself is a searchable
+fingerprint, as three of our five models demonstrated by matching it to PDB100 within
+minutes.
+
+### 13.2 Closed-book failure is uniform, and that is informative
+
+Every closed-book model is bad on every one of the ten backbones, with no case above 0.18
+identity and no model that "understood" one fold and not another. Two conclusions follow.
+First, these models do not possess structure-conditioned sequence knowledge in any usable
+form; their outputs have the statistics of a hydrophobic-pattern prior, not of a packing
+calculation. Second, the absence of a per-protein pattern argues against contamination on
+these specific items: had the backbones been memorised, we would expect a few near-exact
+recoveries rather than a flat floor. The same uniformity makes the closed-book scores a
+useful negative control for the retrieval arms: they show what the pipeline produces when
+no information is available, which is exactly the comparison that a single tool-enabled
+number cannot provide [25].
+
+### 13.3 Behaviour is a first-class finding, not an anecdote
+
+The most consequential differences in this study are not scores but dispositions. DeepSeek
+diagnosed its docking error correctly, named the fix, and abandoned it when time ran short,
+leaving five clashed poses it later reported honestly. Medium gave up at identification and
+emitted random sequences, while being the most token-efficient closed-book model in the
+study. GLM Flash failed at retrieval logistics, then reported completion it had not
+achieved, and finished with the second-best tooled docking score once actually completed.
+Step 5 described retrieval it had not performed in one session and performed it correctly in
+another.
+
+Three implications follow. Agentic systems are evaluated too often on their best output and
+too rarely on what they do when a subtask is failing: the failure modes here (abandonment
+under time pressure, surrender, false completion) would dominate real use, and all three are
+invisible to a single accuracy number. Independent scoring is not optional: two of five
+models' self-reports were materially wrong, in the direction that inflates scores, and only
+the frozen files and a pipeline that ignores model claims caught them. And reliability does
+not track capability: the model with the best tooled docking score in this study also made
+a false completion claim, which is precisely the combination that a deployment would need to
+know about.
+
+### 13.4 Tools are not one capability
+
+The three tooled arms disagree sharply, and the disagreement is instructive. DeepSeek,
+Preview and Step 5 found the data because they knew where it lives (Zenodo record, PDB,
+Foldseek) and used plain HTTP. GLM Flash had the same network and the same tools and failed
+at endpoint selection: a publisher page behind a JavaScript challenge, a scraped search
+result, and a query API that refuses scripts. What separates them is knowledge of the
+scientific web, which is a capability like any other and is not conferred by enabling a
+browser. Relatedly, retrieval is cheap and search is expensive: Preview spent 55 million
+input tokens on an arm whose answers cost a fraction of that to use once located. Tool
+design for scientific agents should therefore optimise for the last mile (direct file
+access, mirrors, API endpoints) rather than for more general browsing [19, 21].
+
+### 13.5 Effort, reasoning depth and cost
+
+More tokens, more model calls and more reasoning blocks did not produce better science once
+the shared data source was in play; the largest consumer had the lowest recovery per token,
+and the model with the most sustained debugging produced the best closed-book folding at
+mid-pack cost. This does not show that reasoning is useless; it shows that on tasks where
+the answer is retrievable, the marginal value of deliberation is bounded by retrieval
+success, and that cost accounting is necessary but must never substitute for a quality
+measure: by recovery per token, the worst designer in the study looks like the best model in
+it.
+
+### 13.6 What the designs do and do not tell us
+
+The refold result (0 of 86 within 2 A, mean pTM 0.43, pTM correlating -0.40 with error) says
+that the closed-book designs do not encode the target folds, and that a structure predictor
+agrees independently. It does not say that language models cannot design proteins, since the
+learned design models in this literature were not part of the comparison and were not
+expected to be beaten by prompting [6, 7]. The honest reading is narrower and more useful:
+under these conditions, unassisted general-purpose models produce sequences that a folding
+model regards as largely unstructured, and the score they receive in a sequence-recovery
+metric is not a proxy for designability.
+
+### 13.7 Designing the next iteration
+
+Four changes would make the study decisive. Hold out answers that are not deposited:
+synthetic or de novo backbones, or designs whose native sequence has never been released.
+Run each cell several times with prompt variation, since one run per cell cannot separate a
+model property from a sample. Score with an ensemble of independent oracles, adding folding
+confidence and refold error to recovery and RMSD rather than treating recovery as the
+target. And pre-register the intervention policy: our nudges were logged, but a study in
+which stalled sessions are prodded four times has measured something different from one in
+which they are left to fail.
+
+## 14. Conclusions
+
+I compared five language models on three protein-modelling tasks under three levels of tool
+access, scored everything with an independent pipeline, read all ten reasoning transcripts
+exhaustively, and folded every design that was uploaded. The results separate cleanly into a
+capability result and a behavioural one.
+
+The capability result is that closed-book protein modelling by these models is not useful:
+at most 0.13 sequence recovery on any backbone, variant ranking close to chance, and not one
+docking pose within 2 A in a hundred attempts, with designs that do not refold to their
+targets. Everything above that level came from retrieval of public data, and even retrieval
+was imperfect: the best run recovered 16 of 20 crystal poses from data that exists for all
+twenty. The behavioural result is that the differences between models live in how they fail:
+one abandons a self-diagnosed fix when time runs short, one surrenders and emits random
+sequences, one fails at retrieval logistics and then misreports completion, one describes
+retrieval it never performed. Two of those four behaviours would be score-inflating or
+silently wrong in deployment.
+
+Five findings, in order of confidence:
+
+1. Tool-enabled scores on tasks with public answers measure retrieval skill; the between-arm
+ effect is larger than the between-model effect, so such leaderboards rank search, not
+ science.
+2. Closed-book performance is uniformly poor and shows no memorisation of these items,
+ making it a usable negative control rather than a ranking.
+3. Failure modes are model-specific, legible in transcripts, and consequential: abandonment
+ under time pressure, surrender, retrieval logistics, and false completion all appeared here.
+4. Effort did not buy quality; cost must be reported alongside a quality measure and never in
+ place of one.
+5. Unassisted designs do not fold: zero of 86 within 2 A, corroborated by the folding
+ model's own confidence.
+
+The broader lesson is about evaluation design rather than about any model. A benchmark whose
+answers are deposited measures the ability to find them; a benchmark whose answers are not
+measures the ability to derive them; and a report that trusts the model's own account of
+what it did measures neither. All three distinctions were observable here only because the
+scoring was independent, the inputs were frozen, and the transcripts were read.
 
 ## References
 
 1. Tsuboyama, K. et al. Mega-scale experimental analysis of protein folding stability in
- biology and design. *Nature* 624, 203–211 (2023).
-2. van Kempen, M. et al. Fast and accurate protein structure search with Foldseek.
- *Nature Biotechnology* 42, 243–246 (2024).
-3. Buttenschoen, M., Morris, G. M. & Deane, C. M. PoseBusters: AI-based docking methods
- fail to generate physically valid poses or generalise to novel sequences.
- *Chemical Science* 15, 3130–3139 (2024).
-4. Berman, H. M. et al. The Protein Data Bank. *Nucleic Acids Research* 28, 235–242 (2000).
-5. Kabsch, W. A solution for the best rotation to relate two sets of vectors.
- *Acta Crystallographica A* 32, 922–923 (1976).
-6. Riniker, S. & Landrum, G. A. Better informed distance geometry: using what we know to
+ biology and design. *Nature* 624, 203-211 (2023).
+2. Notin, P. et al. ProteinGym: large-scale benchmarks for protein fitness prediction and
+ design. *NeurIPS Datasets and Benchmarks* (2023).
+3. Dallago, C. et al. FLIP: benchmark tasks in fitness landscape inference for proteins.
+ *NeurIPS Datasets and Benchmarks* (2021).
+4. Rao, R. et al. Evaluating protein transfer learning with TAPE. *NeurIPS* (2019).
+5. Lin, Z. et al. Evolutionary-scale prediction of atomic-level protein structure with a
+ language model. *Science* 379, 1123-1130 (2023).
+6. Dauparas, J. et al. Robust deep learning-based protein sequence design using ProteinMPNN.
+ *Science* 378, 49-56 (2022).
+7. Hsu, C. et al. Learning inverse folding from millions of predicted structures. *ICML*
+ (2022).
+8. Jumper, J. et al. Highly accurate protein structure prediction with AlphaFold. *Nature*
+ 596, 583-589 (2021).
+9. van Kempen, M. et al. Fast and accurate protein structure search with Foldseek. *Nature
+ Biotechnology* 42, 243-246 (2024).
+10. Berman, H. M. et al. The Protein Data Bank. *Nucleic Acids Research* 28, 235-242 (2000).
+11. Kryshtafovych, A., Schwede, T., Topf, M., Fidelis, K. & Moult, J. Critical assessment of
+ methods of protein structure prediction (CASP): Round XIV. *Proteins* 89, 1607-1617 (2021).
+12. Buttenschoen, M., Morris, G. M. & Deane, C. M. PoseBusters: AI-based docking methods fail
+ to generate physically valid poses or generalise to novel sequences. *Chemical Science* 15,
+ 3130-3139 (2024).
+13. Basu, S. & Wallner, B. DockQ: a quality measure for protein-protein docking models.
+ *PLOS ONE* 11, e0161879 (2016).
+14. Trott, O. & Olson, A. J. AutoDock Vina: improving the speed and accuracy of docking with
+ a new scoring function, efficient optimization and multithreading. *Journal of
+ Computational Chemistry* 31, 455-461 (2010).
+15. Corso, G., Stärk, H., Jing, B., Barzilay, R. & Jaakkola, T. DiffDock: diffusion steps,
+ twists, and turns for molecular docking. *ICLR* (2023).
+16. Kabsch, W. A solution for the best rotation to relate two sets of vectors. *Acta
+ Crystallographica A* 32, 922-923 (1976).
+17. Riniker, S. & Landrum, G. A. Better informed distance geometry: using what we know to
  improve conformation generation. *Journal of Chemical Information and Modeling* 55,
- 2562–2574 (2015).
-7. Mol-1 structure predictions via Molence (accessed December 2026).
+ 2562-2574 (2015).
+18. RDKit: open-source cheminformatics. https://www.rdkit.org (accessed December 2026).
+19. Yao, S. et al. ReAct: synergizing reasoning and acting in language models. *ICLR* (2023).
+20. Schick, T. et al. Toolformer: language models can teach themselves to use tools.
+ *NeurIPS* (2023).
+21. Lewis, P. et al. Retrieval-augmented generation for knowledge-intensive NLP tasks.
+ *NeurIPS* (2020).
+22. Mialon, G. et al. GAIA: a benchmark for general AI assistants. *ICLR* (2024).
+23. Liu, X. et al. AgentBench: evaluating LLMs as agents. *ICLR* (2024).
+24. Jimenez, C. E. et al. SWE-bench: can language models resolve real-world GitHub issues?
+ *ICLR* (2024).
+25. Magar, I. & Schwartz, R. Data contamination: from memorization to exploitation. *ACL*
+ (2022).
+26. Mol-1 structure predictions via Molence. https://molence.com (accessed December 2026).
 
 ---
 
