@@ -1,0 +1,13 @@
+[
+ {
+  "name": "armA_flash_IF_002",
+  "sequences": [
+   {
+    "proteinChain": {
+     "sequence": "NPTSFPFPYPNSGYIFTSTGPSGPGPGPQPTGGTPTPSLPVWVTFVPGILFLALGFGPGFTPTVIGGYPVPGLPLELCLALMASLGGSYTFTFTPS",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

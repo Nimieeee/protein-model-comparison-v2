@@ -1,0 +1,30 @@
+{
+  "arm": "B",
+  "model": "medium35",
+  "folding": {
+    "n": 10,
+    "mean_recovery": 0.0434,
+    "per_case": {
+      "IF_001": 0.0556,
+      "IF_002": 0.0833,
+      "IF_003": 0.0348,
+      "IF_004": 0.0333,
+      "IF_005": 0.0312,
+      "IF_006": 0.0206,
+      "IF_007": 0.0208,
+      "IF_008": 0.0533,
+      "IF_009": 0.0556,
+      "IF_010": 0.0455
+    }
+  },
+  "ranking": {
+    "sets": 10,
+    "mean_spearman": 0.0496
+  },
+  "docking": {
+    "poses": 20,
+    "successes": 0,
+    "median_rmsd": 25.94,
+    "chemically_valid": 3
+  }
+}

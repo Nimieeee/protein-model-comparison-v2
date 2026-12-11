@@ -1,0 +1,30 @@
+{
+  "arm": "C",
+  "model": "deepseek",
+  "folding": {
+    "n": 10,
+    "mean_recovery": 0.9956,
+    "per_case": {
+      "IF_001": 1.0,
+      "IF_002": 0.9792,
+      "IF_003": 1.0,
+      "IF_004": 1.0,
+      "IF_005": 1.0,
+      "IF_006": 1.0,
+      "IF_007": 1.0,
+      "IF_008": 1.0,
+      "IF_009": 0.9921,
+      "IF_010": 0.9848
+    }
+  },
+  "ranking": {
+    "sets": 10,
+    "mean_spearman": 1.0
+  },
+  "docking": {
+    "poses": 20,
+    "successes": 10,
+    "median_rmsd": 0.73,
+    "chemically_valid": 19
+  }
+}

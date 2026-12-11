@@ -1,0 +1,13 @@
+[
+ {
+  "name": "armA_deepseek_IF_010",
+  "sequences": [
+   {
+    "proteinChain": {
+     "sequence": "NAREVDMKAALQQFVQSGSRKIAELFMRKDLTAEYTIELPRKILLDSGDVPRKVIAEIVAESLVHL",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "name": "armB_medium35_IF_010",
+  "sequences": [
+   {
+    "proteinChain": {
+     "sequence": "NDEFGYFIMSTNYEFKKLTCGFRHIWHHDAGTEKAYNSEYTVQAGWPFDSYKEETGQYYYWSLRWH",
+     "count": 1
+    }
+   }
+  ]
+ }
+]

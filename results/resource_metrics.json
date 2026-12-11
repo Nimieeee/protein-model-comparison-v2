@@ -1,0 +1,645 @@
+{
+ "B": {
+  "step5": {
+   "model_calls": 208,
+   "reasoning_blocks": 193,
+   "tool_calls": {
+    "bash": 166,
+    "run_typescript": 21,
+    "search_tool_functions": 6,
+    "todo": 4
+   },
+   "tool_calls_total": 197,
+   "code_executions": 166,
+   "failed_executions": 12,
+   "debug_iterations": 34,
+   "commands": [
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom Bio.PDB import PDBParser,MMCIFParser\\nfrom pathlib import Path\\nimport requests,io,num",
+     6
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom pathlib import Path\\nfrom Bio.PDB.MMCIF2Dict import MMCIF2Dict\\nfrom rdkit import Chem",
+     5
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom rdkit import Chem\\nfrom pathlib import Path\\nb=Path('~/Desktop/protein-run-v2",
+     3
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom pathlib import Path\\nfrom Bio.PDB import PDBParser,MMCIFParser\\nfrom Bio.SeqUtils impo",
+     3
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,json,io,concurrent.futures\\nfrom pathlib import Path\\nfrom Bio.PDB import P",
+     3
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom Bio.PDB import MMCIFParser\\nimport requests,io\\ns=MMCIFParser(QUIET=True).get_structur",
+     3
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,json\\nurl='https://user-upload.rcsb.org/v1/download/a1b170a9-5191-4470-909b",
+     3
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,json\\nurl='https://user-upload.rcsb.org/v1/download/11db7753-7091-4b41-808d",
+     2
+    ]
+   ],
+   "token_usage": {
+    "cached_input_tokens": 32630848,
+    "input_tokens": 32990716,
+    "output_tokens": 112684
+   },
+   "cost": null
+  },
+  "step5preview": {
+   "model_calls": 341,
+   "reasoning_blocks": 293,
+   "tool_calls": {
+    "bash": 136,
+    "run_typescript": 157,
+    "search_tool_functions": 7,
+    "todo": 5,
+    "wait": 1
+   },
+   "tool_calls_total": 306,
+   "code_executions": 136,
+   "failed_executions": 2,
+   "debug_iterations": 17,
+   "commands": [
+    [
+     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests\\ntext=open('~/Desktop/protein-run-v2/armB/step5preview/inputs/IF",
+     4
+    ],
+    [
+     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests,re\\ns=requests.get('https://search.foldseek.com/2a13c11d77aea839aa04.js')",
+     3
+    ],
+    [
+     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests,json\\nids=['6XHP','6XHQ','6XHR','6XHS','6XHT']\\nq='query { entries(entry_",
+     3
+    ],
+    [
+     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" -u - <<'PY'\\nimport requests,io,difflib,numpy as np\\nfrom Bio.PDB.MMCIF2Dict import MMCIF2Dict\\nfro",
+     2
+    ],
+    [
+     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" -u - <<'PY'\\nimport requests,re,glob,os\\nu='https://download.cathdb.info/cath/releases/latest-relea",
+     2
+    ],
+    [
+     "{\"command\": \"ls \\\"~/Desktop/protein-run-v2/armB/step5preview/outputs\\\"/DOCK_*.sdf | sed 's#.*/##' | sort | tr '\\\\n' ' '; echo; ls \\\"~/Desktop/protein-run-v2/armB/step5preview/outputs",
+     2
+    ],
+    [
+     "{\"command\": \"ls \\\"~/Desktop/protein-run-v2/armB/step5preview/outputs\\\"/VR_*.json 2>/dev/null | wc -l\", \"timeout_seconds\": 120}",
+     2
+    ],
+    [
+     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nfrom rdkit import Chem\\nimport glob,os,numpy as np\\nbase='~/Desktop/protein-run-",
+     2
+    ]
+   ],
+   "token_usage": {
+    "cached_input_tokens": 54684032,
+    "input_tokens": 55048788,
+    "output_tokens": 102995
+   },
+   "cost": null
+  },
+  "medium35": {
+   "model_calls": 52,
+   "reasoning_blocks": 48,
+   "tool_calls": {
+    "bash": 40,
+    "read_file": 3,
+    "search_tool_functions": 4,
+    "run_typescript": 3
+   },
+   "tool_calls_total": 50,
+   "code_executions": 40,
+   "failed_executions": 6,
+   "debug_iterations": 6,
+   "commands": [
+    [
+     "{\"command\": \"cd ~/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 << 'PYEOF'\\nimport os\\nfrom rdkit import Chem\\nfrom rdkit.Chem import A",
+     4
+    ],
+    [
+     "{\"command\": \"cd ~/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 << 'PYEOF'\\nimport os\\nimport json\\nfrom rdkit import Chem\\nfrom rdkit.",
+     3
+    ],
+    [
+     "{\"command\": \"cd ~/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 << 'PYEOF'\\nfrom rdkit import Chem\\nfrom rdkit.Chem import AllChem\\n\\ns",
+     2
+    ],
+    [
+     "{\"command\": \"ls -la ~/Desktop/protein-run-v2/armB/medium35/inputs/ | head -30\"}",
+     1
+    ],
+    [
+     "{\"command\": \"ls ~/Desktop/protein-run-v2/armB/medium35/inputs/ | wc -l && ls ~/Desktop/protein-run-v2/armB/medium35/inputs/\"}",
+     1
+    ],
+    [
+     "{\"command\": \"cd ~/Desktop/protein-run-v2/armB/medium35/inputs && head -5 IF_001.pdb | tail -1\"}",
+     1
+    ],
+    [
+     "{\"command\": \"mkdir -p ~/Desktop/protein-run-v2/armB/medium35/outputs && ls ~/Desktop/protein-run-v2/armB/medium35/outputs/\"}",
+     1
+    ],
+    [
+     "{\"command\": \"cd ~/research\\\\ and\\\\ capacity\\\\ building && source step5_protein_evaluation/.venv/bin/activate && python3 -c \\\"\\nimport json\\nimport os\\n\\n# First, let's see what proteins we're",
+     1
+    ]
+   ],
+   "token_usage": {
+    "cached_input_tokens": 3312256,
+    "input_tokens": 3413148,
+    "output_tokens": 17602
+   },
+   "cost": 5.25
+  },
+  "flash": {
+   "model_calls": 171,
+   "reasoning_blocks": 86,
+   "tool_calls": {
+    "search_tool_functions": 5,
+    "bash": 75,
+    "run_typescript": 5,
+    "write_file": 2,
+    "todo": 2
+   },
+   "tool_calls_total": 89,
+   "code_executions": 75,
+   "failed_executions": 12,
+   "debug_iterations": 7,
+   "commands": [
+    [
+     "{\"command\": \"ls -la \\\"~/Desktop/protein-run-v2/armB/flash/outputs/\\\"; echo ---; find /tmp/protein_flash/k50data -type f 2>/dev/null | head; du -sh /tmp/protein_flash/k50data 2>/dev/null\"}",
+     2
+    ],
+    [
+     "{\"command\": \"ls -la /tmp/protein_flash/k50data/Processed_K50_dG_datasets/; head -3 /tmp/protein_flash/k50data/Processed_K50_dG_datasets/Tsuboyama2023_Dataset2_Dataset3_20230416.csv | cut -c1-600; echo",
+     2
+    ],
+    [
+     "{\"command\": \"cat > /tmp/protein_flash/vr_match.py <<'EOF'\\nimport csv, glob, json, os, time\\nimport numpy as np\\n\\nIN = \\\"~/Desktop/protein-run-v2/armB/flash/inputs\\\"\\nCSV = \\\"/tmp/protein_fl",
+     2
+    ],
+    [
+     "{\"command\": \"cat > /tmp/protein_flash/vr_match2.py <<'EOF'\\nimport csv, glob, json, os, time\\n\\nIN = \\\"~/Desktop/protein-run-v2/armB/flash/inputs\\\"\\nCSV = \\\"/tmp/protein_flash/k50data/Process",
+     2
+    ],
+    [
+     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'EOF'\\nimport csv, json\\n# VR_002 WT\\nwt = \\\"SAGGSAGGMTFKLIINGKTLKGETTTEAVDAATAEKVFKQYANDNGLDGE",
+     2
+    ],
+    [
+     "{\"command\": \"cat > /tmp/protein_flash/vr_match3.py <<'EOF'\\nimport csv, glob, json, os, time\\n\\nIN = \\\"~/Desktop/protein-run-v2/armB/flash/inputs\\\"\\nCSV = \\\"/tmp/protein_flash/k50data/Process",
+     2
+    ],
+    [
+     "{\"command\": \"\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'EOF'\\nimport sys, numpy as np\\nsys.path.insert(0, \\\"/tmp/protein_flash\\\")\\nfrom task1_extract ",
+     2
+    ],
+    [
+     "{\"command\": \"cat > /tmp/protein_flash/poll_dali.sh <<'EOF'\\n#!/bin/bash\\n# Politely poll DALI results, save locally. Files: results_IF_00X_full.txt / _90 / _50 / _25\\ncd /tmp/protein_flash/dali\\nfor r",
+     1
+    ]
+   ],
+   "token_usage": {
+    "cached_input_tokens": 8896896,
+    "input_tokens": 9946412,
+    "output_tokens": 127059
+   },
+   "cost": 1.56
+  },
+  "deepseek": {
+   "model_calls": 145,
+   "reasoning_blocks": 120,
+   "tool_calls": {
+    "bash": 131,
+    "run_typescript": 13,
+    "todo": 2,
+    "search_tool_functions": 3
+   },
+   "tool_calls_total": 149,
+   "code_executions": 131,
+   "failed_executions": 13,
+   "debug_iterations": 24,
+   "commands": [
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport sys; sys.path.inser",
+     15
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport sys, json; sys.path",
+     5
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests, json, tim",
+     3
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && cat > make_dock.py <<'PY'\\nimport sys, json, os, collections\\nsys.path.insert(0,'.')\\nimport numpy as np, pdbio, cifio\\nfrom",
+     2
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && ls pdbcache | wc -l\"}",
+     2
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && ls -la K50_dG_tables.zip\"}",
+     2
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport requests, json\\nr=r",
+     2
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/armB/deepseek/work\\\" && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'PY'\\nimport sys, json, os, requ",
+     1
+    ]
+   ],
+   "token_usage": {
+    "cached_input_tokens": 19795200,
+    "input_tokens": 19960385,
+    "output_tokens": 120855
+   },
+   "cost": 6.13
+  }
+ },
+ "C": {
+  "step5": {
+   "model_calls": 152,
+   "reasoning_blocks": 136,
+   "tool_calls_total": 137,
+   "code_executions": 115,
+   "failed_executions": 13,
+   "debug_iterations": 14,
+   "input_tokens": 31795110,
+   "output_tokens": 59044,
+   "cached_delta": 31431168
+  },
+  "step5preview": {
+   "model_calls": 126,
+   "reasoning_blocks": 111,
+   "tool_calls_total": 114,
+   "code_executions": 85,
+   "failed_executions": 5,
+   "debug_iterations": 0,
+   "input_tokens": 33176542,
+   "output_tokens": 55502,
+   "cached_delta": 32858112
+  },
+  "medium35": {
+   "model_calls": 7,
+   "reasoning_blocks": 5,
+   "tool_calls_total": 5,
+   "code_executions": 5,
+   "failed_executions": 1,
+   "debug_iterations": 0,
+   "input_tokens": 1072628,
+   "output_tokens": 5939,
+   "cached_delta": 962304
+  },
+  "flash": {
+   "model_calls": 203,
+   "reasoning_blocks": 52,
+   "tool_calls_total": 160,
+   "code_executions": 51,
+   "failed_executions": 9,
+   "debug_iterations": 10,
+   "input_tokens": 54842968,
+   "output_tokens": 54258,
+   "cached_delta": 50805504
+  },
+  "deepseek": {
+   "model_calls": 251,
+   "reasoning_blocks": 134,
+   "tool_calls_total": 177,
+   "code_executions": 143,
+   "failed_executions": 6,
+   "debug_iterations": 27,
+   "input_tokens": 68674902,
+   "output_tokens": 188129,
+   "cached_delta": 67817088
+  }
+ },
+ "AC": {
+  "step5": {
+   "model_calls": 268,
+   "reasoning_blocks": 222,
+   "tool_calls": {
+    "bash": 184,
+    "search_tool_functions": 7,
+    "run_typescript": 15,
+    "wait": 12,
+    "todo": 11,
+    "skill": 2,
+    "read_file": 2,
+    "tash": 1
+   },
+   "tool_calls_total": 234,
+   "code_executions": 184,
+   "failed_executions": 29,
+   "debug_iterations": 24,
+   "commands": [
+    [
+     "{\"command\": \"tail -n 20 '~/Desktop/protein-run-v2/step5/outputs/_dock.log' 2>/dev/null || true; printf '\\\\nSDF count: '; ls '~/Desktop/protein-run-v2/step5/outputs'/DOCK_*.sdf 2>/dev",
+     5
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,requests,concurrent.futures\\nsys.path.insert(0,'~/Desktop/protein-run-v",
+     5
+    ],
+    [
+     "{\"command\": \"tail -n 30 '~/Desktop/protein-run-v2/step5/outputs/_dock.log' 2>/dev/null || true; printf '\\\\nSDF count: '; ls '~/Desktop/protein-run-v2/step5/outputs'/DOCK_*.sdf 2>/dev",
+     4
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,numpy as np;sys.path.insert(0,'~/Desktop/protein-run-v2/step5');import ",
+     4
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport requests,zipfile,io,csv\\nz=zipfile.ZipFile(io.BytesIO(requests.get('https://zenodo.o",
+     3
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nfrom rdkit import Chem\\nroot='~/Desktop/protein-run-v2/step5'\\nfor k in [2,3,4,5]:",
+     2
+    ],
+    [
+     "{\"command\": \"tail -n 8 '~/Desktop/protein-run-v2/step5/outputs/_dock.log'; printf '\\\\nSDF count: '; ls '~/Desktop/protein-run-v2/step5/outputs'/DOCK_*.sdf 2>/dev/null | wc -l\", \"time",
+     2
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport json,glob,os,math\\nimport numpy as np\\nfrom rdkit import Chem\\nroot='~/Desk",
+     2
+    ]
+   ],
+   "token_usage": {
+    "cached_input_tokens": 41606144,
+    "input_tokens": 42144992,
+    "output_tokens": 117974
+   },
+   "cost": null
+  },
+  "step5preview": {
+   "model_calls": 309,
+   "reasoning_blocks": 237,
+   "tool_calls": {
+    "bash": 172,
+    "write_file": 14,
+    "edit": 47,
+    "run_typescript": 37,
+    "todo": 8,
+    "search_tool_functions": 6,
+    "read_file": 1,
+    "skill": 2
+   },
+   "tool_calls_total": 287,
+   "code_executions": 172,
+   "failed_executions": 13,
+   "debug_iterations": 35,
+   "commands": [
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' '~/Desktop/protein-run-v2/step5preview/design_sequences.py' --cases 4 --restarts 2\", \"timeou",
+     7
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,numpy as np\\nsys.path.insert(0,'~/Desktop/protein-run-v2/step5preview')",
+     6
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' '~/Desktop/protein-run-v2/step5preview/design_sequences.py' --cases 4 --restarts 1\", \"timeou",
+     5
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' '~/Desktop/protein-run-v2/step5preview/inspect_backbones.py'\", \"timeout_seconds\": 120}",
+     4
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys\\nsys.path.insert(0,'~/Desktop/protein-run-v2/armC/step5preview/outputs'",
+     4
+    ],
+    [
+     "{\"command\": \"for f in '~/Desktop/protein-run-v2/step5preview/outputs/'_dock_*.log; do echo ===$(basename \\\"$f\\\"); tail -n 5 \\\"$f\\\"; done; ls '~/Desktop/protein-run-v2/step5preview/ou",
+     3
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport csv,json,glob,os\\nrows=list(csv.DictReader(open('~/Desktop/protein-run-v2/a",
+     2
+    ],
+    [
+     "{\"command\": \"'~/research and capacity building/step5_protein_evaluation/.venv/bin/python' - <<'PY'\\nimport sys,glob,numpy as np\\nsys.path.insert(0,'~/Desktop/protein-run-v2/step5prev",
+     2
+    ]
+   ],
+   "token_usage": {
+    "cached_input_tokens": 47742208,
+    "input_tokens": 48227517,
+    "output_tokens": 135042
+   },
+   "cost": null
+  },
+  "medium35": {
+   "model_calls": 121,
+   "reasoning_blocks": 108,
+   "tool_calls": {
+    "bash": 101,
+    "write_file": 10,
+    "read_file": 1,
+    "edit": 1
+   },
+   "tool_calls_total": 113,
+   "code_executions": 101,
+   "failed_executions": 6,
+   "debug_iterations": 12,
+   "commands": [
+    [
+     "{\"command\": \"python3 -c \\\"\\nwith open('~/Desktop/protein-run-v2/medium35/inputs/IF_009.pdb') as f:\\n all_res_nums = []\\n for line in f:\\n if line.startswith('ATOM'):\\n all_res_nums.append(int",
+     3
+    ],
+    [
+     "{\"command\": \"ls -la ~/Desktop/protein-run-v2/medium35/outputs/\"}",
+     3
+    ],
+    [
+     "{\"command\": \"python3 -c \\\"\\nwith open('~/Desktop/protein-run-v2/medium35/inputs/IF_002.pdb') as f:\\n lines = [l for l in f if l.startswith('ATOM')]\\n ca_lines = [l for l in lines if l[12:16].",
+     3
+    ],
+    [
+     "{\"command\": \"python3 -c \\\"\\nwith open('~/Desktop/protein-run-v2/medium35/inputs/IF_003.pdb') as f:\\n lines = [l for l in f if l.startswith('ATOM')]\\n ca_lines = [l for l in lines if l[12:16].",
+     2
+    ],
+    [
+     "{\"command\": \"cd ~/Desktop/protein-run-v2/medium35 && rm -f solve_tasks.py task_a.py task_b.py task_b_simple.py\"}",
+     2
+    ],
+    [
+     "{\"command\": \"python3 -c \\\"\\nimport json\\nimport os\\n\\noutput_dir = '~/Desktop/protein-run-v2/medium35/outputs'\\n\\n# Check VR files\\nprint('Checking VR files...')\\nfor i in range(1, 11):\\n f =",
+     2
+    ],
+    [
+     "{\"command\": \"ls -1 ~/Desktop/protein-run-v2/medium35/outputs/ | grep -E \\\"(VR_|DOCK_)\\\" | sort\"}",
+     2
+    ],
+    [
+     "{\"command\": \"ls -1 ~/Desktop/protein-run-v2/medium35/outputs/\"}",
+     2
+    ]
+   ],
+   "token_usage": {
+    "cached_input_tokens": 6770304,
+    "input_tokens": 7067473,
+    "output_tokens": 49667
+   },
+   "cost": 10.97
+  },
+  "flash": {
+   "model_calls": 374,
+   "reasoning_blocks": 111,
+   "tool_calls": {
+    "bash": 101,
+    "todo": 10,
+    "edit": 59,
+    "write_file": 6,
+    "run_typescript": 88,
+    "search_tool_functions": 6,
+    "read_file": 11
+   },
+   "tool_calls_total": 281,
+   "code_executions": 101,
+   "failed_executions": 20,
+   "debug_iterations": 24,
+   "commands": [
+    [
+     "{\"command\": \"PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; cd ~/Desktop/protein-run-v2/flash && time \\\"$PY\\\" dock.py 004\", \"timeout_seconds\": 300",
+     7
+    ],
+    [
+     "{\"command\": \"PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; \\\"$PY\\\" ~/Desktop/protein-run-v2/flash/ifold.py --selftest\", \"timeout_seconds\": 120}",
+     5
+    ],
+    [
+     "{\"command\": \"cd ~/Desktop/protein-run-v2/armC/flash && \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" - <<'EOF'\\nsrc = open('ifold.py').read()\\nold = ",
+     4
+    ],
+    [
+     "{\"command\": \"PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; cd ~/Desktop/protein-run-v2/flash && \\\"$PY\\\" - <<'EOF'\\nsrc = open('dock.py').read()\\n",
+     3
+    ],
+    [
+     "{\"command\": \"PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; cd ~/Desktop/protein-run-v2/flash && \\\"$PY\\\" dbg.py\", \"timeout_seconds\": 120}",
+     3
+    ],
+    [
+     "{\"command\": \"PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\"; \\\"$PY\\\" - <<'EOF'\\nimport os, numpy as np, importlib.util\\nspec = importlib.util.spec_from_file",
+     3
+    ],
+    [
+     "{\"command\": \"cd ~/Desktop/protein-run-v2/flash && time \\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" dock.py 014\", \"timeout_seconds\": 300}",
+     2
+    ],
+    [
+     "{\"command\": \"mkdir -p ~/Desktop/protein-run-v2/armC/flash/outputs && cp ~/Desktop/protein-run-v2/flash/ifold.py ~/Desktop/protein-run-v2/flash/vr.py ~/Desktop/prote",
+     2
+    ]
+   ],
+   "token_usage": {
+    "cached_input_tokens": 77068800,
+    "input_tokens": 82561054,
+    "output_tokens": 310648
+   },
+   "cost": 12.54
+  },
+  "deepseek": {
+   "model_calls": 371,
+   "reasoning_blocks": 205,
+   "tool_calls": {
+    "bash": 214,
+    "run_typescript": 18,
+    "write_file": 27,
+    "edit": 2,
+    "todo": 4,
+    "search_tool_functions": 2
+   },
+   "tool_calls_total": 267,
+   "code_executions": 214,
+   "failed_executions": 12,
+   "debug_iterations": 58,
+   "commands": [
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\nimport numpy as np, ",
+     25
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" - <<'PY'\\np='design.py'\\ns=",
+     5
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\nimport numpy as np\\n",
+     5
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && time \\\"$PY\\\" -c \\\"\\nimport numpy as",
+     4
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\np='design.py'; s=ope",
+     4
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" - <<'PY'\\np='dock_run.py'; ",
+     3
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" -c \\\"\\nimport docklib, nump",
+     3
+    ],
+    [
+     "{\"command\": \"cd \\\"~/Desktop/protein-run-v2/deepseek/work\\\" && PY=\\\"~/research and capacity building/step5_protein_evaluation/.venv/bin/python\\\" && \\\"$PY\\\" - <<'PY'\\np='dock_engine.py",
+     3
+    ]
+   ],
+   "token_usage": {
+    "cached_input_tokens": 79870208,
+    "input_tokens": 80839434,
+    "output_tokens": 324117
+   },
+   "cost": 24.64
+  }
+ },
+ "walls": {
+  "step5": {
+   "A": 724.6666666666666,
+   "B": 37.11666666666667,
+   "C": 14.616666666666667
+  },
+  "step5preview": {
+   "A": 720.0166666666667,
+   "B": 38.13333333333333,
+   "C": 23.483333333333334
+  },
+  "medium35": {
+   "A": 733.5333333333333,
+   "B": 1.0,
+   "C": 0.03333333333333333
+  },
+  "flash": {
+   "A": 711.2666666666667,
+   "B": 7.516666666666667,
+   "C": 25.383333333333333
+  },
+  "deepseek": {
+   "A": 723.1166666666667,
+   "B": 14.083333333333334,
+   "C": 31.416666666666668
+  }
+ }
+}

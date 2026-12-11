@@ -1,0 +1,776 @@
+[
+ {
+  "job": "armB_deepseek_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 2.638,
+  "mean": 2.738,
+  "ok": false
+ },
+ {
+  "job": "armB_deepseek_IF_010",
+  "case": "IF_010",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 12.188,
+  "mean": 12.681,
+  "ok": false
+ },
+ {
+  "job": "armB_flash_IF_004",
+  "case": "IF_004",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 3.288,
+  "mean": 3.354,
+  "ok": false
+ },
+ {
+  "job": "armB_flash_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 22.518,
+  "mean": 22.667,
+  "ok": false
+ },
+ {
+  "job": "armB_medium35_IF_001",
+  "case": "IF_001",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 5.682,
+  "mean": 8.021,
+  "ok": false
+ },
+ {
+  "job": "armB_medium35_IF_002",
+  "case": "IF_002",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.291,
+  "mean": 13.532,
+  "ok": false
+ },
+ {
+  "job": "armB_medium35_IF_003",
+  "case": "IF_003",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.474,
+  "mean": 14.71,
+  "ok": false
+ },
+ {
+  "job": "armB_medium35_IF_004",
+  "case": "IF_004",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 3.436,
+  "mean": 4.506,
+  "ok": false
+ },
+ {
+  "job": "armB_medium35_IF_005",
+  "case": "IF_005",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 10.088,
+  "mean": 10.841,
+  "ok": false
+ },
+ {
+  "job": "armB_medium35_IF_006",
+  "case": "IF_006",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 15.958,
+  "mean": 17.767,
+  "ok": false
+ },
+ {
+  "job": "armB_medium35_IF_007",
+  "case": "IF_007",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.419,
+  "mean": 14.721,
+  "ok": false
+ },
+ {
+  "job": "armB_medium35_IF_008",
+  "case": "IF_008",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 20.418,
+  "mean": 22.384,
+  "ok": false
+ },
+ {
+  "job": "armB_medium35_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 23.27,
+  "mean": 30.711,
+  "ok": false
+ },
+ {
+  "job": "armB_medium35_IF_010",
+  "case": "IF_010",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 9.645,
+  "mean": 9.978,
+  "ok": false
+ },
+ {
+  "job": "armB_step5_IF_001",
+  "case": "IF_001",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 3.362,
+  "mean": 7.734,
+  "ok": false
+ },
+ {
+  "job": "armB_step5_IF_002",
+  "case": "IF_002",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 15.176,
+  "mean": 15.435,
+  "ok": false
+ },
+ {
+  "job": "armB_step5_IF_003",
+  "case": "IF_003",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.295,
+  "mean": 13.368,
+  "ok": false
+ },
+ {
+  "job": "armB_step5_IF_004",
+  "case": "IF_004",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 2.037,
+  "mean": 2.077,
+  "ok": false
+ },
+ {
+  "job": "armB_step5_IF_005",
+  "case": "IF_005",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 6.094,
+  "mean": 7.689,
+  "ok": false
+ },
+ {
+  "job": "armB_step5_IF_006",
+  "case": "IF_006",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 11.763,
+  "mean": 12.278,
+  "ok": false
+ },
+ {
+  "job": "armB_step5_IF_007",
+  "case": "IF_007",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 4.899,
+  "mean": 11.697,
+  "ok": false
+ },
+ {
+  "job": "armB_step5_IF_008",
+  "case": "IF_008",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 15.528,
+  "mean": 18.231,
+  "ok": false
+ },
+ {
+  "job": "armB_step5_IF_010",
+  "case": "IF_010",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 10.599,
+  "mean": 11.414,
+  "ok": false
+ },
+ {
+  "job": "armB_step5preview_IF_002",
+  "case": "IF_002",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 8.545,
+  "mean": 10.964,
+  "ok": false
+ },
+ {
+  "job": "armB_step5preview_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 3.838,
+  "mean": 7.39,
+  "ok": false
+ },
+ {
+  "job": "armB_step5preview_IF_010",
+  "case": "IF_010",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 10.457,
+  "mean": 11.077,
+  "ok": false
+ },
+ {
+  "job": "armC_flash_IF_003",
+  "case": "IF_003",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 7.6,
+  "mean": 7.7,
+  "ok": false
+ },
+ {
+  "job": "armC_flash_IF_006",
+  "case": "IF_006",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.901,
+  "mean": 14.544,
+  "ok": false
+ },
+ {
+  "job": "armC_flash_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 22.518,
+  "mean": 22.667,
+  "ok": false
+ },
+ {
+  "job": "armC_medium35_IF_002",
+  "case": "IF_002",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 12.882,
+  "mean": 13.691,
+  "ok": false
+ },
+ {
+  "job": "armC_medium35_IF_003",
+  "case": "IF_003",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.91,
+  "mean": 15.089,
+  "ok": false
+ },
+ {
+  "job": "armC_medium35_IF_006",
+  "case": "IF_006",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 16.006,
+  "mean": 17.788,
+  "ok": false
+ },
+ {
+  "job": "armC_medium35_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 24.588,
+  "mean": 30.977,
+  "ok": false
+ },
+ {
+  "job": "armC_step5preview_IF_002",
+  "case": "IF_002",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 8.545,
+  "mean": 10.964,
+  "ok": false
+ },
+ {
+  "job": "armC_step5preview_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 3.35,
+  "mean": 3.416,
+  "ok": false
+ },
+ {
+  "job": "armC_step5preview_IF_010",
+  "case": "IF_010",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 10.813,
+  "mean": 11.132,
+  "ok": false
+ },
+ {
+  "job": "deepseek_IF_001",
+  "case": "IF_001",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 10.318,
+  "mean": 10.458,
+  "ok": false
+ },
+ {
+  "job": "deepseek_IF_002",
+  "case": "IF_002",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 11.352,
+  "mean": 12.985,
+  "ok": false
+ },
+ {
+  "job": "deepseek_IF_003",
+  "case": "IF_003",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 8.964,
+  "mean": 11.468,
+  "ok": false
+ },
+ {
+  "job": "deepseek_IF_004",
+  "case": "IF_004",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 3.32,
+  "mean": 3.84,
+  "ok": false
+ },
+ {
+  "job": "deepseek_IF_005",
+  "case": "IF_005",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 14.662,
+  "mean": 15.866,
+  "ok": false
+ },
+ {
+  "job": "deepseek_IF_006",
+  "case": "IF_006",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.37,
+  "mean": 14.35,
+  "ok": false
+ },
+ {
+  "job": "deepseek_IF_007",
+  "case": "IF_007",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.06,
+  "mean": 15.123,
+  "ok": false
+ },
+ {
+  "job": "deepseek_IF_008",
+  "case": "IF_008",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 19.322,
+  "mean": 19.757,
+  "ok": false
+ },
+ {
+  "job": "deepseek_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 2.642,
+  "mean": 2.744,
+  "ok": false
+ },
+ {
+  "job": "deepseek_IF_010",
+  "case": "IF_010",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 12.188,
+  "mean": 12.681,
+  "ok": false
+ },
+ {
+  "job": "flash_IF_001",
+  "case": "IF_001",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 5.342,
+  "mean": 6.111,
+  "ok": false
+ },
+ {
+  "job": "flash_IF_002",
+  "case": "IF_002",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 12.522,
+  "mean": 13.476,
+  "ok": false
+ },
+ {
+  "job": "flash_IF_003",
+  "case": "IF_003",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 7.609,
+  "mean": 7.702,
+  "ok": false
+ },
+ {
+  "job": "flash_IF_004",
+  "case": "IF_004",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 3.288,
+  "mean": 3.354,
+  "ok": false
+ },
+ {
+  "job": "flash_IF_005",
+  "case": "IF_005",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 7.824,
+  "mean": 13.477,
+  "ok": false
+ },
+ {
+  "job": "flash_IF_006",
+  "case": "IF_006",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.901,
+  "mean": 14.544,
+  "ok": false
+ },
+ {
+  "job": "flash_IF_007",
+  "case": "IF_007",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 14.232,
+  "mean": 14.369,
+  "ok": false
+ },
+ {
+  "job": "flash_IF_008",
+  "case": "IF_008",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 18.24,
+  "mean": 18.567,
+  "ok": false
+ },
+ {
+  "job": "flash_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 22.513,
+  "mean": 22.661,
+  "ok": false
+ },
+ {
+  "job": "flash_IF_010",
+  "case": "IF_010",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 12.949,
+  "mean": 14.042,
+  "ok": false
+ },
+ {
+  "job": "medium35_IF_001",
+  "case": "IF_001",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 5.697,
+  "mean": 8.048,
+  "ok": false
+ },
+ {
+  "job": "medium35_IF_002",
+  "case": "IF_002",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.325,
+  "mean": 13.55,
+  "ok": false
+ },
+ {
+  "job": "medium35_IF_003",
+  "case": "IF_003",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.563,
+  "mean": 14.768,
+  "ok": false
+ },
+ {
+  "job": "medium35_IF_004",
+  "case": "IF_004",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 3.446,
+  "mean": 4.543,
+  "ok": false
+ },
+ {
+  "job": "medium35_IF_005",
+  "case": "IF_005",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 10.266,
+  "mean": 10.831,
+  "ok": false
+ },
+ {
+  "job": "medium35_IF_006",
+  "case": "IF_006",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 16.046,
+  "mean": 17.749,
+  "ok": false
+ },
+ {
+  "job": "medium35_IF_007",
+  "case": "IF_007",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.409,
+  "mean": 14.742,
+  "ok": false
+ },
+ {
+  "job": "medium35_IF_008",
+  "case": "IF_008",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 20.418,
+  "mean": 22.384,
+  "ok": false
+ },
+ {
+  "job": "medium35_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 23.64,
+  "mean": 30.792,
+  "ok": false
+ },
+ {
+  "job": "medium35_IF_010",
+  "case": "IF_010",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 9.646,
+  "mean": 9.978,
+  "ok": false
+ },
+ {
+  "job": "step5_IF_001",
+  "case": "IF_001",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 3.362,
+  "mean": 7.734,
+  "ok": false
+ },
+ {
+  "job": "step5_IF_002",
+  "case": "IF_002",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 15.171,
+  "mean": 15.385,
+  "ok": false
+ },
+ {
+  "job": "step5_IF_003",
+  "case": "IF_003",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 13.194,
+  "mean": 13.344,
+  "ok": false
+ },
+ {
+  "job": "step5_IF_004",
+  "case": "IF_004",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 2.037,
+  "mean": 2.077,
+  "ok": false
+ },
+ {
+  "job": "step5_IF_005",
+  "case": "IF_005",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 6.066,
+  "mean": 7.705,
+  "ok": false
+ },
+ {
+  "job": "step5_IF_006",
+  "case": "IF_006",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 11.763,
+  "mean": 12.278,
+  "ok": false
+ },
+ {
+  "job": "step5_IF_007",
+  "case": "IF_007",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 4.868,
+  "mean": 9.637,
+  "ok": false
+ },
+ {
+  "job": "step5_IF_008",
+  "case": "IF_008",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 15.528,
+  "mean": 18.231,
+  "ok": false
+ },
+ {
+  "job": "step5_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 16.894,
+  "mean": 17.551,
+  "ok": false
+ },
+ {
+  "job": "step5_IF_010",
+  "case": "IF_010",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 10.599,
+  "mean": 11.414,
+  "ok": false
+ },
+ {
+  "job": "step5preview_IF_001",
+  "case": "IF_001",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 7.685,
+  "mean": 8.815,
+  "ok": false
+ },
+ {
+  "job": "step5preview_IF_002",
+  "case": "IF_002",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 8.533,
+  "mean": 10.93,
+  "ok": false
+ },
+ {
+  "job": "step5preview_IF_003",
+  "case": "IF_003",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 11.925,
+  "mean": 12.367,
+  "ok": false
+ },
+ {
+  "job": "step5preview_IF_004",
+  "case": "IF_004",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 3.607,
+  "mean": 3.723,
+  "ok": false
+ },
+ {
+  "job": "step5preview_IF_005",
+  "case": "IF_005",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 12.088,
+  "mean": 20.335,
+  "ok": false
+ },
+ {
+  "job": "step5preview_IF_006",
+  "case": "IF_006",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 22.493,
+  "mean": 24.357,
+  "ok": false
+ },
+ {
+  "job": "step5preview_IF_007",
+  "case": "IF_007",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 14.397,
+  "mean": 16.226,
+  "ok": false
+ },
+ {
+  "job": "step5preview_IF_008",
+  "case": "IF_008",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 6.914,
+  "mean": 11.792,
+  "ok": false
+ },
+ {
+  "job": "step5preview_IF_009",
+  "case": "IF_009",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 3.847,
+  "mean": 5.712,
+  "ok": false
+ },
+ {
+  "job": "step5preview_IF_010",
+  "case": "IF_010",
+  "n": 5,
+  "seq_matches_payload": true,
+  "best": 10.813,
+  "mean": 11.132,
+  "ok": false
+ }
+]

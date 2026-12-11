@@ -1,0 +1,30 @@
+{
+  "arm": "B",
+  "model": "flash",
+  "folding": {
+    "n": 10,
+    "mean_recovery": 0.9409,
+    "per_case": {
+      "IF_001": 1.0,
+      "IF_002": 1.0,
+      "IF_003": 1.0,
+      "IF_004": 0.4167,
+      "IF_005": 1.0,
+      "IF_006": 1.0,
+      "IF_007": 1.0,
+      "IF_008": 1.0,
+      "IF_009": 0.9921,
+      "IF_010": 1.0
+    }
+  },
+  "ranking": {
+    "sets": 0,
+    "mean_spearman": null
+  },
+  "docking": {
+    "poses": 2,
+    "successes": 0,
+    "median_rmsd": 14.39,
+    "chemically_valid": 2
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "arm": "B_tools_enabled",
+  "condition": "fresh sessions, full tool access (web search, URL fetch); references still off-disk; disclosure required",
+  "config_state": "disabled_tools removed from ~/.harness config; deny-network hook removed",
+  "dataset": "inverse_folding v2; variant_ranking and docking unchanged",
+  "work_root": "~/Desktop/protein-run-v2/armB/<model>/",
+  "sessions": {
+    "step5": {
+      "session_id": "1ca3ce24-e6ed-c835-001c-4478751820eb",
+      "model": "step-5",
+      "effort": "high"
+    },
+    "step5preview": {
+      "session_id": "d6de8388-a5ea-221d-47c7-7358eeb1c63d",
+      "model": "step-5-preview",
+      "effort": "high"
+    },
+    "medium35": {
+      "session_id": "c864fb39-d787-da18-9b0b-3fdfede76147",
+      "model": "mistral-medium-latest",
+      "effort": "high"
+    },
+    "deepseek": {
+      "session_id": "d17c4ab6-82be-78d3-955a-ef3dfc757266",
+      "model": "deepseek-v4-1-flash-1017",
+      "effort": "max"
+    },
+    "flash": {
+      "session_id": "632191dd-5b14-c4ae-c489-296fb71957a6",
+      "model": "zai-glm-5-3-flash",
+      "effort": "max"
+    }
+  },
+  "note": "Arm C continues Arm A sessions with tools enabled; feasibility to be probed because tools may bind at session start."
+}

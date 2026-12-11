@@ -1,0 +1,9 @@
+{
+  "arm": "C_tools_enabled_continued",
+  "design": "continue the Arm A session in the same context, with tools enabled, redoing the three tasks in a fresh output directory",
+  "open_question": "tools may bind at session start, so a session created with web disabled may never gain it; the session is asked to test and refuse if unavailable",
+  "sessions": {
+    "medium35": {"session_id": "cc54e712-b90b-cc17-2c69-5536ca549103", "arm_a_session": "same", "status": "probe_and_run_issued", "work_dir": "~/Desktop/protein-run-v2/armC/medium35/"}
+  },
+  "note": "if the probe reports no web access, Arm C as designed is impossible for pre-existing sessions and needs a different definition"
+}
