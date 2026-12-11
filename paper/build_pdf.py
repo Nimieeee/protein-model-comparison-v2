@@ -50,12 +50,15 @@ code { font-family: "LMMono10", "Courier", monospace; font-size: 8.8pt; }
 pre { font-family: "LMMono10", "Courier", monospace; font-size: 8.2pt; line-height: 1.3;
       margin: 6pt 0 8pt 0; padding-left: 10pt; page-break-inside: avoid; }
 
-figure { margin: 10pt 0 10pt 0; page-break-inside: avoid; text-align: center; }
-figure img { margin-bottom: 4pt; }
+figure { margin: 8pt 0 8pt 0; page-break-inside: avoid; text-align: center; }
+figure img { margin-bottom: 4pt; max-width: 88%; }
 img { max-width: 100%; height: auto; }
 .caption, figcaption { font-size: 8.6pt; line-height: 1.3; text-align: justify; margin: 3pt 0 10pt 0; }
 .caption em { font-style: normal; font-weight: bold; }
 
+.tableblock { page-break-inside: avoid; margin: 9pt 0 11pt 0; }
+.tcaption { font-size: 8.6pt; text-align: left; margin: 0 0 4pt 0; }
+.tcaption strong { font-weight: bold; }
 table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.25;
         margin: 7pt 0 9pt 0; page-break-inside: avoid; }
 thead { display: table-header-group; }
@@ -90,11 +93,15 @@ def md_to_html(md: str) -> str:
 
 
 def decorate(html: str) -> str:
-    # captions first
+    # figure captions first
     html = re.sub(r'<p>\s*<em>(Figure \d+\.)', r'<p class="caption"><em>\1', html)
-    # then bind each image to the caption that follows it
+    # bind each image to the caption that follows it
     html = re.sub(r'<p>\s*(<img[^>]+>)\s*</p>\s*<p class="caption">(.*?)</p>',
                   r'<figure>\1<figcaption class="caption">\2</figcaption></figure>',
+                  html, flags=re.S)
+    # bind each table caption to the table that follows it, so they never split
+    html = re.sub(r'<p>\s*<strong>(Table [0-9]+[a-z]?\.[^<]*)</strong>([^<]*)</p>\s*(<table[^>]*>.*?</table>)',
+                  r'<div class="tableblock"><p class="tcaption"><strong>\1</strong>\2</p>\3</div>',
                   html, flags=re.S)
     return html
 

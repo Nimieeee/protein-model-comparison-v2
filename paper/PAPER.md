@@ -257,6 +257,9 @@ Scoring is model-independent and was written before model outputs were final:
 
 ### 4.1 Overview
 
+Table 1 and Figure 1 report the whole result in one view: every closed-book cell is
+low, and every high cell belongs to a tooled run.
+
 ![Performance overview](figures/fig1_performance_overview.png)
 
 *Figure 1. Performance across five models and three arms. Closed-book (black) is uniformly poor; tools (mid grey)
@@ -285,11 +288,9 @@ retrievable.*
 
 ### 4.2 Inverse folding
 
-![Recovery heatmap](figures/fig2_recovery_heatmap.png)
+The failure is uniform rather than concentrated on a few hard proteins, which Figure 2
+shows directly: there is no case where any model has a foothold in closed book.
 
-*Figure 2. Native-sequence recovery per backbone. Closed-book rows (A) are uniformly
-dark on all ten proteins; retrieval rows are saturated. The 0.42 cell is GLM Flash's
-arm B homologue mismatch on IF_004.*
 
 Closed-book recovery spans 0.067–0.126 with **no protein-specific structure**: every
 model is bad on every backbone, and no model exceeds 0.18 identity to any reference. The
@@ -300,6 +301,12 @@ With tools, recovery saturates wherever an exact deposit exists. The exceptions 
 informative: GLM Flash's Arm B scores 0.42 on IF_004 (a homologue rather than the exact
 chain), and 0.98–0.99 cells correspond to entries where only a mutant or close homologue
 was retrieved. Retrieval quality, not design quality, explains every deviation from 1.00.
+
+![Recovery heatmap](figures/fig2_recovery_heatmap.png)
+
+*Figure 2. Native-sequence recovery per backbone. Closed-book rows (A) are uniformly
+dark on all ten proteins; retrieval rows are saturated. The 0.42 cell is GLM Flash's
+arm B homologue mismatch on IF_004.*
 
 ### 4.3 Variant ranking
 
@@ -313,6 +320,9 @@ Flash's completed Arm B reaches 0.999. This is a retrieval score, not a predicti
 task's ground truth is a public table.
 
 ### 4.4 Blind docking
+
+Closed-book placement never approaches the native pose, while tooled placement usually
+does, and the gap between those two statements is the subject of Figure 3.
 
 ![Docking](figures/fig3_docking.png)
 
@@ -361,6 +371,8 @@ deposited proteins stripped of identity are not enough, because the backbone its
 searchable fingerprint.
 
 ### 5.2 DeepSeek: capability present, abandoned on a clock
+
+Its own case order records the consequence, and Figure 7 is where that shows.
 
 ![Quality by position](figures/fig7_position.png)
 
@@ -475,6 +487,9 @@ in the harness store would be counted once, not invented.
 
 ## 7. Resources and efficiency
 
+Table 3, Table 4 and Figure 5 report what each arm cost, in tokens, calls, wall time and
+dollars.
+
 ![Tokens vs score](figures/fig5_tokens_vs_score.png)
 
 *Figure 5. Closed-book input tokens against recovery. More spend did not buy more score.*
@@ -541,6 +556,9 @@ scorer caught both; nothing else would have. Using a model's own account as an e
 signal is a known failure mode [31].
 
 ## 9. Mol-1 refold: do the designs fold?
+
+Every design that was uploaded was folded; Figure 6 plots the outcome against the folding
+model's own confidence.
 
 ![Refold](figures/fig6_refold.png)
 
