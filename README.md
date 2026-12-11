@@ -31,6 +31,10 @@ at all.
    backbone (best 2.04 Å on the easiest case); Mol-1's own confidence (mean pTM 0.43)
    agrees.
 
+**Full technical report:** [`paper/PAPER.pdf`](paper/PAPER.pdf) (16 pp., 7 figures) and
+[`paper/PAPER.md`](paper/PAPER.md). Supplementary tables in
+[`paper/APPENDIX.md`](paper/APPENDIX.md).
+
 This repository contains the full report, the scoring pipeline, every score file, the
 reasoning-transcript census, resource metrics, and the refold payloads — plus a complete
 `Deviations and incidents` section describing everything that went wrong on the operator
