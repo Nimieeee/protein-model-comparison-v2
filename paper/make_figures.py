@@ -245,9 +245,8 @@ for m in MODELS:
     if px:
         ax.scatter(px, py, s=12, color=MODEL_COLORS[m], alpha=0.85, linewidths=0,
                    label=LABEL[m])
-ax.legend(fontsize=6, frameon=False, loc='upper right')
-ax.axhline(2, ls='--', c='#8c8c8c', lw=0.7)
-ax.text(0.03, 2.4, '2 Å', fontsize=6.5, color='#555555')
+ax.legend(fontsize=5.8, frameon=False, loc='upper right', ncol=2, columnspacing=0.9, handlelength=1.6)
+ax.axhline(2, ls='--', c='#8c8c8c', lw=0.7, label='2 Å success threshold')
 ax.set_xlabel('Mol-1 pTM', fontsize=7.5)
 ax.set_ylabel('best refold RMSD to target (Å)', fontsize=7.5)
 ax.grid(color='#ededed', linewidth=0.5)
