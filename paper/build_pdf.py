@@ -29,7 +29,7 @@ body { margin: 0; }
 
 .titleblock { text-align: center; margin: 0 0 14pt 0; }
 .titleblock p { text-align: center; }
-.titleblock h1 { font-size: 17pt; font-weight: bold; line-height: 1.22; margin: 0 0 12pt 0; }
+.titleblock h1 { font-size: 16pt; font-weight: bold; line-height: 1.22; margin: 0 0 12pt 0; }
 .titleblock .authors { font-size: 11pt; margin: 0 0 2pt 0; }
 .titleblock .affil { font-size: 9.5pt; margin: 0 0 10pt 0; }
 .titleblock .date { font-size: 10pt; margin: 0 0 14pt 0; }
@@ -73,10 +73,10 @@ blockquote p { margin: 0 0 3pt 0; }
 sup { font-size: 7pt; }
 """
 
-TITLE = "Five language models on three protein-modelling tasks"
+TITLE = "Can Language Models Execute Computational Biology? A Controlled Evaluation Across Protein Design, Variant-Effect Prediction and Molecular Docking"
 SUBTITLE = "performance, provenance, and failure modes under three levels of tool access"
-AUTHOR = "Nimieeee"
-AFFIL = "Independent research"
+AUTHOR = "Toluwanimi Odunewu"
+AFFIL = "Independent researcher"
 DATE = "11 December 2026"
 
 

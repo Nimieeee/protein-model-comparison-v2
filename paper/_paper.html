@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Five language models on three protein-modelling tasks</title>
+<html lang="en"><head><meta charset="utf-8"><title>Can Language Models Execute Computational Biology? A Controlled Evaluation Across Protein Design, Variant-Effect Prediction and Molecular Docking</title>
 <style>
 @page {
   size: Letter;
@@ -13,7 +13,7 @@ body { margin: 0; }
 
 .titleblock { text-align: center; margin: 0 0 14pt 0; }
 .titleblock p { text-align: center; }
-.titleblock h1 { font-size: 17pt; font-weight: bold; line-height: 1.22; margin: 0 0 12pt 0; }
+.titleblock h1 { font-size: 16pt; font-weight: bold; line-height: 1.22; margin: 0 0 12pt 0; }
 .titleblock .authors { font-size: 11pt; margin: 0 0 2pt 0; }
 .titleblock .affil { font-size: 9.5pt; margin: 0 0 10pt 0; }
 .titleblock .date { font-size: 10pt; margin: 0 0 14pt 0; }
@@ -57,13 +57,13 @@ blockquote p { margin: 0 0 3pt 0; }
 sup { font-size: 7pt; }
 </style></head><body>
 <header class="titleblock">
-  <h1>Five language models on three protein-modelling tasks</h1>
-  <p class="authors">Nimieeee</p>
-  <p class="affil">Independent research</p>
+  <h1>Can Language Models Execute Computational Biology? A Controlled Evaluation Across Protein Design, Variant-Effect Prediction and Molecular Docking</h1>
+  <p class="authors">Toluwanimi Odunewu</p>
+  <p class="affil">Independent researcher</p>
   <p class="date">11 December 2026</p>
 </header>
 <section class="abstract"><h2>Abstract</h2>
-<p>We benchmark five large language models, Step 5, Step 5 Preview,
+<p>I benchmark five large language models, Step 5, Step 5 Preview,
 Mistral Medium 3.5, GLM 5.3 Flash and DeepSeek V4.1 Flash, on three
 protein-modelling tasks with objective, publicly deposited answers:
 inverse folding (10 backbones; native-sequence recovery), variant-effect
@@ -88,7 +88,7 @@ MegaScale via Zenodo, RCSB/PDBe); one model (GLM Flash) attempts
 retrieval, fails at endpoint selection, and falls back to computation;
 one model (Medium 3.5) generates random sequences and never tries.</p>
 <p>Failure mechanisms are distinguishable from the models’ reasoning
-transcripts, which we census exhaustively (3,094 blocks, ten sessions,
+transcripts, which I census exhaustively (3,094 blocks, ten sessions,
 one phrase set). Exactly one session in ten runs on a clock, DeepSeek’s,
 and it is the session whose docking failures it predicts itself, after
 naming the fix it then abandons (“Time is nearly up … <strong>DO NOT run
@@ -105,7 +105,7 @@ cost. Mol-1 refolding confirms the design failure: <strong>0 of 86
 designs within 2 Å</strong> of the target (best 2.04 Å on a 60-residue
 bundle), with Mol-1’s own pTM (mean 0.431) correlating −0.40 with refold
 error.</p>
-<p>We release the scoring pipeline, all score files, the reasoning
+<p>I release the scoring pipeline, all score files, the reasoning
 census, resource metrics, the frozen raw snapshot manifest, and a
 provenance-checked refold payload set. A full deviations register
 documents the ten operational faults that affected the numbers,
@@ -231,15 +231,15 @@ committed to an answer”, which turns out to discriminate models sharply
 </tr>
 </tbody>
 </table>
-<p>Mistral Large 4 was in the original roster and removed by operator
+<p>Mistral Large 4 was in the original roster and removed by my own
 decision before final scoring; its partial outputs are excluded from
 every table.</p>
 <h3 id="harness-controls-and-scoring">3.4 Harness, controls and
 scoring</h3>
 <p>Sessions ran on an agentic coding harness with identical prompts,
-inputs and output directories per arm. One operator (via the harness)
-nudged stalled sessions; every nudge is logged and counted as an
-intervention (§9, §12).</p>
+inputs and output directories per arm. I nudged stalled sessions through
+the harness; every nudge is logged and counted as an intervention (§9,
+§12).</p>
 <p>Scoring is model-independent and was written before model outputs
 were final:</p>
 <ul>
@@ -838,8 +838,8 @@ prefix deduplication.</li>
 <li><strong>Reference set heterogeneity.</strong> Three inverse-folding
 references are fragments or close homologues; retrieval is slightly
 easier on those cases for every model.</li>
-<li><strong>Operator intervention.</strong> Nudges are interventions;
-they are logged and asymmetric (GLM Flash received the most).</li>
+<li><strong>Intervention.</strong> Nudges are interventions; they are
+logged and asymmetric (GLM Flash received the most).</li>
 <li><strong>Cost figures</strong> are per-token equivalents at public
 list prices where they exist (none for Step 5 models); actual billing
 was a subscription.</li>
@@ -854,9 +854,9 @@ rule neutralises it, and 30 refold sequences were trimmed with
 <li><strong>Timing bug.</strong> A mixed local/UTC calculation inflated
 wall-clock by one hour; fixed.</li>
 <li><strong>Hook incident.</strong> Arm A’s network denial used a
-pre-tool hook that, after losing its executable bit, made the operator’s
-harness deny every shell call (fail-closed) for several hours. Restored
-from a fresh session; the hook remains a no-op on disk.</li>
+pre-tool hook that, after losing its executable bit, made my harness
+deny every shell call (fail-closed) for several hours. Restored from a
+fresh session; the hook remains a no-op on disk.</li>
 <li><strong>Molence payload mis-sourcing.</strong> Payload assembly
 keyed jobs incorrectly: 36 of 86 jobs carried another arm’s sequence
 (verified by comparing the two source files with the payload).
@@ -871,14 +871,13 @@ execution of GLM Flash’s own docking script produced 6 files, 4
 physically broken; excluded from all scoring. Policy thereafter: score
 files, never execute model code.</li>
 <li><strong>Mistral Large 4 exclusion.</strong> Removed from the roster
-by operator decision; partial outputs excluded.</li>
+by my decision; partial outputs excluded.</li>
 <li><strong>Data loss and rebuild.</strong> A disk incident destroyed
 the original raw datasets; they were rebuilt, docking verified (20/20
 SMILES identity, 0.000 Å native controls), inverse folding rebuilt fresh
 with three fragment/homologue references.</li>
-<li><strong>Operator nudges.</strong> Logged in
-<code>results/nudges.json</code>; not a uniform-intervention
-design.</li>
+<li><strong>Nudges.</strong> Logged in <code>results/nudges.json</code>;
+not a uniform-intervention design.</li>
 <li><strong>Single seed per run</strong>, no repeated prompts, no
 prompt-variation robustness check.</li>
 </ol>
@@ -896,9 +895,8 @@ outputs; both payload manifests.</li>
 designs, <code>source_path</code>, <code>seq_sha256</code>).</li>
 <li><code>paper/</code>: this report, appendix, and figure scripts.</li>
 </ul>
-<p>Raw model outputs are withheld at publication pending the operator’s
-decision; the manifest allows any file to be requested by hash and
-verified.</p>
+<p>Raw model outputs are withheld at publication pending my decision;
+the manifest allows any file to be requested by hash and verified.</p>
 <h2 id="conclusions">13. Conclusions</h2>
 <ol type="1">
 <li>Closed-book protein modelling by five current models is not useful:
@@ -937,10 +935,9 @@ Chemical Information and Modeling</em> 55, 2562–2574 (2015).</li>
 2026).</li>
 </ol>
 <hr />
-<p><em>Experiments were orchestrated and scored by an agentic coding
-harness under the operator’s direction. The scoring pipeline, the frozen
-snapshot and every conclusion are the operator’s
-responsibility.</em></p>
+<p><em>I designed and ran this study; an agentic coding harness executed
+the sessions and the scoring under my direction. The pipeline, the
+frozen snapshot and every conclusion are mine.</em></p>
 
 <div class="appendix"><h1 id="appendix">Appendix</h1>
 <p>Supplementary tables for the technical report. Generated from the

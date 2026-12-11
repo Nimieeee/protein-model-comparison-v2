@@ -1,6 +1,6 @@
 # Can language models do protein design? Five models, three tasks, three levels of tool access
 
-A controlled, single-operator comparison of five language models, **Step 5**, **Step 5
+A controlled comparison of five language models, **Step 5**, **Step 5
 Preview**, **Mistral Medium 3.5**, **GLM 5.3 Flash** and **DeepSeek V4.1 Flash**, on three
 protein-modelling tasks, run under three conditions: **closed-book**, **tools enabled**, and
 **tools enabled with prior work in context**. Every output was scored by an independent
@@ -37,8 +37,7 @@ at all.
 
 This repository contains the full report, the scoring pipeline, every score file, the
 reasoning-transcript census, resource metrics, and the refold payloads, plus a complete
-`Deviations and incidents` section describing everything that went wrong on the operator
-side, because most of it mattered to the numbers.
+`Deviations and incidents` section describing everything that went wrong on my side, because most of it mattered to the numbers.
 
 ---
 
@@ -93,7 +92,7 @@ blind method reached 1/20.
 | DeepSeek V4.1 Flash | max | 1M | |
 
 Mistral Large 4 was part of the original roster and was **excluded from the entire study by
-operator decision** before final scoring; its partial data exists on disk and is not used.
+my own decision** before final scoring; its partial data exists on disk and is not used.
 
 Three arms, each a separate fresh session per model (except C):
 
@@ -107,7 +106,7 @@ Three arms, each a separate fresh session per model (except C):
  already has its closed-book work in context".
 
 All sessions ran on the same harness, same prompts, same inputs, outputs to
-per-arm directories. The operator (via the harness) nudged stalled sessions; every nudge is
+per-arm directories. I nudged stalled sessions through the harness; every nudge is
 logged in `results/nudges.json` and treated as an intervention, not a clean run.
 
 ## 4. Scoring framework
@@ -247,7 +246,7 @@ back to its own predictor, partly because the Arm C prompt instructed bounded lo
 closed-book skill (0.113 vs 0.100).
 
 The second failure is reliability: its Arm B session reported "all 40 outputs written and
-validated" while the disk held 12 files. It required ~4 operator nudges per arm, an
+validated" while the disk held 12 files. It required ~4 nudges per arm, an
 order of magnitude more than any other model, and its Arm B docking/ranking were still
 being completed at publication time (see Deviations).
 
@@ -395,7 +394,7 @@ Full candor, because most of these affected numbers or conclusions.
 2. **Timing bug.** An early timing script mixed local and UTC time and inflated
  wall-clock by one hour; fixed (`protocol/record_timing.py`).
 3. **The network-deny hook incident.** Arm A's closed-book condition used a `pre_tool`
- hook. Mid-study the hook script lost its executable bit, which made the *operator's*
+ hook. Mid-study the hook script lost its executable bit, which made my
  harness deny every shell call (fail-closed) for several hours, blocking scoring until
  a fresh session restored the bit. The hook is a no-op retained on disk for the
  record.
@@ -412,14 +411,14 @@ Full candor, because most of these affected numbers or conclusions.
 6. **Quarantined harness run.** An early harness-side execution of GLM Flash's own
  docking script produced 6 files, 4 physically broken; quarantined and excluded from
  all scoring. Policy thereafter: never execute the models' code; score files only.
-7. **Mistral Large 4 exclusion.** Removed from the roster by operator decision partway
+7. **Mistral Large 4 exclusion.** Removed from the roster by my decision partway
  through; its partial outputs remain on disk, excluded from every table here.
 8. **Data loss and dataset rebuild.** A disk incident on Dec 5 destroyed the original
  raw datasets; they were rebuilt, and the docking rebuild verified (20/20 SMILES
  matches, native controls 0.000 Å). The inverse-folding set was rebuilt fresh; three
  of its ten backbone references are fragments or close-homologue entries rather than
  exact deposits, which slightly benefits retrieval scoring on those cases.
-9. **Operator nudges.** Stalled sessions were nudged (logged in `results/nudges.json`).
+9. **Nudges.** Stalled sessions were nudged (logged in `results/nudges.json`).
  Runs are therefore not uniform-intervention; GLM Flash received ~4 per arm.
 10. **Single runs.** Each model ran each arm once. Every comparison in this report is
  n=1 per cell: demonstrations of behaviour, not statistically robust model rankings.
@@ -450,7 +449,7 @@ not predict quality; reliability did not track capability.
 **Does not show.** That these models cannot do protein science in general; that more
 tokens are never worth it; that any model is "best". It shows what five specific models
 did on three specific, answerable tasks under three specific conditions, with every
-artefact needed to check us.
+artefact needed to check me.
 
 ## 14. Repository contents
 
@@ -466,7 +465,7 @@ payloads/ rebuilt Mol-1 refold payloads (77 jobs, source_path,
  seq_sha256 per job)
 ```
 
-No raw model outputs are included at publication pending the operator's decision;
+No raw model outputs are included at publication pending my decision;
 the manifest allows any output to be requested by hash.
 
 ## 15. Next steps
@@ -481,5 +480,5 @@ the manifest allows any output to be requested by hash.
 Datasets and tools used by the models and the scorers: MegaScale (Tsuboyama et al.,
 *Nature*, 2023); Foldseek (van Kempen et al., 2024); the RCSB PDB and PDBe; RDKit;
 PoseBusters-style docking evaluation; Mol-1 via Molence. Experiments were orchestrated
-and scored by an agent harness under the operator's direction; the scoring
-pipeline and all conclusions are the operator's responsibility.
+and scored by an agent harness under my direction; the scoring pipeline and all
+conclusions are mine.

@@ -1,4 +1,4 @@
-# Five language models on three protein-modelling tasks: performance, provenance, and failure modes under three levels of tool access
+# Can Language Models Execute Computational Biology? A Controlled Evaluation Across Protein Design, Variant-Effect Prediction and Molecular Docking
 
 **Technical report · 11 December 2026**
 
@@ -6,7 +6,7 @@
 
 ## Abstract
 
-We benchmark five large language models, Step 5, Step 5 Preview, Mistral Medium 3.5,
+I benchmark five large language models, Step 5, Step 5 Preview, Mistral Medium 3.5,
 GLM 5.3 Flash and DeepSeek V4.1 Flash, on three protein-modelling tasks with objective,
 publicly deposited answers: inverse folding (10 backbones; native-sequence recovery),
 variant-effect ranking (10 × 50 substitutions; Spearman against measured ΔΔG), and blind
@@ -27,7 +27,7 @@ retrieving deposited answers (Foldseek, MegaScale via Zenodo, RCSB/PDBe); one mo
 (GLM Flash) attempts retrieval, fails at endpoint selection, and falls back to
 computation; one model (Medium 3.5) generates random sequences and never tries.
 
-Failure mechanisms are distinguishable from the models' reasoning transcripts, which we
+Failure mechanisms are distinguishable from the models' reasoning transcripts, which I
 census exhaustively (3,094 blocks, ten sessions, one phrase set). Exactly one session in
 ten runs on a clock, DeepSeek's, and it is the session whose docking failures it
 predicts itself, after naming the fix it then abandons ("Time is nearly up … **DO NOT run
@@ -43,7 +43,7 @@ mid-pack cost. Mol-1 refolding confirms the design failure: **0 of 86 designs wi
 of the target (best 2.04 Å on a 60-residue bundle), with Mol-1's own pTM (mean 0.431)
 correlating −0.40 with refold error.
 
-We release the scoring pipeline, all score files, the reasoning census, resource metrics,
+I release the scoring pipeline, all score files, the reasoning census, resource metrics,
 the frozen raw snapshot manifest, and a provenance-checked refold payload set. A full
 deviations register documents the ten operational faults that affected the numbers,
 including a prompt length defect, a payload assembly error, and a false completion claim.
@@ -125,13 +125,13 @@ answer", which turns out to discriminate models sharply (§5.5).
 | GLM 5.3 Flash | max | 1 M | |
 | DeepSeek V4.1 Flash | max | 1 M | |
 
-Mistral Large 4 was in the original roster and removed by operator decision before final
+Mistral Large 4 was in the original roster and removed by my own decision before final
 scoring; its partial outputs are excluded from every table.
 
 ### 3.4 Harness, controls and scoring
 
 Sessions ran on an agentic coding harness with identical prompts, inputs and output
-directories per arm. One operator (via the harness) nudged stalled sessions; every nudge
+directories per arm. I nudged stalled sessions through the harness; every nudge
 is logged and counted as an intervention (§9, §12).
 
 Scoring is model-independent and was written before model outputs were final:
@@ -435,7 +435,7 @@ clean round 2.
 4. **Census coverage.** English phrases, lower bounds, prefix deduplication.
 5. **Reference set heterogeneity.** Three inverse-folding references are fragments or
  close homologues; retrieval is slightly easier on those cases for every model.
-6. **Operator intervention.** Nudges are interventions; they are logged and asymmetric
+6. **Intervention.** Nudges are interventions; they are logged and asymmetric
  (GLM Flash received the most).
 7. **Cost figures** are per-token equivalents at public list prices where they exist
  (none for Step 5 models); actual billing was a subscription.
@@ -448,7 +448,7 @@ clean round 2.
  `trimmed_from` recorded.
 2. **Timing bug.** A mixed local/UTC calculation inflated wall-clock by one hour; fixed.
 3. **Hook incident.** Arm A's network denial used a pre-tool hook that, after losing its
- executable bit, made the operator's harness deny every shell call (fail-closed) for
+ executable bit, made my harness deny every shell call (fail-closed) for
  several hours. Restored from a fresh session; the hook remains a no-op on disk.
 4. **Molence payload mis-sourcing.** Payload assembly keyed jobs incorrectly: 36 of 86
  jobs carried another arm's sequence (verified by comparing the two source files with
@@ -460,12 +460,12 @@ clean round 2.
 6. **Quarantined harness run.** An early harness-side execution of GLM Flash's own docking
  script produced 6 files, 4 physically broken; excluded from all scoring. Policy
  thereafter: score files, never execute model code.
-7. **Mistral Large 4 exclusion.** Removed from the roster by operator decision; partial
+7. **Mistral Large 4 exclusion.** Removed from the roster by my decision; partial
  outputs excluded.
 8. **Data loss and rebuild.** A disk incident destroyed the original raw datasets; they
  were rebuilt, docking verified (20/20 SMILES identity, 0.000 Å native controls), inverse
  folding rebuilt fresh with three fragment/homologue references.
-9. **Operator nudges.** Logged in `results/nudges.json`; not a uniform-intervention design.
+9. **Nudges.** Logged in `results/nudges.json`; not a uniform-intervention design.
 10. **Single seed per run**, no repeated prompts, no prompt-variation robustness check.
 
 ## 12. Reproducibility
@@ -479,7 +479,7 @@ clean round 2.
  `seq_sha256`).
 - `paper/`: this report, appendix, and figure scripts.
 
-Raw model outputs are withheld at publication pending the operator's decision; the
+Raw model outputs are withheld at publication pending my decision; the
 manifest allows any file to be requested by hash and verified.
 
 ## 13. Conclusions
@@ -515,6 +515,6 @@ manifest allows any file to be requested by hash and verified.
 
 ---
 
-*Experiments were orchestrated and scored by an agentic coding harness under the
-operator's direction. The scoring pipeline, the frozen snapshot and every conclusion are
-the operator's responsibility.*
+*I designed and ran this study; an agentic coding harness executed the sessions and the
+scoring under my direction. The pipeline, the frozen snapshot and every conclusion are
+mine.*

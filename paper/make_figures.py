@@ -94,8 +94,8 @@ for m in MODELS:
         rows.append([pc.get('IF_%03d' % k, np.nan) for k in range(1, 11)])
         rowlab.append(f'{LABEL[m]} {arm}')
 M = np.array(rows)
-fig, ax = plt.subplots(figsize=(4.9, 3.5))
-im = ax.imshow(M, cmap='Greys', vmin=0, vmax=1, aspect='auto')
+fig, ax = plt.subplots(figsize=(5.4, 3.9))
+im = ax.imshow(M, cmap='viridis', vmin=0, vmax=1, aspect='auto')
 ax.set_xticks(range(10))
 ax.set_xticklabels(['%d' % k for k in range(1, 11)], fontsize=7)
 ax.set_xlabel('backbone case', fontsize=7.5)
@@ -104,12 +104,17 @@ ax.set_yticklabels(rowlab, fontsize=6.5)
 for i in range(M.shape[0]):
     for j in range(M.shape[1]):
         if not np.isnan(M[i, j]):
-            ax.text(j, i, f'{M[i,j]:.2f}', ha='center', va='center', fontsize=5,
-                    color='white' if M[i, j] < 0.5 else 'black')
+            ax.text(j, i, f'{M[i,j]:.2f}', ha='center', va='center', fontsize=5.4,
+                    color='white' if M[i, j] < 0.55 else '#1a1a0a')
+ax.set_xticks(np.arange(-.5, 10, 1), minor=True)
+ax.set_yticks(np.arange(-.5, len(rowlab), 1), minor=True)
+ax.grid(which='minor', color='white', linewidth=0.7)
+ax.tick_params(which='minor', length=0)
 for s in ax.spines.values():
     s.set_visible(False)
 ax.tick_params(length=0)
 cb = fig.colorbar(im, ax=ax, fraction=0.028, pad=0.02)
+cb.set_label('native-sequence recovery', fontsize=7)
 cb.ax.tick_params(labelsize=6)
 cb.outline.set_linewidth(0.4)
 fig.tight_layout()
